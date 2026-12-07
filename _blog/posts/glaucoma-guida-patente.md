@@ -44,8 +44,8 @@ insieme.
 Per la patente B (e per le altre del cosiddetto gruppo 1: moto, ciclomotori, B con rimorchio)
 la normativa italiana chiede, guardando con entrambi gli occhi:
 
-- un campo visivo orizzontale di almeno **120 gradi**, con almeno 50 gradi verso destra o verso
-  sinistra e 20 verso l'alto e verso il basso;
+- un campo visivo orizzontale di almeno **120 gradi**, che arrivi ad almeno 50 gradi sia verso
+  destra sia verso sinistra, e 20 gradi verso l'alto e verso il basso;
 - **nessun difetto nei 20 gradi centrali**, cioè nella zona attorno al punto che si sta
   fissando;
 - una vista sufficiente con poca luce, un recupero rapido dopo l'abbagliamento e una buona
@@ -66,9 +66,10 @@ da ricontrollare la vista più spesso, e, se serve, limitarla alla guida di gior
 i requisiti non sono pienamente rispettati, in casi particolari può autorizzare la guida con
 alcune limitazioni.
 
-È giusto segnalare il glaucoma al medico che fa la visita per il rinnovo, e conviene portare
-con sé la documentazione recente: una relazione dell'oculista e gli ultimi esami del campo
-visivo.
+È giusto segnalare il glaucoma al medico che fa la visita per il rinnovo. Spesso viene chiesto
+un certificato dell'oculista, su un modulo che riporta proprio questi requisiti, il campo visivo
+binoculare e se la malattia rischia di progredire: conviene prepararlo per tempo e portare con
+sé anche gli ultimi esami del campo visivo.
 
 ## Quando parlarne con l'oculista
 
