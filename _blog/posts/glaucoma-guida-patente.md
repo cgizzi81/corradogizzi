@@ -81,5 +81,6 @@ che compare all'improvviso di lato, il fastidio dei fari di notte.
 Parlarne prima del rinnovo, e non il giorno della visita in Commissione, permette di fare gli
 esami giusti con calma e di arrivare preparati. E la cosa che protegge di più la patente resta
 la stessa che protegge la vista: seguire la terapia e non saltare i
-[controlli periodici](/blog/oct-campo-visivo-perche-si-ripetono/), perché un danno che non
-progredisce è un danno che non toglie autonomia.
+[controlli periodici](/blog/oct-campo-visivo-perche-si-ripetono/). Un danno iniziale non
+pregiudica necessariamente l'idoneità alla guida, e tenerlo fermo è il modo migliore per
+conservarla.
