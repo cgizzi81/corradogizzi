@@ -209,6 +209,14 @@ titolo. Richiede Playwright; se manca, lo script lo dice e si ferma senza romper
 Un articolo che dichiara `immagine: /assets/…` nel front matter usa quella al posto della
 card, e il generatore lo salta.
 
+### XEN63 in 3D nella pagina MIBS — da revisionare (25/12/2026)
+
+Nuova sezione «Da vicino» in `chirurgia/mibs.html`, su `revisione`: testi e modello aspettano
+l'approvazione di Corrado, poi si aggiorna la data di revisione (blocco autore e `lastReviewed`).
+Modello fatto con Claude 3D Builds; sorgenti e script in `tools/xen3d/`, visore in `js/xen3d.js`.
+Da decidere: più su la pagina dice che il dispositivo è «sottile come un capello», ma 0,17 mm
+sono circa due capelli.
+
 ### Illustrazioni anatomiche — in lavorazione da Corrado
 
 Per le schede chirurgia/laser: Inkscape, Plain SVG con viewBox, testo convertito in curve

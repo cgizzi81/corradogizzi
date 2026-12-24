@@ -190,6 +190,44 @@
     </div>
   </div>
 </section>
+<!-- XEN63 IN 3D — bozza da revisionare. Visore in js/xen3d.js (sorgenti in tools/xen3d/),
+     scaricato solo quando ci si avvicina: senza JavaScript o WebGL resta la foto. -->
+<section class="section section--white" id="xen63" style="padding-top:0;">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-label">Da vicino</span>
+      <h2>Un dispositivo in 3D: lo XEN63</h2>
+      <div class="gold-line"></div>
+    </div>
+    <div class="xen3d" id="xen3d">
+      <div class="xen3d-palco">
+        <img src="../assets/xen63-3d.webp" width="1160" height="560" loading="lazy" decoding="async"
+             alt="Lo XEN63: un tubicino dritto color ambra, lungo 6 millimetri e spesso 0,17, con un sottile canale al centro.">
+      </div>
+      <div class="xen3d-comandi">
+        <div class="xen3d-gruppo" role="group" aria-label="Che cosa guardare">
+          <button type="button" data-vista="intero" aria-pressed="true">Intero</button>
+          <button type="button" data-vista="estremita" aria-pressed="false">L'estremità</button>
+          <button type="button" data-vista="interno" aria-pressed="false">L'interno</button>
+        </div>
+        <div class="xen3d-gruppo" role="group" aria-label="Ingrandimento">
+          <button type="button" data-zoom="1.3" aria-label="Allontana">−</button>
+          <button type="button" data-zoom="0.77" aria-label="Avvicina">+</button>
+        </div>
+      </div>
+      <div class="xen3d-testo" aria-live="polite">
+        <p data-testo="intero">Lo XEN63 è uno dei dispositivi usati nelle MIBS: un tubicino morbido di
+        gelatina, lungo 6 millimetri e spesso meno di due decimi di millimetro.</p>
+        <p data-testo="estremita" hidden>Il canale al centro, il lume, misura 63 millesimi di millimetro:
+        è da qui che viene il numero nel nome.</p>
+        <p data-testo="interno" hidden>Il tubicino è aperto per mostrare l'interno. L'umore acqueo entra
+        dall'estremità che sta in camera anteriore ed esce sotto la congiuntiva, dove forma la bozza.</p>
+      </div>
+      <p class="xen3d-nota">Trascina per ruotare. Modello illustrativo in proporzioni reali; il movimento
+      del liquido è rappresentato in modo schematico.</p>
+    </div>
+  </div>
+</section>
 <!-- QUANDO -->
 <section class="section section--cream">
   <div class="container">
@@ -393,5 +431,18 @@
 <script src="../js/layout.js"></script>
 <script src="../js/main.js"></script>
 <script>injectLayout('mibs', '../');</script>
+<script>
+  // Il visore 3D pesa circa 150 KB: si scarica solo quando la sezione si avvicina.
+  (function () {
+    var x = document.getElementById('xen3d');
+    if (!x || !('IntersectionObserver' in window)) return;
+    var o = new IntersectionObserver(function (v) {
+      if (!v[0].isIntersecting) return;
+      o.disconnect();
+      import('../js/xen3d.js').then(function (m) { m.avvia(x); }).catch(function () {});
+    }, { rootMargin: '400px' });
+    o.observe(x);
+  })();
+</script>
 </body>
 </html>
