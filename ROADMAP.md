@@ -209,13 +209,17 @@ titolo. Richiede Playwright; se manca, lo script lo dice e si ferma senza romper
 Un articolo che dichiara `immagine: /assets/…` nel front matter usa quella al posto della
 card, e il generatore lo salta.
 
-### XEN63 in 3D nella pagina MIBS — da revisionare (25/12/2026)
+### Dispositivi in 3D — da revisionare (25/12/2026)
 
-Nuova sezione «Da vicino» in `chirurgia/mibs.html`, su `revisione`: testi e modello aspettano
-l'approvazione di Corrado, poi si aggiorna la data di revisione (blocco autore e `lastReviewed`).
-Modello fatto con Claude 3D Builds; sorgenti e script in `tools/xen3d/`, visore in `js/xen3d.js`.
-Da decidere: più su la pagina dice che il dispositivo è «sottile come un capello», ma 0,17 mm
-sono circa due capelli.
+Quattro modelli su `revisione`, ognuno con la vista «Nell'occhio»: XEN63 e Preserflo in `chirurgia/mibs.html`,
+PAUL in `impianti-drenanti.html`, iStent inject W in `migs.html`. Testi e modelli aspettano l'approvazione di
+Corrado; poi si aggiorna la data di revisione di ogni pagina (blocco autore e `lastReviewed`).
+Nella pagina MIBS sono cambiate anche le frasi su spessore del tubicino e regolazione del flusso (ripcord).
+
+Modelli fatti con Claude 3D Builds; sorgenti in `tools/modelli3d/`, visore in `js/modelli3d.js`, geometrie in
+`assets/3d/`. Misure reali: lunghezze, diametri, lumi, apertura delle alette, larghezza e profondità del piatto.
+**Stimati, da controllare a occhio**: forma e posizione delle alette del Preserflo, spessori e contorno del piatto PAUL,
+profilo di collo e testa dell'iStent (letto dal disegno del foglio Glaukos).
 
 ### Illustrazioni anatomiche — in lavorazione da Corrado
 

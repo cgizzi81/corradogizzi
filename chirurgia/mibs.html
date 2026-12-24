@@ -100,7 +100,7 @@
             "name": "Qual è la differenza rispetto alla trabeculectomia?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Entrambe creano una bozza filtrante sotto la congiuntiva. La trabeculectomia lo fa costruendo uno sportello sclerale con suture regolabili, che permettono di modulare il deflusso dopo l'intervento; le MIBS impiantano un dispositivo di calibro fisso, che rende il flusso più prevedibile ma non regolabile. La trabeculectomia consente in media riduzioni pressorie maggiori."
+              "text": "Entrambe creano una bozza filtrante sotto la congiuntiva. La trabeculectomia lo fa costruendo uno sportello sclerale con suture regolabili, che permettono di modulare il deflusso dopo l'intervento; le MIBS impiantano un dispositivo di calibro fisso, che rende il flusso più prevedibile ma meno regolabile: l'unico margine è il filo interno (ripcord), quando è stato inserito, che si può sfilare in ambulatorio. La trabeculectomia consente in media riduzioni pressorie maggiori."
             }
           },
           {
@@ -178,54 +178,82 @@
       <p style="margin-bottom:1rem;">
         La differenza rispetto alla trabeculectomia sta nel modo in cui questa via viene
         creata. Non si confeziona uno sportello sclerale né si eseguono suture da regolare:
-        si impianta un dispositivo di calibro predefinito, sottile come un capello, che
-        attraversa la parete dell'occhio e stabilisce da solo quanto liquido può passare.
+        si impianta un dispositivo di calibro predefinito, un tubicino spesso pochi decimi di
+        millimetro, che attraversa la parete dell'occhio e stabilisce da solo quanto liquido può passare.
       </p>
       <div class="note-box">
         Il calibro fisso del dispositivo è insieme il vantaggio e il limite di questa
         chirurgia: rende il deflusso più prevedibile e riduce il rischio di ipotonia, ma
-        toglie la possibilità di modulare il flusso dopo l'intervento, che nella
-        trabeculectomia si ottiene agendo sulle suture.
+        lascia meno margine per regolarlo dopo l'intervento. Nella trabeculectomia lo si fa
+        agendo sulle suture; qui, se durante l'intervento è stato inserito un filo nel
+        tubicino (<em>ripcord</em>), lo si può sfilare in ambulatorio per far passare più
+        liquido.
       </div>
     </div>
   </div>
 </section>
-<!-- XEN63 IN 3D — bozza da revisionare. Visore in js/xen3d.js (sorgenti in tools/xen3d/),
-     scaricato solo quando ci si avvicina: senza JavaScript o WebGL resta la foto. -->
-<section class="section section--white" id="xen63" style="padding-top:0;">
+<!-- MODELLI 3D — bozza da revisionare. Visore in js/modelli3d.js (sorgenti in tools/modelli3d/),
+     avviato da js/main.js solo quando ci si avvicina: senza JavaScript o WebGL resta la foto. -->
+<section class="section section--white" id="modelli-3d" style="padding-top:0;">
   <div class="container">
     <div class="section-header reveal">
       <span class="section-label">Da vicino</span>
-      <h2>Un dispositivo in 3D: lo XEN63</h2>
+      <h2>I dispositivi in 3D</h2>
       <div class="gold-line"></div>
     </div>
-    <div class="xen3d" id="xen3d">
-      <div class="xen3d-palco">
-        <img src="../assets/xen63-3d.webp" width="1160" height="560" loading="lazy" decoding="async"
+    <h3 class="modello3d-titolo">XEN63</h3>
+    <div class="modello3d" id="xen63" data-modello="xen63" data-titolo="XEN63">
+      <div class="modello3d-palco">
+        <img src="../assets/3d/xen63.webp" width="1160" height="560" loading="lazy" decoding="async"
              alt="Lo XEN63: un tubicino dritto color ambra, lungo 6 millimetri e spesso 0,17, con un sottile canale al centro.">
       </div>
-      <div class="xen3d-comandi">
-        <div class="xen3d-gruppo" role="group" aria-label="Che cosa guardare">
+      <div class="modello3d-comandi">
+        <div class="modello3d-gruppo" role="group" aria-label="Che cosa guardare">
           <button type="button" data-vista="intero" aria-pressed="true">Intero</button>
           <button type="button" data-vista="estremita" aria-pressed="false">L'estremità</button>
           <button type="button" data-vista="interno" aria-pressed="false">L'interno</button>
+          <button type="button" data-vista="occhio" aria-pressed="false">Nell'occhio</button>
         </div>
-        <div class="xen3d-gruppo" role="group" aria-label="Ingrandimento">
+        <div class="modello3d-gruppo" role="group" aria-label="Ingrandimento">
           <button type="button" data-zoom="1.3" aria-label="Allontana">−</button>
           <button type="button" data-zoom="0.77" aria-label="Avvicina">+</button>
         </div>
       </div>
-      <div class="xen3d-testo" aria-live="polite">
-        <p data-testo="intero">Lo XEN63 è uno dei dispositivi usati nelle MIBS: un tubicino morbido di
-        gelatina, lungo 6 millimetri e spesso meno di due decimi di millimetro.</p>
-        <p data-testo="estremita" hidden>Il canale al centro, il lume, misura 63 millesimi di millimetro:
-        è da qui che viene il numero nel nome.</p>
-        <p data-testo="interno" hidden>Il tubicino è aperto per mostrare l'interno. L'umore acqueo entra
-        dall'estremità che sta in camera anteriore ed esce sotto la congiuntiva, dove forma la bozza.</p>
+      <div class="modello3d-testo" aria-live="polite">
+        <p data-testo="intero">Lo XEN63 è un tubicino morbido di gelatina, lungo 6 millimetri e spesso meno di due decimi di millimetro.</p>
+        <p data-testo="estremita" hidden>Il canale al centro, il lume, misura 63 millesimi di millimetro: è da qui che viene il numero nel nome.</p>
+        <p data-testo="interno" hidden>Il tubicino è aperto per mostrare l'interno: l'umore acqueo scorre nel canale centrale.</p>
+        <p data-testo="occhio" hidden>L'occhio è aperto a spicchio. Il tubicino attraversa la sclera: il liquido entra dall'estremità che sta in camera anteriore ed esce sotto la congiuntiva, dove forma la bozza filtrante.</p>
       </div>
-      <p class="xen3d-nota">Trascina per ruotare. Modello illustrativo in proporzioni reali; il movimento
-      del liquido è rappresentato in modo schematico.</p>
     </div>
+
+    <h3 class="modello3d-titolo">Preserflo</h3>
+    <div class="modello3d" id="preserflo" data-modello="preserflo" data-titolo="Preserflo MicroShunt">
+      <div class="modello3d-palco">
+        <img src="../assets/3d/preserflo.webp" width="1160" height="560" loading="lazy" decoding="async"
+             alt="Il Preserflo: un tubicino chiaro lungo 8,5 millimetri, con due piccole alette a metà e la punta tagliata in obliquo.">
+      </div>
+      <div class="modello3d-comandi">
+        <div class="modello3d-gruppo" role="group" aria-label="Che cosa guardare">
+          <button type="button" data-vista="intero" aria-pressed="true">Intero</button>
+          <button type="button" data-vista="alette" aria-pressed="false">Le alette</button>
+          <button type="button" data-vista="interno" aria-pressed="false">L'interno</button>
+          <button type="button" data-vista="occhio" aria-pressed="false">Nell'occhio</button>
+        </div>
+        <div class="modello3d-gruppo" role="group" aria-label="Ingrandimento">
+          <button type="button" data-zoom="1.3" aria-label="Allontana">−</button>
+          <button type="button" data-zoom="0.77" aria-label="Avvicina">+</button>
+        </div>
+      </div>
+      <div class="modello3d-testo" aria-live="polite">
+        <p data-testo="intero">Il Preserflo è un tubicino di un polimero morbido, il SIBS, lungo 8,5 millimetri e spesso circa un terzo di millimetro.</p>
+        <p data-testo="alette" hidden>Le due alette, larghe in tutto poco più di un millimetro, si incastrano in una piccola tasca della sclera: tengono fermo il tubicino e fanno sì che il liquido passi dentro, non di lato.</p>
+        <p data-testo="interno" hidden>Il canale interno misura 70 millesimi di millimetro. Sono il suo calibro e la sua lunghezza a limitare la quantità di liquido che passa.</p>
+        <p data-testo="occhio" hidden>L'occhio è aperto a spicchio. La punta sta in camera anteriore, le alette nella sclera, la coda sotto la congiuntiva: qui, più indietro rispetto alla cornea, si forma la bozza filtrante.</p>
+      </div>
+    </div>
+    <p class="modello3d-nota">I modelli si ruotano trascinandoli. Sono illustrativi: le misure principali sono
+    quelle reali, l'occhio e il movimento del liquido sono rappresentati in modo schematico.</p>
   </div>
 </section>
 <!-- QUANDO -->
@@ -364,7 +392,7 @@
       </p>
       <div class="accordion-item"><button class="accordion-btn"><span>Cicatrizzazione e perdita di efficacia</span><span class="icon">+</span></button><div class="accordion-body"><p>È l'evenienza più frequente, come in tutte le chirurgie filtranti: l'organismo tende a richiudere la via creata. Si contrasta con l'antimetabolico durante l'intervento e, se necessario, con una manovra ambulatoriale di revisione della bozza.</p></div></div>
       <div class="accordion-item"><button class="accordion-btn"><span>Ipotonia</span><span class="icon">+</span></button><div class="accordion-body"><p>Meno frequente rispetto alla trabeculectomia, grazie al calibro predefinito del dispositivo, ma possibile soprattutto nella fase iniziale.</p></div></div>
-      <div class="accordion-item"><button class="accordion-btn"><span>Impossibilità di regolare il flusso</span><span class="icon">+</span></button><div class="accordion-body"><p>Il rovescio della medaglia del calibro fisso: se il deflusso risulta insufficiente non si può aumentarlo agendo sulle suture, come si farebbe in una trabeculectomia.</p></div></div>
+      <div class="accordion-item"><button class="accordion-btn"><span>Flusso poco regolabile</span><span class="icon">+</span></button><div class="accordion-body"><p>Il rovescio della medaglia del calibro fisso: dopo l'intervento non ci sono suture su cui agire, come in una trabeculectomia. Se è stato inserito il ripcord, lo si può sfilare per aumentare il deflusso; una volta tolto, il flusso massimo resta quello stabilito dal calibro del dispositivo.</p></div></div>
       <div class="accordion-item"><button class="accordion-btn"><span>Complicanze della bozza</span><span class="icon">+</span></button><div class="accordion-body"><p>Perdita di liquido o, molto raramente, infezione. Come per la trabeculectomia, un occhio rosso e dolente con calo visivo, anche a distanza di anni, richiede una valutazione immediata.</p></div></div>
       <div class="accordion-item"><button class="accordion-btn"><span>Malposizionamento o ostruzione del dispositivo</span><span class="icon">+</span></button><div class="accordion-body"><p>Il dispositivo può risultare mal posizionato o ostruirsi, richiedendo una correzione chirurgica.</p></div></div>
     </div>
@@ -379,7 +407,7 @@
       <div class="gold-line"></div>
     </div>
     <div style="max-width:760px;">
-      <div class="accordion-item"><button class="accordion-btn"><span>Qual è la differenza rispetto alla trabeculectomia?</span><span class="icon">+</span></button><div class="accordion-body"><p>Entrambe creano una bozza filtrante sotto la congiuntiva. La trabeculectomia lo fa costruendo uno sportello sclerale con suture regolabili, che permettono di modulare il deflusso dopo l'intervento; le MIBS impiantano un dispositivo di calibro fisso, che rende il flusso più prevedibile ma non regolabile. La trabeculectomia consente in media riduzioni pressorie maggiori.</p></div></div>
+      <div class="accordion-item"><button class="accordion-btn"><span>Qual è la differenza rispetto alla trabeculectomia?</span><span class="icon">+</span></button><div class="accordion-body"><p>Entrambe creano una bozza filtrante sotto la congiuntiva. La trabeculectomia lo fa costruendo uno sportello sclerale con suture regolabili, che permettono di modulare il deflusso dopo l'intervento; le MIBS impiantano un dispositivo di calibro fisso, che rende il flusso più prevedibile ma meno regolabile: l'unico margine è il filo interno (ripcord), quando è stato inserito, che si può sfilare in ambulatorio. La trabeculectomia consente in media riduzioni pressorie maggiori.</p></div></div>
       <div class="accordion-item"><button class="accordion-btn"><span>E rispetto alle MIGS?</span><span class="icon">+</span></button><div class="accordion-body"><p>Le MIGS lavorano dentro le vie di deflusso naturali e non formano alcuna bozza: sono più sicure ma abbassano meno la pressione. Le MIBS portano il liquido sotto la congiuntiva, quindi ottengono di più, al prezzo di un post-operatorio più attento.</p></div></div>
       <div class="accordion-item"><button class="accordion-btn"><span>Si forma comunque la bozza?</span><span class="icon">+</span></button><div class="accordion-body"><p>Sì, ed è proprio ciò che fa funzionare l'intervento. Si trova sotto la palpebra superiore e in condizioni normali non è visibile a occhio nudo.</p></div></div>
       <div class="accordion-item"><button class="accordion-btn"><span>È adatta a tutti?</span><span class="icon">+</span></button><div class="accordion-body"><p>No. Serve una congiuntiva integra, quindi non è indicata negli occhi già sottoposti a chirurgie che l'hanno cicatrizzata: in quei casi il riferimento resta l'impianto drenante.</p></div></div>
@@ -431,18 +459,5 @@
 <script src="../js/layout.js"></script>
 <script src="../js/main.js"></script>
 <script>injectLayout('mibs', '../');</script>
-<script>
-  // Il visore 3D pesa circa 150 KB: si scarica solo quando la sezione si avvicina.
-  (function () {
-    var x = document.getElementById('xen3d');
-    if (!x || !('IntersectionObserver' in window)) return;
-    var o = new IntersectionObserver(function (v) {
-      if (!v[0].isIntersecting) return;
-      o.disconnect();
-      import('../js/xen3d.js').then(function (m) { m.avvia(x); }).catch(function () {});
-    }, { rootMargin: '400px' });
-    o.observe(x);
-  })();
-</script>
 </body>
 </html>

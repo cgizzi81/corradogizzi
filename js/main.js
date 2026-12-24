@@ -128,3 +128,15 @@ document.addEventListener('DOMContentLoaded', () => {
   initAccordion();
   initContactForm();
 });
+
+// ── Modelli 3D dei dispositivi ─────────────────────────────
+// Il visore pesa circa 150 KB: si scarica solo quando un modello si avvicina.
+document.querySelectorAll('.modello3d').forEach(el => {
+  if (!('IntersectionObserver' in window)) return;
+  const oss = new IntersectionObserver(v => {
+    if (!v[0].isIntersecting) return;
+    oss.disconnect();
+    import('/js/modelli3d.js').then(m => m.avvia(el)).catch(() => {});   // se non parte resta la foto
+  }, { rootMargin: '300px' });
+  oss.observe(el);
+});

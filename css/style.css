@@ -430,24 +430,26 @@ footer :focus-visible,
   .autore-foto{width:64px;height:64px;}
 }
 
-/* ── Visore 3D dello XEN63 (chirurgia/mibs.html) ── */
-.xen3d-palco{position:relative;overflow:hidden;aspect-ratio:1160/560;background:radial-gradient(ellipse at 50% 45%,var(--navy-light) 0%,var(--navy) 75%);border-radius:var(--radius);box-shadow:var(--shadow-md);}
-.xen3d-palco img,.xen3d-palco canvas{position:absolute;inset:0;width:100%;height:100%;display:block;}
-.xen3d-palco img{object-fit:contain;}
-.xen3d-palco canvas{cursor:grab;touch-action:pan-y;}
-.xen3d-palco canvas:active{cursor:grabbing;}
-.xen3d-palco canvas:focus-visible{outline:3px solid var(--gold-light);outline-offset:-3px;}
-.xen3d--pronto .xen3d-palco img{display:none;}
-.xen3d-quota{position:absolute;left:0;top:0;color:var(--white);font-size:1rem;font-weight:700;white-space:nowrap;pointer-events:none;text-shadow:0 1px 6px var(--navy);}
+/* ── Modelli 3D dei dispositivi (chirurgia/: mibs, migs, impianti-drenanti) ── */
+.modello3d-palco{position:relative;overflow:hidden;aspect-ratio:1160/560;background:radial-gradient(ellipse at 50% 45%,var(--navy-light) 0%,var(--navy) 75%);border-radius:var(--radius);box-shadow:var(--shadow-md);}
+.modello3d-palco img,.modello3d-palco canvas{position:absolute;inset:0;width:100%;height:100%;display:block;}
+.modello3d-palco img{object-fit:contain;}
+.modello3d-palco canvas{cursor:grab;touch-action:pan-y;}
+.modello3d-palco canvas:active{cursor:grabbing;}
+.modello3d-palco canvas:focus-visible{outline:3px solid var(--gold-light);outline-offset:-3px;}
+.modello3d--pronto .modello3d-palco img{display:none;}
+.modello3d-palco svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;stroke:var(--gold-light);stroke-width:1.3;fill:var(--gold-light);filter:drop-shadow(0 0 1px var(--navy)) drop-shadow(0 0 2px var(--navy));}
+.modello3d-titolo{margin:0 0 1rem;}
+.modello3d + .modello3d-titolo{margin-top:3.5rem;}
+.modello3d-quota{position:absolute;left:0;top:0;color:var(--white);font-size:1rem;font-weight:700;white-space:nowrap;pointer-events:none;text-shadow:0 0 3px var(--navy),0 0 3px var(--navy),0 1px 8px var(--navy),0 0 12px var(--navy);}
 /* I comandi compaiono solo quando il visore è davvero partito */
-.xen3d-comandi,.xen3d-nota{display:none;}
-.xen3d--pronto .xen3d-comandi{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.75rem;margin-top:1rem;}
-.xen3d--pronto .xen3d-nota{display:block;}
-.xen3d-gruppo{display:flex;gap:.5rem;}
-.xen3d-gruppo button{min-height:44px;min-width:44px;padding:.5rem 1.1rem;font:700 .95rem var(--font-body);color:var(--navy);background:var(--white);border:2px solid var(--gold);border-radius:var(--radius);cursor:pointer;}
-.xen3d-gruppo button:hover{background:var(--gold-pale);}
-.xen3d-gruppo button[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:var(--white);}
-.xen3d-gruppo button:focus-visible{outline:3px solid var(--gold-deep);outline-offset:2px;}
-.xen3d-testo{max-width:760px;margin-top:1.25rem;min-height:3.5rem;}
-.xen3d-nota{max-width:760px;margin-top:.5rem;font-size:.9rem;color:var(--gray-600);}
-@media(max-width:600px){.xen3d-palco{aspect-ratio:4/3;}.xen3d-gruppo button{padding:.5rem .8rem;}}
+.modello3d-comandi{display:none;}
+.modello3d--pronto .modello3d-comandi{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.75rem;margin-top:1rem;}
+.modello3d-gruppo{display:flex;flex-wrap:wrap;gap:.5rem;}
+.modello3d-gruppo button{min-height:44px;min-width:44px;padding:.5rem 1.1rem;font:700 .95rem var(--font-body);color:var(--navy);background:var(--white);border:2px solid var(--gold);border-radius:var(--radius);cursor:pointer;}
+.modello3d-gruppo button:hover{background:var(--gold-pale);}
+.modello3d-gruppo button[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:var(--white);}
+.modello3d-gruppo button:focus-visible{outline:3px solid var(--gold-deep);outline-offset:2px;}
+.modello3d-testo{max-width:760px;margin-top:1.25rem;min-height:3.5rem;}
+.modello3d-nota{max-width:760px;margin-top:1.5rem;font-size:.9rem;color:var(--gray-600);}
+@media(max-width:600px){.modello3d-palco{aspect-ratio:4/3;}.modello3d-gruppo button{padding:.5rem .8rem;}.modello3d-quota{font-size:.78rem;}}
