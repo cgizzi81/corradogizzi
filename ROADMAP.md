@@ -218,7 +218,7 @@ Nella pagina MIBS sono cambiate anche le frasi su spessore del tubicino e regola
 
 Aggiunta anche la **trabeculectomia** (`trabeculectomia.html`, cinque viste): non è un dispositivo, quindi la scena è
 costruita nel codice (`tools/modelli3d/trabeculectomia.js`) su tre foto intraoperatorie di Corrado, che non sono nel
-repository. Confermato da Corrado il 25/12: sportello 5 x 2 mm con tagli laterali che si fermano prima del limbus e
+repository. Confermato da Corrado il 25/12: sportello 5 x 2 mm, squadrato (bordi dritti, angoli vivi), con tagli laterali che si fermano prima del limbus e
 cerniera continua, iridectomia triangolare fino alla radice dell'iride, quattro punti congiuntivali (due a borsa di
 tabacco ai lati, due a materassaio orizzontale al centro), bozza ampia e posteriore, testo sulle rilasciabili.
 Da rivedere: il risultato e i testi nuovi. Stimate: fine dei tagli (0,75 mm dal limbus), sclerostomia, misure dell'iridectomia.

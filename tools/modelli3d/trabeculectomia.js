@@ -19,8 +19,12 @@ const RIF = 0.64;
 
 // Le fette fra due meridiani si allargano verso dietro: questa deformazione rende lo sportello rettangolare
 function squadraPunto(v) {
-  const { x, y, z } = v, u = Math.hypot(x, y), th = Math.atan2(u, z), d = Math.atan2(-x, y) * 180 / Math.PI, a = Math.abs(d);
+  let { x, y, z } = v, u = Math.hypot(x, y), th = Math.atan2(u, z), d = Math.atan2(-x, y) * 180 / Math.PI, a = Math.abs(d);
   if (a > 50 || a < 1e-9 || th > 1.1) return v;
+  // il bordo posteriore è un taglio dritto, non un arco parallelo al limbus: ai lati si va un po' più indietro
+  const R = Math.hypot(u, z), dritto = Math.atan(Math.tan(Z) / Math.cos(rad(Math.min(a, F) * Math.sin(RIF) / Math.sin(Z)))) - Z;
+  th += dritto * (1 - liscio((a - F) / 20)) * (th < Z ? liscio((th - 0.58) / (Z - 0.58)) : 1 - liscio((th - Z) / 0.35));
+  u = R * Math.sin(th); z = R * Math.cos(th);
   const w = 1 + (Math.sin(RIF) / Math.sin(Math.max(0.5, Math.min(0.78, th))) - 1) * (1 - liscio((th - 0.78) / 0.3)) * liscio((u - 3) / 2);
   const e = rad(90 + Math.sign(d) * (a <= F ? a * w : F * w + (a - F) * (50 - F * w) / (50 - F)));
   return v.set(u * Math.cos(e), u * Math.sin(e), z);
@@ -46,10 +50,14 @@ function sullembo(t, d, R, gradi, piega) {
   const chiuso = (q, r) => squadraPunto(suGlobo(r, q, 90 + d)), tc = cernieraA(d);
   if (!gradi || t <= tc) return chiuso(t, R);
   const o = chiuso(tc, 12), n = new Vector3(0, o.y, o.z).normalize(), e = new Vector3(0, n.z, -n.y);
-  const S = (t - tc) * 12, fi = s => rad(gradi) * liscio(s / piega) - s / 12, p = o.clone(), K = 40;
-  for (let i = 0; i < K; i++) { const f = fi((i + 0.5) * S / K); p.addScaledVector(e, Math.cos(f) * S / K).addScaledVector(n, Math.sin(f) * S / K); }
+  const lung = q => { const c = chiuso(q, 12); return Math.hypot(c.y - o.y, c.z - o.z); };
+  const S = lung(t), fi = s => rad(gradi) * liscio(s / piega) - s / 12, p = o.clone(), K = 40;
+  const avanza = (q, L) => { for (let i = 0; i < K; i++) { const f = fi((i + 0.5) * L / K); q.addScaledVector(e, Math.cos(f) * L / K).addScaledVector(n, Math.sin(f) * L / K); } return q; };
+  avanza(p, S);
   const f = fi(S), h = R - 12;
   p.addScaledVector(e, -Math.sin(f) * h).addScaledVector(n, Math.cos(f) * h);
+  // sollevato, il margine libero resta una linea dritta con gli angoli vivi, anche se la cerniera è curva
+  if (gradi > 45 && Math.abs(d) > 1e-6) { const L = lung(Z); p.add(sullembo(Z, 0, 12, gradi, piega).sub(avanza(o.clone(), L)).setX(0).multiplyScalar((S / L) ** 1.3)); }
   return p.setX(chiuso(t, R).x);
 }
 
@@ -117,9 +125,9 @@ export function trabeculectomia(_, occhio, prof) {
     return [[[B, Z], [90 - F, 90 + F], 32], [[A, A1], [90 - F, 90 + F], 32], [[A1, B], [90 - F, 90 - H], 12], [[A1, B], [90 + H, 90 + F], 12]].map(([t, f, n]) => pezzo(squadra(velo(h, t, f, 14, n)), m)); };
   // incisione: la linea sottile che segna i tre lati dello sportello
   const incisione = () => {
-    const y0 = TAGLI, y1 = (Z - LIMBUS) * 12, l = 12 * Math.sin(RIF) * rad(F);
-    const punti = [...serie(y0, y1, 12).map(y => su(-l, y, 0.012)), ...serie(-l, l, 24).map(x => su(x, y1, 0.012)), ...serie(y1, y0, 12).map(y => su(l, y, 0.012))];
-    return pezzo(new TubeGeometry(new CatmullRomCurve3(punti, false, 'centripetal'), 120, 0.028, 6), new MeshStandardMaterial({ color: 0xa4574a, roughness: 0.8 }));
+    const m = new MeshStandardMaterial({ color: 0xa4574a, roughness: 0.8 }), q = (t, d) => squadraPunto(suGlobo(12.012, t, 90 + d)), T = LIMBUS + TAGLI / 12;
+    // tre tagli separati, così gli angoli restano vivi
+    return insieme([-F, F].map(d => serie(T, Z, 12).map(t => q(t, d))).concat([serie(-F, F, 24).map(d => q(Z, d))]).map(c => pezzo(new TubeGeometry(new CatmullRomCurve3(c, false, 'centripetal'), 60, 0.028, 6), m)));
   };
 
   // ── Suture rilasciabili: cappio, tratto annodato sullo sportello, filo che entra nella cornea ──
@@ -135,8 +143,8 @@ export function trabeculectomia(_, occhio, prof) {
     return g;
   }
   const SUTURE = [
-    { da: [-2.75, 2.25], a: [-1.6, 1.1], giu: [[-1.25, 0.65], [-1.1, 0.1], [-1.3, -0.55], [-1.75, -1.1]] },
-    { da: [2.75, 2.25], a: [1.6, 1.1], giu: [[1.25, 0.65], [1.1, 0.1], [1.3, -0.55], [1.75, -1.1]] },
+    { da: [-2.85, 2.6], a: [-1.6, 1.1], giu: [[-1.25, 0.65], [-1.1, 0.1], [-1.3, -0.55], [-1.75, -1.1]] },
+    { da: [2.85, 2.6], a: [1.6, 1.1], giu: [[1.25, 0.65], [1.1, 0.1], [1.3, -0.55], [1.75, -1.1]] },
     { da: [0, 2.6], a: [0, 1.15], giu: [[0.02, 0.65], [0.08, 0.1], [0.2, -0.6], [0.38, -1.15]] },
   ];
   // il tratto nascosto nello spessore della cornea, in trasparenza
