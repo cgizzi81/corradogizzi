@@ -23,6 +23,11 @@
 [functions."gocce-invia"]
   schedule = "*/15 * * * *"
 
+# Cancella i dati dei moduli oltre i 12 mesi dichiarati nella privacy policy.
+[functions."pulizia-dati"]
+  schedule = "0 5 1 * *"
+  external_node_modules = ["imapflow"]
+
 [[redirects]]
   from   = "https://www.corradogizzi.it/*"
   to     = "https://corradogizzi.it/:splat"
@@ -115,6 +120,12 @@
   to = "/404.html"
   status = 404
   force = true
+
+# I caratteri non cambiano mai a parità di nome.
+[[headers]]
+  for = "/assets/fonts/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
 
 [[headers]]
   for = "/*"

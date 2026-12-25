@@ -119,6 +119,56 @@ function initContactForm() {
   });
 }
 
+// ── Mappe e calendario: servizi esterni solo su richiesta ──
+// Finché non si preme il bottone, a Google e a Calendly non parte nessuna
+// richiesta. Il bottone è un link vero: senza JavaScript apre il servizio in
+// una scheda nuova.
+let calendly;
+function caricaCalendly() {
+  calendly ??= new Promise((ok, no) => {
+    const base = 'https://assets.calendly.com/assets/external/widget';
+    document.head.append(Object.assign(document.createElement('link'), { rel: 'stylesheet', href: base + '.css' }));
+    document.head.append(Object.assign(document.createElement('script'), { src: base + '.js', onload: ok, onerror: no }));
+  });
+  return calendly;
+}
+
+async function mostraEsterno(el) {
+  if (!el || el.classList.contains('aperto')) return;
+  const { mappa, titolo, calendario } = el.dataset;
+  if (mappa) {
+    el.replaceChildren(Object.assign(document.createElement('iframe'), { className: 'map-full', src: mappa, title: titolo, allowFullscreen: true }));
+  } else {
+    const link = el.querySelector('.btn');
+    const testo = link.textContent;
+    link.textContent = 'Apro il calendario…';
+    try { await caricaCalendly(); } catch {
+      // Bloccato o senza rete: resta il link, che apre Calendly in una scheda.
+      calendly = undefined;
+      link.textContent = testo;
+      el.dataset.fallito = '1';
+      el.querySelector('p').textContent = 'Il calendario non si è caricato. Premi di nuovo per aprirlo in una scheda nuova, oppure prenota per telefono.';
+      return;
+    }
+    if (el.classList.contains('aperto')) return;
+    el.replaceChildren();
+    window.Calendly.initInlineWidget({ url: calendario, parentElement: el });
+  }
+  el.classList.add('aperto');
+  el.tabIndex = -1;
+  el.focus({ preventScroll: true });
+}
+
+function initEsterni() {
+  document.querySelectorAll('.esterno').forEach(el => {
+    el.querySelector('.btn').addEventListener('click', e => {
+      if (el.dataset.fallito) return;
+      e.preventDefault();
+      mostraEsterno(el);
+    });
+  });
+}
+
 // ── Init ───────────────────────────────────────────────────
 document.addEventListener('DOMContentLoaded', () => {
   initNavbar();
@@ -127,6 +177,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initCookies();
   initAccordion();
   initContactForm();
+  initEsterni();
 });
 
 // ── Modelli 3D dei dispositivi ─────────────────────────────

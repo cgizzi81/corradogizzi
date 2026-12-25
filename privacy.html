@@ -23,9 +23,8 @@
   <meta property="og:title" content="Privacy Policy | Dott. Corrado Gizzi">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://corradogizzi.it/privacy.html">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Lato:wght@300;400;700&display=swap">
+  <link rel="preload" href="/assets/fonts/lato-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/caratteri.css">
   <link rel="stylesheet" href="css/style.css">
   <style>
     .prose { max-width:760px; }
@@ -48,7 +47,7 @@
 <section class="section section--white">
   <div class="container">
     <div class="prose-blog">
-      <p><strong>Titolare del trattamento:</strong> Dott. Corrado Gizzi, <a href="mailto:info@corradogizzi.it">info@corradogizzi.it</a><br>
+      <p><strong>Titolare del trattamento:</strong> Dott. Corrado Gizzi, P. IVA 03809751203, <a href="mailto:info@corradogizzi.it">info@corradogizzi.it</a><br>
       <strong>Ultimo aggiornamento:</strong> 25 dicembre 2026</p>
       <p>Questa informativa riguarda il sito corradogizzi.it e l'app web «Le Mie Gocce». Non riguarda
       i dati raccolti durante la visita in ambulatorio.</p>
@@ -57,8 +56,8 @@
       <ul>
         <li>Il sito non usa cookie di profilazione e non fa pubblicità.</li>
         <li>I dati che scrivi nei moduli servono solo a risponderti. Non vengono venduti né ceduti.</li>
-        <li>Calendario di prenotazione, mappe e caratteri tipografici sono forniti da servizi esterni
-        (Calendly e Google), che ricevono alcuni dati tecnici quando apri le pagine che li contengono.</li>
+        <li>Il calendario di prenotazione e le mappe sono di servizi esterni (Calendly e Google): si caricano
+        solo se premi il bottone per aprirli.</li>
       </ul>
 
       <h2>1. Quali dati, perché e su quale base</h2>
@@ -107,8 +106,8 @@
       ti riguarda viene presa in modo automatico.</p>
 
       <h2>2. A chi arrivano i dati</h2>
-      <p>Oltre al titolare e a chi gestisce gli appuntamenti nelle due sedi, i dati passano dai fornitori dei
-      servizi che usiamo:</p>
+      <p>Oltre al titolare, gli appuntamenti li vede la segreteria dell'ambulatorio in cui prenoti, tramite il
+      Google Calendar della sede. I dati passano poi dai fornitori dei servizi che usiamo:</p>
       <ul>
         <li><strong>Netlify</strong> (Stati Uniti): ospita il sito, riceve i moduli e conserva le iscrizioni ai
         promemoria dell'app. <a href="https://www.netlify.com/privacy/" target="_blank" rel="noopener">Informativa di Netlify</a></li>
@@ -118,9 +117,8 @@
         <a href="https://calendly.com/legal/privacy-notice" target="_blank" rel="noopener">Informativa di Calendly</a></li>
         <li><strong>Umami</strong> (Stati Uniti): statistiche di visita.
         <a href="https://umami.is/privacy" target="_blank" rel="noopener">Informativa di Umami</a></li>
-        <li><strong>Google</strong>: Google Calendar per gli appuntamenti; Google Fonts per i caratteri del sito, che
-        su ogni pagina riceve l'indirizzo IP e il tipo di browser; Google Maps nella pagina
-        «<a href="/ambulatori.html">Ambulatori</a>». <a href="https://policies.google.com/privacy?hl=it" target="_blank" rel="noopener">Informativa di Google</a></li>
+        <li><strong>Google</strong>: Google Calendar per gli appuntamenti; Google Maps nella pagina
+        «<a href="/ambulatori.html">Ambulatori</a>», se apri la mappa. <a href="https://policies.google.com/privacy?hl=it" target="_blank" rel="noopener">Informativa di Google</a></li>
         <li><strong>Il servizio di notifiche del tuo telefono</strong> (per esempio Google su Android, Apple su
         iPhone), se attivi i promemoria dell'app.</li>
       </ul>
@@ -133,9 +131,11 @@
 
       <h2>4. Per quanto tempo</h2>
       <ul>
-        <li><strong>Moduli, e-mail e prenotazioni:</strong> il tempo necessario a gestire la richiesta, e comunque
-        non oltre 12 mesi. Se diventi paziente, i dati della visita seguono le regole della documentazione
-        sanitaria.</li>
+        <li><strong>Moduli ed e-mail:</strong> il tempo necessario a gestire la richiesta, e comunque non oltre
+        12 mesi.</li>
+        <li><strong>Appuntamenti:</strong> restano nell'agenda dell'ambulatorio per il tempo che serve a seguirti.
+        Se la visita non si è svolta puoi chiederne la cancellazione in qualsiasi momento. I dati della visita
+        seguono le regole della documentazione sanitaria.</li>
         <li><strong>Promemoria dell'app:</strong> finché non li disattivi, o finché il telefono non risulta più
         raggiungibile.</li>
         <li><strong>Obblighi di legge:</strong> se la legge impone tempi più lunghi, valgono quelli.</li>
@@ -144,12 +144,13 @@
       <h2>5. Cookie e memoria del browser</h2>
       <p>Il sito non installa cookie propri. Usa la memoria del browser (localStorage) per ricordare che hai chiuso
       l'avviso sui cookie e, nell'app, i tuoi orari e i tuoi colliri.</p>
-      <p>I servizi esterni possono installarne di loro:</p>
+      <p>I servizi esterni possono installarne di loro, ma solo dopo che li hai aperti con il loro bottone:</p>
       <ul>
-        <li><strong>Pagina «Prenota»:</strong> il calendario di Calendly usa cookie di sicurezza (<code>__cf_bm</code> e
+        <li><strong>Pagina «Prenota»:</strong> se apri il calendario, Calendly usa cookie di sicurezza (<code>__cf_bm</code> e
         <code>_cfuvid</code>, che durano meno di un giorno o fino alla chiusura del browser) e il controllo
-        anti-abuso reCAPTCHA di Google (<code>_GRECAPTCHA</code>, circa 6 mesi).</li>
-        <li><strong>Pagina «Ambulatori»:</strong> le mappe di Google si collegano ai server di Google e possono
+        anti-abuso reCAPTCHA di Google (<code>_GRECAPTCHA</code>, circa 6 mesi). Calendly mostra poi un suo avviso,
+        con cui scegli se accettare altri cookie, e ricorda la scelta (<code>OptanonConsent</code>).</li>
+        <li><strong>Pagina «Ambulatori»:</strong> se apri una mappa, il browser si collega ai server di Google, che possono
         leggere o installare cookie, soprattutto se hai già usato un servizio Google con lo stesso browser.</li>
       </ul>
       <p>Puoi cancellare o bloccare i cookie dalle impostazioni del browser: il resto del sito continua a

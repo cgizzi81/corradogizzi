@@ -177,14 +177,14 @@ function getFooterHTML() {
       </div>
     </div>
     <div class="footer-bottom">
-      <p>© <span id="footer-year">2026</span> Dott. Corrado Gizzi. Tutti i diritti riservati.</p>
+      <p>© <span id="footer-year">2026</span> Dott. Corrado Gizzi. P. IVA 03809751203. Tutti i diritti riservati.</p>
       <a href="/privacy.html">Privacy Policy</a>
     </div>
   </div>
 </footer>
 
 <div id="cookie-banner">
-  <span>Il sito usa solo cookie tecnici propri. Mappe e prenotazione online sono servizi esterni (Google, Calendly). <a href="/privacy.html">Privacy</a></span>
+  <span>Il sito non installa cookie. Mappe e calendario sono servizi esterni (Google, Calendly) e si caricano solo se li apri. <a href="/privacy.html">Privacy</a></span>
   <button class="btn btn-primary" id="cookie-accept">Ho capito</button>
 </div>`;
 }

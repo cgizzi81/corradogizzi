@@ -190,6 +190,6 @@ Email notification**, destinatario `info@corradogizzi.it`.
 
 Sono descritte in `CLAUDE.md`, insieme alle convenzioni SEO e di accessibilità.
 In sintesi: dominio canonico senza `www`, meta tag completi, JSON-LD, una riga
-nella `sitemap.xml`, e i tre `<link>` dei font copiati nell'`<head>`.
+nella `sitemap.xml`, e le due righe dei caratteri copiate nell'`<head>`.
 
 ---

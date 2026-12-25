@@ -1,0 +1,8 @@
+/* Caratteri ospitati sul sito dal 25/12/2026: caricandoli da Google, ogni visita
+   consegnava a Google l'indirizzo IP del visitatore. Licenze OFL in assets/fonts/.
+   Playfair è un file variabile: copre tutti i pesi da 400 a 900. */
+@font-face{font-family:'Lato';font-weight:400;font-display:swap;src:url(/assets/fonts/lato-400.woff2) format('woff2');}
+@font-face{font-family:'Lato';font-weight:700;font-display:swap;src:url(/assets/fonts/lato-700.woff2) format('woff2');}
+@font-face{font-family:'Lato';font-weight:900;font-display:swap;src:url(/assets/fonts/lato-900.woff2) format('woff2');}
+@font-face{font-family:'Playfair Display';font-weight:400 900;font-display:swap;src:url(/assets/fonts/playfair.woff2) format('woff2');}
+@font-face{font-family:'Playfair Display';font-style:italic;font-weight:400 900;font-display:swap;src:url(/assets/fonts/playfair-corsivo.woff2) format('woff2');}

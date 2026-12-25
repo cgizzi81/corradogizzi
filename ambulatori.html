@@ -26,9 +26,8 @@
   <meta property="og:url" content="https://corradogizzi.it/ambulatori.html">
   <meta property="og:image" content="https://corradogizzi.it/assets/foto.jpg">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Lato:wght@300;400;700&display=swap">
+  <link rel="preload" href="/assets/fonts/lato-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/caratteri.css">
   <link rel="stylesheet" href="css/style.css">
   <script type="application/ld+json">
   {
@@ -202,9 +201,10 @@
           </p>
         </div>
       </div>
-      <iframe class="map-full" loading="lazy"
-        src="https://maps.google.com/maps?q=Via+del+Lavoro+44+Bologna+Italy&output=embed"
-        title="Life Clinic Bologna" allowfullscreen></iframe>
+      <div class="esterno esterno--mappa" data-mappa="https://maps.google.com/maps?q=Via+del+Lavoro+44+Bologna+Italy&output=embed" data-titolo="Mappa: Life Clinic Bologna">
+        <a class="btn btn-outline" href="https://www.google.com/maps/search/?api=1&query=Via+del+Lavoro+44+Bologna" target="_blank" rel="noopener">Mostra la mappa</a>
+        <p>La mappa è di Google, che aprendola riceve il tuo indirizzo IP.</p>
+      </div>
     </div>
   </div>
 </section>
@@ -261,9 +261,10 @@
           </p>
         </div>
       </div>
-      <iframe class="map-full" loading="lazy"
-        src="https://maps.google.com/maps?q=Via+Galileo+Galilei+2+Faenza+Italy&output=embed"
-        title="Le Cicogne Faenza" allowfullscreen></iframe>
+      <div class="esterno esterno--mappa" data-mappa="https://maps.google.com/maps?q=Via+Galileo+Galilei+2+Faenza+Italy&output=embed" data-titolo="Mappa: Le Cicogne Faenza">
+        <a class="btn btn-outline" href="https://www.google.com/maps/search/?api=1&query=Via+Galileo+Galilei+2+Faenza" target="_blank" rel="noopener">Mostra la mappa</a>
+        <p>La mappa è di Google, che aprendola riceve il tuo indirizzo IP.</p>
+      </div>
     </div>
   </div>
 </section>

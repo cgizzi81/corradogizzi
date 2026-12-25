@@ -161,7 +161,7 @@ Ogni nuova pagina indicizzabile richiede:
 2. `<meta name="description">` di 140-160 caratteri, scritta per il click non per il crawler
 3. `<link rel="canonical">` assoluto
 4. blocco Open Graph completo (`og:site_name`, `og:locale`, `og:title`, `og:description`, `og:type`, `og:url`, `og:image`) + `twitter:card`
-5. i tre `<link>` dei font Google (preconnect ×2 + stylesheet) — **non** usare `@import` nel CSS: si scaricherebbe in serie dopo il CSS, ritardando il rendering
+5. le due righe dei caratteri: `<link rel="preload" href="/assets/fonts/lato-400.woff2" …>` e `<link rel="stylesheet" href="/css/caratteri.css">`, prima di `style.css`. I caratteri stanno sul sito: **mai** ricollegarli a Google, la privacy policy dichiara che non riceve nulla
 6. JSON-LD in `@graph` con almeno un `BreadcrumbList`
 7. una riga in `sitemap.xml`
 
