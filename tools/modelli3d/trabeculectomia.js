@@ -3,7 +3,7 @@
 // indicazioni di Corrado (25/12/2026): sportello 5 x 2 mm con i tagli laterali che si fermano prima del limbus,
 // iridectomia triangolare fino alla radice dell'iride, quattro punti congiuntivali. Misure in mm.
 import { Group, Mesh, MeshPhysicalMaterial, MeshStandardMaterial, DoubleSide, TubeGeometry, CatmullRomCurve3, Vector3, SphereGeometry } from 'three';
-import { LIMBUS, suGlobo, nelPiano, rotazione, velo, facciaVelo, geo, rad } from './forme.js';
+import { LIMBUS, suGlobo, nelPiano, rotazione, velo, facciaVelo, geo, rad, cassa } from './forme.js';
 import { TESSUTI, chiudi } from './occhio.js';
 
 const P = (R, t) => [R * Math.sin(t), R * Math.cos(t)];
@@ -33,14 +33,6 @@ function squadra(g) {
   const p = g.attributes.position, v = new Vector3();
   for (let i = 0; i < p.count; i++) p.setXYZ(i, ...squadraPunto(v.fromBufferAttribute(p, i)));
   return g;
-}
-
-// Solido a sei facce descritto da pos(a, b, c), con a, b, c da 0 a 1
-function cassa(pos, na, nb) {
-  const P = [], I = [];
-  const faccia = (f, n, m) => { const o = P.length / 3; for (let i = 0; i <= n; i++) for (let k = 0; k <= m; k++) { P.push(...f(i / n, k / m)); if (i && k) { const j = o + i * (m + 1) + k; I.push(j, j - 1, j - m - 1, j - 1, j - m - 2, j - m - 1); } } };
-  for (const e of [0, 1]) { faccia((a, b) => pos(a, b, e), na, nb); faccia((a, c) => pos(a, e, c), na, 1); faccia((b, c) => pos(e, b, c), nb, 1); }
-  return geo(P, null, I);
 }
 
 // Un punto dello sportello: t = angolo dall'asse, d = gradi dal centro, R = raggio a sportello chiuso. La cerniera è

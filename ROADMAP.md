@@ -209,11 +209,11 @@ titolo. Richiede Playwright; se manca, lo script lo dice e si ferma senza romper
 Un articolo che dichiara `immagine: /assets/…` nel front matter usa quella al posto della
 card, e il generatore lo salta.
 
-### Dispositivi in 3D — da revisionare (25/12/2026)
+### Dispositivi in 3D — approvati, da pubblicare (25/12/2026)
 
 Quattro modelli su `revisione`, ognuno con la vista «Nell'occhio»: XEN63 e Preserflo in `chirurgia/mibs.html`,
-PAUL in `impianti-drenanti.html`, iStent inject W in `migs.html`. Testi e modelli aspettano l'approvazione di
-Corrado; poi si aggiorna la data di revisione di ogni pagina (blocco autore e `lastReviewed`).
+PAUL in `impianti-drenanti.html`, iStent inject W in `migs.html`. Testi approvati da Corrado
+il 25/12 e date di revisione aggiornate sulle quattro pagine. **La pubblicazione la fa Corrado dalla chat «sito»**, insieme alle altre modifiche.
 Nella pagina MIBS sono cambiate anche le frasi su spessore del tubicino e regolazione del flusso (ripcord).
 
 Aggiunta anche la **trabeculectomia** (`trabeculectomia.html`, cinque viste): non è un dispositivo, quindi la scena è
@@ -223,7 +223,9 @@ cerniera continua, iridectomia triangolare fino alla radice dell'iride, quattro 
 tabacco ai lati, due a materassaio orizzontale al centro), bozza ampia e posteriore, testo sulle rilasciabili.
 Il 25/12 Corrado ha approvato modelli e testi sotto i modelli 3D (tagli a 0,75 mm dal limbus, punti, celletta del PAUL compresi).
 Dopo l'approvazione, sul PAUL: patch fino al limbus, punta del tubo obliqua con l'apertura in avanti (vista «La punta»,
-didascalia nuova), una sola legatura. **Restano da rivedere**: questi tre e le frasi cambiate nelle sezioni di `mibs.html`.
+didascalia nuova), una sola legatura. Poi, su sua indicazione: patch a spessore uniforme
+con bordi netti, ingresso del tubo allo sperone sclerale e radente all'iride (vista «La punta», in sezione).
+**Da guardare prima di pubblicare**: queste ultime correzioni e la didascalia di «La punta».
 
 Modelli fatti con Claude 3D Builds; sorgenti in `tools/modelli3d/`, visore in `js/modelli3d.js`, geometrie in
 `assets/3d/`. Misure reali: lunghezze, diametri, lumi, apertura delle alette, larghezza e profondità del piatto.

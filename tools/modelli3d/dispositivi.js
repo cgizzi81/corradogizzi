@@ -1,7 +1,7 @@
 // Che cosa mostra ogni visore: pezzi, inquadrature, etichette e percorsi del liquido. Misure in mm.
 // Anatomia e posizione degli impianti seguono le sezioni dei depliant (figure-brochure/sorgente/*-sagittale.mjs).
 import { Group, Mesh, MeshPhysicalMaterial, MeshStandardMaterial, MeshBasicMaterial, DoubleSide, TubeGeometry, CylinderGeometry, CircleGeometry, TorusGeometry, CatmullRomCurve3, Vector3, Quaternion, EdgesGeometry, BufferGeometry, Float32BufferAttribute, LineSegments, LineBasicMaterial } from 'three';
-import { LIMBUS, suGlobo, nelPiano, terna, rotazione, velo, facciaVelo, curva, piega, rad } from './forme.js';
+import { LIMBUS, suGlobo, nelPiano, terna, rotazione, velo, facciaVelo, curva, piega, rad, cassa } from './forme.js';
 import { TESSUTI } from './occhio.js';
 
 const sc = (R, th) => [R * Math.sin(th), R * Math.cos(th)], CY = -13.05;
@@ -117,8 +117,10 @@ function paul(geo, occhio) {
   };
   piatto.add(spigoli(geo.piatto, 24), celletta());
   piatto.applyMatrix4(m);
-  const I = da([4.2, -3.2]), U = sc(11.98, LIMBUS + 1.3 / 12), su = k => [I[0] + (U[0] - I[0]) * k, I[1] + (U[1] - I[1]) * k];
-  const c = curva([I, su(0.25), su(0.5), su(0.75), su(0.93), sc(12.13, LIMBUS + 1.3 / 12 + 0.04), sc(12.25, LIMBUS + 1.3 / 12 + 0.1), ...gamma(1.3 / 12 + 0.17, P0 + 2.07 * mm, 9).map(t => sc(12.27 + 0.18 * liscio((t - P0 + 0.03) / 0.12), LIMBUS + t))], FI);
+  // il tubo entra nell'occhio allo sperone sclerale e corre radente al piano dell'iride; fuori emerge dalla sclera
+  // circa 1,8 mm dietro il limbus
+  const FUORI = 0.15, I = [4.1, 9.836], U = [7.4, 9.45], su = k => [I[0] + (U[0] - I[0]) * k, I[1] + (U[1] - I[1]) * k];
+  const c = curva([I, su(0.25), su(0.5), su(0.75), su(0.93), sc(12.12, LIMBUS + FUORI + 0.04), sc(12.24, LIMBUS + FUORI + 0.1), ...gamma(FUORI + 0.17, P0 + 2.07 * mm, 9).map(t => sc(12.27 + 0.18 * liscio((t - P0 + 0.03) / 0.12), LIMBUS + t))], FI);
   // la punta in camera anteriore è tagliata obliqua, con l'apertura rivolta in avanti, verso la cornea
   const t0 = c.getTangentAt(0), P0T = c.getPointAt(0), avanti = V(0, 0, 1).addScaledVector(t0, -t0.z).normalize(), LUNGA = 1.6;
   const bisello = g => { const p = g.attributes.position, v = new Vector3(); for (let i = 0; i < p.count; i++) { v.fromBufferAttribute(p, i); const q = v.clone().sub(P0T), s = q.dot(t0); if (s < LUNGA) p.setXYZ(i, ...v.addScaledVector(t0, (RT + q.dot(avanti)) * 1.2 * (1 - Math.max(0, s) / LUNGA))); } g.computeVertexNormals(); return g; };
@@ -131,9 +133,14 @@ function paul(geo, occhio) {
   tubo.add(giraSu(pezzo(new TorusGeometry(RT + 0.02, 0.055, 10, 28), filo), c.getPointAt(kLeg), c.getTangentAt(kLeg)));   // una legatura di solito basta
 
   const lato = (f, t) => rad(f - FI) * 12 * Math.sin(t);
-  // innesto (patch) sul primo tratto del tubo, fino al limbus
-  const bordo = (x, a, b, s) => liscio((x - a) / s) * liscio((b - x) / s);
-  const patch = velo((t, f) => { const x = t - LIMBUS, l = lato(f, t); return 0.02 + 0.2 * Math.max(0, -x) / 0.046 + (0.5 * Math.exp(-((l / 0.5) ** 2)) + 0.28) * liscio((x + 0.042) / 0.022) * liscio((0.4 - x) / 0.05) * bordo(l, -2.1, 2.1, 0.35); }, [LIMBUS - 0.042, LIMBUS + 0.4], [30.5, 59.5], 50, 50);
+  // innesto (patch): una lamina di spessore uniforme, dai bordi netti, dal limbus in dietro. Segue la superficie
+  // dell'occhio e fa rilievo solo dove il tubo è già fuori dalla sclera
+  const SPESSO = 0.4, LARGO = 2.4, colmo = gamma(0, 1, 160).map(k => { const p = c.getPointAt(k), R = p.length(); return [Math.acos(p.z / R), Math.max(0, R + RT - 12)]; });
+  const sulTubo = t => { const i = Math.max(1, colmo.findIndex(q => q[0] >= t)), [a, b] = [colmo[i - 1], colmo[i]]; return a[1] + (b[1] - a[1]) * Math.max(0, Math.min(1, (t - a[0]) / (b[0] - a[0]))); };
+  const patch = (l0, l1) => pezzo(cassa((a, b, alto) => {
+    const t = LIMBUS - 0.044 + 0.47 * a, l = l0 + (l1 - l0) * b, sotto = 0.19 * Math.max(0, 0.525 - t) / 0.057 + sulTubo(t) * Math.exp(-((l / 0.46) ** 4));
+    return suGlobo(12.005 + sotto + alto * SPESSO, t, FI + l / (12 * Math.sin(t)) * 180 / Math.PI);
+  }, 70, 70), new MeshPhysicalMaterial({ color: 0xcfa968, roughness: 0.75, side: DoubleSide }));
   // liquido raccolto intorno al piatto, dentro la capsula
   const hL = (t, f) => { const x = t - LIMBUS, s = 1 - ((x - P0 - 0.66) / 0.8) ** 2 - (lato(f, t) / 11.9) ** 2; return s > 0 ? 1.55 * s ** 0.45 : 0; };
   const capsula = velo(hL, [LIMBUS + P0 - 0.14, LIMBUS + P0 + 1.46], [-18, 108], 90, 110);
@@ -148,7 +155,11 @@ function paul(geo, occhio) {
     g.computeVertexNormals();
     return pezzo(g, new MeshPhysicalMaterial({ color: 0xb5594a, roughness: 0.7, side: DoubleSide, transparent: true, opacity: 0.72 }), 4);
   };
-  const nellOcchio = insieme(occhio(null), piatto, tubo, pezzo(patch, new MeshPhysicalMaterial({ color: 0xcfa968, roughness: 0.75, side: DoubleSide })), pezzo(capsula, Object.assign(TESSUTI.acqua(), { opacity: 0.26 }), 3), muscolo(90, 7.7, 4.7), muscolo(0, 6.9, 4.4));
+  const nellOcchio = insieme(occhio(null), piatto, tubo, patch(-LARGO, LARGO), pezzo(capsula, Object.assign(TESSUTI.acqua(), { opacity: 0.26 }), 3), muscolo(90, 7.7, 4.7), muscolo(0, 6.9, 4.4));
+  // la punta in sezione lungo il tubo; tutto ruotato di 45° così il taglio è verticale, come negli altri dispositivi
+  const inSezione = insieme(occhio([-45, 45], true), tubo.clone(), patch(0, LARGO));
+  inSezione.rotation.z = rad(90 - FI);
+  const dritto = p => p.clone().applyAxisAngle(V(0, 0, 1), rad(90 - FI));
   const lungo = gamma(0, 1, 14).map(k => c.getPointAt(k)), P = (s, l) => suGlobo(12.75, LIMBUS + P0 + s * mm, FI + l / (12 * Math.sin(LIMBUS + P0 + s * mm)) * 180 / Math.PI);
   const flussi = [-1, -0.4, 0.4, 1].map(k => ({ n: 24, v: 0.085, r: 0.085, sopra: true,
     punti: [nelPiano(da([1.0, -2.3]), FI).add(V(-k, k, 0)), nelPiano(da([3, -2.8]), FI), ...lungo, P(5, k * 2), P(8, k * 5), P(10, k * 7.5)], largo: [0.8, 0.25, ...lungo.map(() => 0.02), 0.3, 0.8, 1.2] }));
@@ -163,7 +174,7 @@ function paul(geo, occhio) {
   const goccia = [{ n: 46, v: 0.07, r: 0.032, sopra: true, punti: [...asse.slice(2), sulPiatto(-5.6, 0, 12.45), sulPiatto(-5.15, 0, 12.45), sulPiatto(-4.8, 0, 12.44), sulPiatto(-4.1, 0, 12.45), sulPiatto(-2.6, 0, 12.45), sulPiatto(-0.8, 0, 12.45)], largo: [0.05, 0.05, 0.05, 0.05, 0.14, 0.16, 0.14, 0.35, 0.9, 1.5] }];
   const fine = V(-18.0, -5.8, 0), mezzaLarg = gamma(-10.95, 10.95, 24).map(l => [8.35 - 8 + 0.1, 0.9 - 12.6 + 12.6 * Math.cos(l / 12), 12.6 * Math.sin(l / 12)]);
   return {
-    gruppi: { intero: inPiedi(insieme(pezzo(geo.piatto, silicone()), spigoli(geo.piatto, 24), pezzo(geo.tubo, silicone()), celletta())), vicino, occhio: nellOcchio },
+    gruppi: { intero: inPiedi(insieme(pezzo(geo.piatto, silicone()), spigoli(geo.piatto, 24), pezzo(geo.tubo, silicone()), celletta())), vicino, punta: inSezione, occhio: nellOcchio },
     viste: {
       intero: { gruppo: 'intero', largo: 29, basso: 16, giro: -30, alto: 50, punto: [-4.4, -2.6, 0], archi: [mezzaLarg],
         etichette: [['Piatto: largo 21,9 mm', [0.45, 0.9, 0], [0.03, -0.17]], ['Tubo', [-13, -4.95, 0], [-0.05, -0.1]], ['Celletta', [-5.35, -0.76, 0], [0.1, 0.2]]] },
@@ -173,10 +184,11 @@ function paul(geo, occhio) {
         quote: [[[fine.x, fine.y + 0.33, -RT], [fine.x, fine.y + 0.33, RT], [0, 0.03, 0]], [[fine.x, fine.y - 0.33, -r], [fine.x, fine.y - 0.33, r], [0, 0.03, 0]]],
         guide: [[[fine.x, fine.y, -RT], [fine.x, fine.y + 0.33, -RT]], [[fine.x, fine.y, RT], [fine.x, fine.y + 0.33, RT]], [[fine.x - 0.01, fine.y, -r], [fine.x - 0.01, fine.y - 0.33, -r]], [[fine.x - 0.01, fine.y, r], [fine.x - 0.01, fine.y - 0.33, r]]],
         etichette: [['Diametro 0,467 mm', [fine.x, fine.y + 0.4, 0]], ['Lume 0,127 mm', [fine.x, fine.y - 0.4, 0]]] },
-      punta: { gruppo: 'occhio', largo: 7.5, basso: 5.2, giro: -26, alto: 30, punto: [...P0T.clone().add(V(-0.3, 0.2, 0))], etichette: [
-        ['Punta obliqua del tubo', P0T.clone().addScaledVector(t0, RT * 1.2), [-0.16, 0.12]], ['Innesto (patch)', suGlobo(12.8, LIMBUS + 0.08, 45), [0.1, -0.12]], ['Iride', nelPiano(da([3.4, -3.8]), 100), [-0.12, -0.05]], ['Pupilla', nelPiano(da([1.0, -3.9]), 200), [-0.12, 0.05]]] },
+      punta: { gruppo: 'punta', largo: 10.5, basso: 7.4, giro: 62, alto: 16, punto: [0, 6.5, 9.6], etichette: [
+        ['Punta obliqua del tubo', dritto(P0T).addScaledVector(dritto(t0), RT * 1.2), [-0.2, 0.05]], ['Sperone sclerale', suGlobo(11.33, 0.585, 90), [0.12, 0.17]], ['Innesto (patch)', suGlobo(12.2, LIMBUS + 0.08, 90), [-0.17, -0.1]],
+        ['Tubo', dritto(c.getPointAt(dove(LIMBUS + 0.3))), [0.1, -0.08]], ['Iride', nelPiano(da([3.0, -3.75]), 90), [-0.05, 0.16]], ['Cornea', nelPiano(da([3.6, -0.9]), 90), [-0.12, 0.0]], ['Sclera', suGlobo(11.65, LIMBUS + 0.42, 90), [0.12, 0.06]]] },
       occhio: { gruppo: 'occhio', largo: 30, basso: 24.5, giro: 62, alto: 33, punto: [0.6, 0.8, 0.3], flussi, etichette: [
-        ['Piatto', suGlobo(12.5, LIMBUS + P0 + 9 * mm, 47), [0.16, -0.1]], ['Tubo', c.getPointAt(dove(LIMBUS + 0.62)), [0.03, 0.12]], ['Innesto (patch)', suGlobo(12.8, LIMBUS + 0.22, 45), [-0.13, -0.15]],
+        ['Piatto', suGlobo(12.5, LIMBUS + P0 + 9 * mm, 47), [0.16, -0.1]], ['Tubo', c.getPointAt(dove(LIMBUS + 0.62)), [0.03, 0.12]], ['Innesto (patch)', suGlobo(12.9, LIMBUS + 0.24, 45), [-0.13, -0.15]],
         ['Legatura', c.getPointAt(kLeg).multiplyScalar(1.02), [-0.06, -0.17]], ['Muscolo retto superiore', suGlobo(12.9, LIMBUS + 0.85, 90), [-0.13, -0.05]], ['Muscolo retto laterale', suGlobo(12.9, LIMBUS + 0.85, 0), [0.07, 0.14]], ['Cornea', suGlobo(13, 0.15, 250), [-0.13, 0.08]]] },
     },
   };

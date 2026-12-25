@@ -118,3 +118,11 @@ export function piega(g, c, fi, L, passo = 0.12) {
   }
   return geo(pos, nor);
 }
+
+// Solido a sei facce descritto da pos(a, b, c), con a, b, c da 0 a 1
+export function cassa(pos, na, nb) {
+  const P = [], I = [];
+  const faccia = (f, n, m) => { const o = P.length / 3; for (let i = 0; i <= n; i++) for (let k = 0; k <= m; k++) { P.push(...f(i / n, k / m)); if (i && k) { const j = o + i * (m + 1) + k; I.push(j, j - 1, j - m - 1, j - 1, j - m - 2, j - m - 1); } } };
+  for (const e of [0, 1]) { faccia((a, b) => pos(a, b, e), na, nb); faccia((a, c) => pos(a, e, c), na, 1); faccia((b, c) => pos(e, b, c), nb, 1); }
+  return geo(P, null, I);
+}

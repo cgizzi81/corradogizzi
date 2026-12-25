@@ -94,7 +94,7 @@ export async function avvia(radice) {
     vista = quale; zoomA = 1; giraFino = 0;
     for (const c of ['largo', 'basso', 'giro', 'alto']) meta[c] = v[c];
     meta.punto.set(...v.punto);
-    const nellOcchio = v.gruppo === 'occhio', campo = !nellOcchio && !(nome in DISPOSITIVI);                                  // i tessuti opachi vogliono più luce del metallo e del silicone
+    const nellOcchio = v.gruppo === 'occhio' || v.gruppo === 'punta', campo = !nellOcchio && !(nome in DISPOSITIVI);                                  // i tessuti opachi vogliono più luce del metallo e del silicone
     scena.environmentIntensity = nellOcchio ? 0.6 : campo ? 0.34 : 0.38; luce.intensity = nellOcchio ? 1.75 : campo ? 1.35 : 1.5;
     if (!stessoPezzo) {                                                        // cambia scala di molto: si riparte già vicini
       Object.assign(ora, { largo: v.largo * 1.35, basso: v.basso * 1.35, giro: v.giro - 14, alto: v.alto });
