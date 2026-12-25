@@ -3,6 +3,8 @@ title: "Il glaucoma è ereditario? Cosa fare se un familiare ne soffre"
 descrizione: "Avere un genitore o un fratello con glaucoma aumenta il rischio di svilupparlo. Perché succede, quando iniziare i controlli, cosa comprende lo screening."
 date: 2026-08-14
 etichetta: "Approfondimento"
+tema: rischio
+collegati: [miopia-glaucoma, che-cos-e-il-glaucoma, oct-campo-visivo-perche-si-ripetono]
 bozza: false
 ---
 

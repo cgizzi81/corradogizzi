@@ -3,6 +3,8 @@ title: "Miopia oggi, glaucoma domani? Un legame che pochi conoscono"
 descrizione: "La miopia non è solo una questione di occhiali: allunga l'occhio e, in età adulta, aumenta il rischio di glaucoma. Cosa dicono gli studi e cosa si può fare."
 date: 2026-10-08
 etichetta: "Curiosità"
+tema: rischio
+collegati: [glaucoma-ereditario, smog-glaucoma, oct-campo-visivo-perche-si-ripetono]
 # ⚠️ Esplicito, non assente: il default in posts.json è `bozza: true`.
 bozza: false
 ---

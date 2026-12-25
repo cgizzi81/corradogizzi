@@ -10,7 +10,7 @@ corradogizzi/
 ├── index.html          ← Homepage
 ├── ambulatori.html     ← Sedi Bologna e Faenza
 ├── biografia.html      ← CV, pubblicazioni, formazione
-├── pazienti.html       ← Info glaucoma, FAQ, brochure
+├── pazienti.html       ← Info glaucoma, FAQ
 ├── prenota.html        ← Calendario prenotazioni + form contatto
 ├── privacy.html        ← Privacy Policy GDPR
 ├── grazie.html         ← Conferma invio form (non indicizzata)
@@ -98,17 +98,15 @@ Vanno aggiornati insieme `assets/foto.jpg`, `assets/foto.webp` e gli attributi
 
 ## Aggiungere le brochure PDF
 
-In `pazienti.html` le tre guide sono attualmente elementi `<span class="brochure-btn
-brochure-btn--soon">`, cioè non cliccabili: i PDF non esistono ancora e lasciarli
-come link produceva tre errori 404 su una pagina indicizzata.
-
+In `pazienti.html` non c'è più la sezione delle brochure: le tre voci «in
+preparazione» sono state tolte il 25/12/2026 perché i PDF non esistono ancora.
 Per pubblicarne una:
 
 1. Metti il PDF in `assets/`
-2. In `pazienti.html`, trasforma lo `<span>` corrispondente in
+2. In `pazienti.html`, nella sezione «Vuoi approfondire?» in fondo, aggiungi
    `<a href="assets/nome-file.pdf" class="brochure-btn" target="_blank" rel="noopener">`
-   (togliendo `brochure-btn--soon` e `aria-disabled`)
-3. Togli "· in preparazione" dall'etichetta
+   con dentro `.brochure-btn-icon` (icona `#documento`) e `.brochure-btn-text`
+   (`.label` e `.title`): gli stili sono ancora in `css/style.css`
 
 ---
 

@@ -3,6 +3,8 @@ title: "MIGS: la chirurgia del glaucoma che punta a ridurre i colliri"
 descrizione: "Le MIGS non servono a operare prima per il gusto di farlo: nei glaucomi iniziali puntano ad alleggerire la terapia di tutti i giorni, con un rischio contenuto."
 date: 2026-09-06
 etichetta: "Approfondimento"
+tema: cure
+collegati: [laser-slt-primo-trattamento, progressione-ricorrente-campo-visivo, oct-campo-visivo-perche-si-ripetono]
 bozza: false
 ---
 

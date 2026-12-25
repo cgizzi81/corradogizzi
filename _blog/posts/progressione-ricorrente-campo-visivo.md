@@ -3,6 +3,8 @@ title: "Il campo visivo è peggiorato: e adesso? Cosa succede dopo la prima prog
 descrizione: "Dopo un primo peggioramento del campo visivo, il glaucoma tende a ripetersi. Un grande studio spiega chi rischia di più e perché abbassare la pressione fa la differenza."
 date: 2026-11-13
 etichetta: "Approfondimento"
+tema: capire
+collegati: [oct-campo-visivo-perche-si-ripetono, laser-slt-primo-trattamento, migs-glaucoma-ridurre-colliri]
 # ⚠️ Esplicito, non assente: il default in posts.json è `bozza: true`.
 bozza: false
 ---

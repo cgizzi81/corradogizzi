@@ -73,6 +73,8 @@ title: "Titolo mostrato come H1 e usato come <title>"
 descrizione: "140-160 caratteri, diventa meta description, sommario e og:description"
 date: 2026-08-01
 etichetta: "Approfondimento"   # opzionale — vedi sotto
+tema: capire                   # capire | cure | vita | rischio: sezione dell'indice
+collegati: [miopia-glaucoma]   # fino a 3 slug per «Continua a leggere»
 bozza: true      # finché è true: noindex + banner "bozza", fuori da collections.posts
 ---
 ```
@@ -86,10 +88,16 @@ indicizzato e viene aperto a Google solo quando Corrado lo approva, togliendo il
 
 **`etichetta`** è opzionale e a testo libero, ma per coerenza visiva si usano solo tre
 valori: **Novità**, **Approfondimento**, **Curiosità**. Compare come badge (classe
-`.post-label` in `css/style.css`) sia nella lista di `_blog/index.njk` sia nell'hero
-dell'articolo in `_blog/_includes/base.njk` — lì con uno stile inline diverso, perché
+`.post-label` in `css/style.css`) solo nell'hero dell'articolo, in
+`_blog/_includes/base.njk`, con uno stile inline diverso, perché
 l'hero ha sfondo navy e il badge di base è pensato per sfondo chiaro. Se un articolo
 non ha `etichetta`, il badge semplicemente non compare.
+
+**`tema`** decide in quale sezione dell'indice va l'articolo (elenco `TEMI` nella
+configurazione di Eleventy); se manca, finisce in fondo sotto «Altri articoli».
+L'ultimo articolo pubblicato va da solo in evidenza, una bozza mai.
+**`collegati`** sono gli articoli di «Continua a leggere», scelti a mano; se manca si
+usano quelli dello stesso tema. Uno slug sbagliato o una bozza vengono saltati.
 
 ## Sezioni di contenuto clinico
 

@@ -3,6 +3,8 @@ title: "Il laser prima del collirio: cosa è cambiato nella cura del glaucoma"
 descrizione: "La trabeculoplastica selettiva (SLT) non è più solo un'alternativa quando le gocce non bastano: oggi si propone anche come primo trattamento. Perché, e per chi ha senso."
 date: 2026-08-18
 etichetta: "Novità"
+tema: cure
+collegati: [migs-glaucoma-ridurre-colliri, progressione-ricorrente-campo-visivo, che-cos-e-il-glaucoma]
 bozza: false
 ---
 

@@ -3,6 +3,8 @@ title: "Lo stress fa salire la pressione dell'occhio? Cosa ha misurato uno studi
 descrizione: "Uno studio controllato ha misurato la pressione oculare di pazienti con glaucoma prima e dopo uno stress psicologico: in media 4 mmHg in più. Cosa significa davvero."
 date: 2026-10-31
 etichetta: "Approfondimento"
+tema: vita
+collegati: [sport-caffe-piscina-pressione-oculare, smog-glaucoma, progressione-ricorrente-campo-visivo]
 # ⚠️ Esplicito, non assente: il default in posts.json è `bozza: true`.
 bozza: false
 ---

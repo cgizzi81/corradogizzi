@@ -78,7 +78,7 @@
   }
   </script>
 </head>
-<body>
+<body class="pagina-articolo">
 
 <section class="page-hero">
   <div class="container">
@@ -98,11 +98,9 @@
 {%- if bozza %}
 <section class="section section--white" style="padding-bottom:0;">
   <div class="container">
-    <div style="max-width:760px;">
-      <div class="warning-box">
-        <strong>Bozza da revisionare.</strong> Questo articolo non è ancora stato validato
-        e non è indicizzato dai motori di ricerca.
-      </div>
+    <div class="warning-box">
+      <strong>Bozza da revisionare.</strong> Questo articolo non è ancora stato validato
+      e non è indicizzato dai motori di ricerca.
     </div>
   </div>
 </section>
@@ -110,11 +108,9 @@
 
 <section class="section section--white" style="padding-bottom:0;">
   <div class="container">
-    <div style="max-width:760px;">
-      <div class="warning-box">
-        <strong><svg class="ico" aria-hidden="true"><use href="/assets/icone.svg#avviso"/></svg> Avvertenza:</strong> Questo articolo ha scopo informativo e non sostituisce
-        la visita specialistica. Per la tua situazione specifica, rivolgiti al tuo oculista.
-      </div>
+    <div class="warning-box">
+      <strong><svg class="ico" aria-hidden="true"><use href="/assets/icone.svg#avviso"/></svg> Avvertenza:</strong> Questo articolo ha scopo informativo e non sostituisce
+      la visita specialistica. Per la tua situazione specifica, rivolgiti al tuo oculista.
     </div>
   </div>
 </section>
@@ -126,6 +122,23 @@
     </div>
   </div>
 </section>
+
+{%- set correlati = collections.posts | collegatiA(page.fileSlug, collegati, tema) %}
+{%- if correlati.length %}
+<section class="section section--white" style="padding-top:0;">
+  <div class="container">
+    <div class="blog-collegati">
+      <h2>Continua a leggere</h2>
+      {%- for post in correlati %}
+      <article class="blog-voce">
+        <h3><a href="../{{ post.fileSlug }}/">{{ post.data.title }}</a></h3>
+        <p>{{ post.data.descrizione }}</p>
+      </article>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+{%- endif %}
 
 <!-- ══ AUTORE (E-E-A-T) ══ -->
 <section class="section section--cream" style="padding:3.5rem 0;">

@@ -68,33 +68,38 @@ permalink: index.html
   </div>
 </section>
 
+{%- set evidenza = collections.postsConBozze | inEvidenza %}
+{%- if evidenza %}
+<section class="section section--cream blog-evidenza">
+  <div class="container">
+    <article>
+      <p class="blog-data">Ultimo articolo, {{ evidenza.date | dataItaliana }}</p>
+      <h2><a href="{{ evidenza.fileSlug }}/">{{ evidenza.data.title }}</a></h2>
+      <p class="lead">{{ evidenza.data.descrizione }}</p>
+      <a href="{{ evidenza.fileSlug }}/" class="btn btn-primary">Leggi l'articolo</a>
+    </article>
+  </div>
+</section>
+{%- endif %}
+
 <section class="section section--white">
   <div class="container">
-    <div style="max-width:820px;">
-      {%- if collections.postsConBozze.length %}
-        {%- for post in collections.postsConBozze %}
-      <article class="info-card reveal" style="margin-bottom:1.5rem;">
-        <div style="margin-bottom:.5rem;">
-          {%- if post.data.etichetta %}
-          <span class="post-label" style="margin-right:.6rem;">{{ post.data.etichetta }}</span>
-          {%- endif %}
-          <span style="font-size:.875rem; letter-spacing:.08em; text-transform:uppercase; color:var(--gold-deep); font-weight:700;">
-            {{ post.date | dataItaliana }}{% if post.data.bozza %} · bozza da revisionare{% endif %}
-          </span>
-        </div>
-        <h2 style="font-size:1.4rem; margin-bottom:.5rem;">
-          <a href="{{ post.fileSlug }}/">{{ post.data.title }}</a>
-        </h2>
-        <p>{{ post.data.descrizione }}</p>
-        <p style="margin-top:1rem;">
-          <a href="{{ post.fileSlug }}/" style="color:var(--gold-deep); font-weight:700; font-size:.875rem;">Leggi l'articolo →</a>
-        </p>
-      </article>
+    {%- for tema in collections.postsConBozze | perTema(evidenza) %}
+    <div class="blog-tema affianca" id="{{ tema.id }}">
+      <div class="section-header"><h2>{{ tema.titolo }}</h2></div>
+      <div>
+        {%- for post in tema.posts %}
+        <article class="blog-voce">
+          <h3><a href="{{ post.fileSlug }}/">{{ post.data.title }}</a></h3>
+          <p>{{ post.data.descrizione }}</p>
+          <p class="blog-data">{{ post.date | dataItaliana }}{% if post.data.bozza %} · <strong>bozza da revisionare</strong>{% endif %}</p>
+        </article>
         {%- endfor %}
-      {%- else %}
-      <p>Il primo articolo sta arrivando.</p>
-      {%- endif %}
+      </div>
     </div>
+    {%- else %}
+    {%- if not evidenza %}<p>Il primo articolo sta arrivando.</p>{% endif %}
+    {%- endfor %}
   </div>
 </section>
 

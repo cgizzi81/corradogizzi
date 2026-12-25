@@ -3,6 +3,8 @@ title: "Glaucoma e patente: posso continuare a guidare?"
 descrizione: "Con il glaucoma si può guidare? Cosa dicono gli studi sulla sicurezza al volante e quali requisiti di campo visivo chiede la patente in Italia."
 date: 2026-12-07
 etichetta: "Approfondimento"
+tema: vita
+collegati: [oct-campo-visivo-perche-si-ripetono, progressione-ricorrente-campo-visivo, sport-caffe-piscina-pressione-oculare]
 # Bozza in attesa di revisione: resta fuori da Google finché non diventa `bozza: false`.
 bozza: true
 ---

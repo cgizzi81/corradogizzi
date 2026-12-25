@@ -242,7 +242,7 @@ Analisi con impeccable del 25/12/2026. Corrado vuole affrontare tutti i punti pe
 - [x] **Blocco 2, leggibilità e menu** (25/12): menu a 16 px senza maiuscole, nessun testo sotto i 14 px, Lato al posto del corsivo (Cormorant tolto dal sito), «Prenota» come bottone, nella barra anche da telefono
 - [x] **Blocco 3, icone e schede** (25/12): 25 icone a linee in `assets/icone.svg`, etichette e lineette solo in apertura di pagina, schede senza bordo laterale, titolo a sinistra e testo a destra; il vuoto a destra del blog va col blocco 5
 - [x] **Blocco 4, home** (25/12): foto in apertura (provvisoria), tre percorsi per il paziente, vista 3D «Come funziona» della trabeculectomia come immagine fissa, chi sono con i numeri una volta sola. Testi nuovi da approvare da Corrado
-- [ ] **Blocco 5, blog e brochure**: articolo in evidenza e temi; togliere le brochure «in preparazione»
+- [x] **Blocco 5, blog e brochure** (25/12): ultimo articolo in evidenza, quattro temi, articoli su colonna centrata con testo più grande e «Continua a leggere»; tolte le brochure «in preparazione» da Info Pazienti, al loro posto un rimando al blog
 - [ ] **Foto ritratto** senza la stellina di Gemini: serve una foto vera da Corrado
 - [ ] **Privacy policy**: non cita Google (Fonts, Maps) né Calendly e dichiara che non ci sono cookie di terze parti: testo da rivedere con Corrado
 

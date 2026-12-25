@@ -3,6 +3,8 @@ title: "Smog e glaucoma: l'aria che respiriamo conta anche per gli occhi?"
 descrizione: "Chi vive dove l'aria è più inquinata ha un rischio di glaucoma un po' più alto, e non per colpa della pressione. Cosa dicono gli studi, anche per chi abita in pianura."
 date: 2026-11-12
 etichetta: "Curiosità"
+tema: rischio
+collegati: [miopia-glaucoma, glaucoma-ereditario, stress-pressione-oculare]
 # ⚠️ Esplicito, non assente: il default in posts.json è `bozza: true`.
 bozza: false
 ---

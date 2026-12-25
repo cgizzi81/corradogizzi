@@ -3,6 +3,8 @@ title: "OCT e campo visivo: perché li rifacciamo ogni volta"
 descrizione: "Due esami che sembrano ripetitivi e non lo sono. Cosa misura l'OCT, cosa misura il campo visivo, e perché nel glaucoma è il confronto nel tempo a fare la diagnosi."
 date: 2026-08-18
 etichetta: "Approfondimento"
+tema: capire
+collegati: [progressione-ricorrente-campo-visivo, che-cos-e-il-glaucoma, glaucoma-guida-patente]
 bozza: false
 ---
 
