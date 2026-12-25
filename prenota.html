@@ -26,6 +26,7 @@
   <meta property="og:url" content="https://corradogizzi.it/prenota.html">
   <meta property="og:image" content="https://corradogizzi.it/assets/foto.jpg">
   <meta name="twitter:card" content="summary_large_image">
+  <link href="https://assets.calendly.com/assets/external/widget.css" rel="stylesheet">
   <link rel="preload" href="/assets/fonts/lato-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/css/caratteri.css">
   <link rel="stylesheet" href="css/style.css">
@@ -106,18 +107,16 @@
 
         <!-- Calendly Bologna -->
         <div id="cal-bologna">
-          <div class="esterno esterno--calendario" data-calendario="https://calendly.com/corradogizzi-info/30min">
-            <a class="btn btn-primary" href="https://calendly.com/corradogizzi-info/30min" target="_blank" rel="noopener">Mostra il calendario di Bologna</a>
-            <p>Il calendario è di Calendly, un servizio esterno che usa cookie propri. <a href="privacy.html">Privacy</a></p>
-          </div>
+          <div class="calendly-inline-widget"
+               data-url="https://calendly.com/corradogizzi-info/30min"
+               style="min-width:320px; height:700px;"></div>
         </div>
 
         <!-- Calendly Faenza -->
         <div id="cal-faenza" style="display:none;">
-          <div class="esterno esterno--calendario" data-calendario="https://calendly.com/corradogizzi/30min">
-            <a class="btn btn-primary" href="https://calendly.com/corradogizzi/30min" target="_blank" rel="noopener">Mostra il calendario di Faenza</a>
-            <p>Il calendario è di Calendly, un servizio esterno che usa cookie propri. <a href="privacy.html">Privacy</a></p>
-          </div>
+          <div class="calendly-inline-widget"
+               data-url="https://calendly.com/corradogizzi/30min"
+               style="min-width:320px; height:700px;"></div>
         </div>
       </div>
 
@@ -301,6 +300,8 @@
 <!-- SCRIPTS — ordine importante: layout.js prima, main.js dopo, inline alla fine -->
 <script src="js/layout.js"></script>
 <script src="js/main.js"></script>
+<!-- Calendly widget JS — caricato dopo layout e main -->
+<script src="https://assets.calendly.com/assets/external/widget.js" async></script>
 <script>
   // injectLayout deve essere chiamato dopo che layout.js è caricato
   injectLayout('book');
@@ -313,8 +314,6 @@
     document.querySelectorAll('.tab-btns .tab-btn')
       .forEach(b => b.classList.remove('active'));
     btn.classList.add('active');
-    // Chi ha già aperto un calendario ha già scelto Calendly: l'altro si apre da sé.
-    if (window.Calendly) mostraEsterno(document.querySelector('#cal-' + sede + ' .esterno'));
   }
 </script>
 </body>

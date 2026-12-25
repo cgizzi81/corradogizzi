@@ -356,13 +356,6 @@ textarea{resize:vertical;min-height:120px;}
 .orari-table{width:100%;border-collapse:collapse;margin-top:1rem;}
 .orari-table td{padding:.5rem 0;font-size:.9rem;border-bottom:1px solid var(--gray-100);}
 .orari-table td:first-child{color:var(--gray-600);font-size:.875rem;text-transform:uppercase;letter-spacing:.08em;font-weight:700;width:40%;}
-.esterno{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;padding:2rem 1.5rem;text-align:center;background:var(--cream);border:1px solid var(--gray-300);border-radius:6px;}
-.esterno p{font-size:.95rem;max-width:34em;}
-.esterno p a{color:var(--gold-deep);font-weight:700;text-decoration:underline;}
-.esterno--mappa{min-height:280px;border-width:1px 0 0;border-radius:0;}
-.esterno--calendario{min-height:320px;}
-.esterno.aperto{display:block;padding:0;border:0;outline:none;}
-.esterno--calendario.aperto{height:700px;min-width:280px;background:none;}
 .map-full{width:100%;height:280px;border:none;display:block;filter:grayscale(20%);}
 .note-box{background:var(--gold-pale);padding:1.25rem 1.5rem;border-radius:6px;font-size:.95rem;color:var(--navy);margin-top:2rem;}
 
