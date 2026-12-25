@@ -183,8 +183,8 @@ function getFooterHTML() {
 </footer>
 
 <div id="cookie-banner">
-  <span>Questo sito utilizza cookie tecnici per garantire il corretto funzionamento. Nessun dato viene ceduto a terzi.</span>
-  <button class="btn btn-primary" id="cookie-accept">Accetta</button>
+  <span>Il sito usa solo cookie tecnici propri. Mappe e prenotazione online sono servizi esterni (Google, Calendly). <a href="/privacy.html">Privacy</a></span>
+  <button class="btn btn-primary" id="cookie-accept">Ho capito</button>
 </div>`;
 }
 

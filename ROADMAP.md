@@ -225,7 +225,7 @@ Il 25/12 Corrado ha approvato modelli e testi sotto i modelli 3D (tagli a 0,75 m
 Dopo l'approvazione, sul PAUL: patch fino al limbus, punta del tubo obliqua con l'apertura in avanti (vista «La punta»,
 didascalia nuova), una sola legatura. Poi, su sua indicazione: patch a spessore uniforme
 con bordi netti, ingresso del tubo allo sperone sclerale e radente all'iride (vista «La punta», in sezione).
-**Da guardare prima di pubblicare**: queste ultime correzioni e la didascalia di «La punta».
+Anche queste ultime correzioni e la didascalia di «La punta» sono approvate da Corrado (25/12).
 
 Modelli fatti con Claude 3D Builds; sorgenti in `tools/modelli3d/`, visore in `js/modelli3d.js`, geometrie in
 `assets/3d/`. Misure reali: lunghezze, diametri, lumi, apertura delle alette, larghezza e profondità del piatto.
@@ -233,6 +233,18 @@ Modelli fatti con Claude 3D Builds; sorgenti in `tools/modelli3d/`, visore in `j
 piatto PAUL (blocco anteriore rifatto il 25/12 sulle foto di Corrado e sulla brochure della casa; la celletta
 per controllare il flusso sta dentro il blocco, come indicato da Corrado: misure stimate dalle foto),
 profilo di collo e testa dell'iStent (letto dal disegno del foglio Glaukos).
+
+### Revisione grafica — a blocchi su `revisione`, entro fine 2026
+
+Analisi con impeccable del 25/12/2026. Corrado vuole affrontare tutti i punti per gradi; niente su `main` senza il suo via.
+
+- [x] **Blocco 1** (25/12): contrasti, scelta della sede da tastiera, telefoni cliccabili in home, striscia crema sotto le avvertenze, banner compatto
+- [ ] **Blocco 2, leggibilità e menu**: menu a 15–16 px, nessun testo sotto i 14, sottotitoli in Lato al posto del corsivo sottile, «Prenota» come bottone visibile anche da telefono
+- [ ] **Blocco 3, icone e schede**: icone a linee al posto delle emoji, meno etichette/lineette/bordi laterali ripetuti, spazi (terzo destro vuoto, titolo attaccato al testo)
+- [ ] **Blocco 4, home**: foto in apertura, percorsi per il paziente, un render 3D, via i numeri doppi
+- [ ] **Blocco 5, blog e brochure**: articolo in evidenza e temi; togliere le brochure «in preparazione»
+- [ ] **Foto ritratto** senza la stellina di Gemini: serve una foto vera da Corrado
+- [ ] **Privacy policy**: non cita Google (Fonts, Maps) né Calendly e dichiara che non ci sono cookie di terze parti: testo da rivedere con Corrado
 
 ### Illustrazioni anatomiche — in lavorazione da Corrado
 
