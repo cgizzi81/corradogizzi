@@ -243,6 +243,16 @@ Prima di introdurre una nuova combinazione di colori, verificane il rapporto.
 Ogni controllo interattivo deve avere stato di focus visibile, `aria-expanded`
 sincronizzato dove apre/chiude qualcosa, e nome accessibile.
 
+## Schede, icone e decorazioni (dal 25/12/2026)
+
+- **Niente emoji come icone**: si usa `assets/icone.svg`, con
+  `<svg class="ico" aria-hidden="true"><use href="/assets/icone.svg#goccia"/></svg>`.
+- `.section-label` e `.gold-line` stanno **solo nell'apertura di pagina** (`.page-hero`),
+  non sopra ogni titolo di sezione. Niente bordi laterali colorati sulle schede.
+- Sezione di solo testo: `<div class="container affianca">` con `.section-header` e il `div`
+  del testo; da desktop il titolo va a sinistra e il testo a destra.
+- Schede affiancate: `grid-2 grid-2--pari` (o `grid-3 grid-2--pari`), così hanno la stessa altezza.
+
 ## Divisione dei compiti
 
 - **Corrado**: contenuti testuali, correzioni cliniche e di dato, supervisione grafica.
