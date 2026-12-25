@@ -24,7 +24,6 @@
   --text:       #1e1c1a;
   --font-display:'Playfair Display',Georgia,serif;
   --font-body:   'Lato',sans-serif;
-  --font-accent: 'Cormorant Garamond',Georgia,serif;
   --radius:4px;
   --shadow-sm:0 2px 12px rgba(13,31,60,.08);
   --shadow-md:0 8px 40px rgba(13,31,60,.14);
@@ -43,12 +42,16 @@ ul{list-style:none;}
 /* ── Typography ── */
 h1,h2,h3,h4{font-family:var(--font-display);line-height:1.2;color:var(--navy);}
 h1{font-size:clamp(2.2rem,5vw,3.8rem);font-weight:700;}
+/* «Ciclofotocoagulazione» da sola è più larga di un telefono piccolo. */
+@media(max-width:400px){h1{font-size:clamp(1.65rem,8.4vw,2.2rem);overflow-wrap:break-word;}}
 h2{font-size:clamp(1.7rem,3.5vw,2.6rem);font-weight:600;}
 h3{font-size:clamp(1.2rem,2.5vw,1.6rem);font-weight:600;}
 h4{font-size:1.1rem;font-weight:600;}
 p{color:var(--gray-700);font-size:1.02rem;}
-.lead{font-family:var(--font-accent);font-size:clamp(1.1rem,2vw,1.35rem);color:var(--gray-600);font-weight:300;font-style:italic;}
-.section-label{font-size:.72rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-deep);display:block;margin-bottom:.75rem;}
+small{font-size:.875rem;}
+.lead{font-size:clamp(1.1rem,1.6vw,1.25rem);color:var(--gray-700);line-height:1.6;max-width:42em;}
+.section-header.centered .lead{margin-inline:auto;}
+.section-label{font-size:.875rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gold-deep);display:block;margin-bottom:.75rem;}
 /* Sui fondi navy l'oro scuro si ferma a 2,3:1: lì serve quello chiaro. */
 .page-hero .section-label,.section--dark .section-label{color:var(--gold-light);}
 .gold-line{width:48px;height:2px;background:var(--gold);margin:1.5rem 0;}
@@ -65,7 +68,7 @@ p{color:var(--gray-700);font-size:1.02rem;}
 @media(max-width:900px){.grid-2,.grid-3,.grid-4{grid-template-columns:1fr;}}
 
 /* ── Buttons ── */
-.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.85rem 2rem;font-family:var(--font-body);font-size:.82rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;border-radius:var(--radius);border:2px solid transparent;cursor:pointer;transition:all var(--transition);}
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.85rem 2rem;font-family:var(--font-body);font-size:.95rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;border-radius:var(--radius);border:2px solid transparent;cursor:pointer;transition:all var(--transition);}
 /* Testo navy invece che bianco sull'oro: il bianco su #b8962e dà 2,82:1, il
    navy 5,82:1. L'oro del bottone resta identico, cambia solo il testo sopra. */
 .btn-primary{background:var(--gold);color:var(--navy);border-color:var(--gold);}
@@ -95,14 +98,14 @@ p{color:var(--gray-700);font-size:1.02rem;}
 .nav-logo:hover .nav-logo-symbol{opacity:.8;}
 .nav-logo-text{display:flex;flex-direction:column;}
 .nav-logo-text .name{font-family:var(--font-display);font-size:1rem;font-weight:700;color:var(--white);letter-spacing:.02em;}
-.nav-logo-text .title{font-family:var(--font-accent);font-size:.68rem;color:var(--gold-light);letter-spacing:.08em;font-style:italic;}
+.nav-logo-text .title{font-size:.875rem;line-height:1.35;color:var(--gold-light);}
 
-.nav-links{display:flex;align-items:center;gap:1.75rem;}
-.nav-links a{font-size:.75rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.8);transition:color var(--transition);position:relative;}
+.nav-links{display:flex;align-items:center;gap:1.6rem;}
+.nav-links a{font-size:1rem;font-weight:700;white-space:nowrap;color:rgba(255,255,255,.88);transition:color var(--transition);position:relative;}
 .nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:1px;background:var(--gold);transition:width var(--transition);}
 .nav-links a:hover,.nav-links a.nav-active{color:var(--white);}
 .nav-links a:hover::after,.nav-links a.nav-active::after{width:100%;}
-.lang-btn{background:transparent;border:1px solid rgba(184,150,46,.45);color:var(--gold-light);padding:.28rem .7rem;border-radius:2px;font-size:.7rem;cursor:pointer;transition:all var(--transition);font-family:var(--font-body);font-weight:700;letter-spacing:.1em;}
+.lang-btn{background:transparent;border:1px solid rgba(184,150,46,.45);color:var(--gold-light);padding:.28rem .7rem;border-radius:2px;font-size:.875rem;cursor:pointer;transition:all var(--transition);font-family:var(--font-body);font-weight:700;letter-spacing:.08em;}
 .lang-btn:hover{background:var(--gold);color:var(--white);border-color:var(--gold);}
 
 /* ── Menu a tendina (voce "Trattamenti") ──
@@ -110,7 +113,7 @@ p{color:var(--gray-700);font-size:1.02rem;}
    il menu principale è già una lista verticale, quindi il sottomenu si apre
    con il pulsante +/− gestito in main.js. */
 .nav-dropdown{position:relative;display:flex;align-items:center;}
-.nav-caret{font-size:.6em;margin-left:.35rem;display:inline-block;}
+.nav-caret{font-size:.875em;margin-left:.35rem;display:inline-block;}
 .nav-sub-toggle{display:none;background:none;border:none;cursor:pointer;}
 .nav-submenu{display:none;position:absolute;top:100%;left:-1rem;min-width:250px;background:var(--navy);border:1px solid rgba(255,255,255,.12);border-radius:4px;padding:.5rem 0;box-shadow:0 12px 32px rgba(0,0,0,.3);margin-top:.75rem;}
 /* Lo stacco fra la voce e il pannello non appartiene a nessuno dei due: senza
@@ -119,18 +122,28 @@ p{color:var(--gray-700);font-size:1.02rem;}
 .nav-submenu::before{content:'';position:absolute;left:0;right:0;top:-.85rem;height:.85rem;}
 .nav-dropdown:hover .nav-submenu,
 .nav-dropdown:focus-within .nav-submenu{display:block;}
-.nav-submenu a{display:block;padding:.6rem 1.25rem;font-size:.72rem;letter-spacing:.08em;white-space:nowrap;}
+.nav-submenu a{display:block;padding:.65rem 1.25rem;}
 .nav-submenu a::after{display:none;}
 .nav-submenu a:hover{background:rgba(255,255,255,.06);color:var(--white);}
 /* L'ultima voce del menu sta a filo del bordo destro: un pannello ancorato a
    sinistra uscirebbe dalla viewport e le voci resterebbero tagliate. */
 .nav-links > .nav-dropdown:last-child .nav-submenu{left:auto;right:-1rem;}
 
-.nav-toggle{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;padding:4px;}
+/* «Prenota» è l'azione principale del sito: bottone nel menu da desktop, bottone
+   fisso nella barra (.nav-cta) quando il menu è chiuso dietro l'icona. */
+.nav-cta{display:none;}
+.nav-cta,.nav-links .nav-dropdown--cta>a{background:var(--gold);color:var(--navy);font-size:1rem;font-weight:700;white-space:nowrap;padding:.5rem 1.1rem;border-radius:var(--radius);transition:background var(--transition);}
+.nav-cta:hover,.nav-links .nav-dropdown--cta>a:hover,.nav-links .nav-dropdown--cta>a.nav-active{background:var(--gold-light);color:var(--navy);}
+.nav-dropdown--cta>a::after{display:none;}
+
+.nav-toggle{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;padding:14px 10px;margin-right:-10px;}
 .nav-toggle span{display:block;width:24px;height:2px;background:var(--white);transition:all var(--transition);}
 
-@media(max-width:900px){
+/* Con le voci a 16px la riga intera non sta sotto i 1080px. */
+@media(max-width:1080px){
   .nav-toggle{display:flex;}
+  .nav-cta{display:block;margin-left:auto;margin-right:.75rem;}
+  .nav-links .nav-dropdown--cta>a,.nav-links .nav-dropdown--cta>a:hover,.nav-links .nav-dropdown--cta>a.nav-active{background:none;color:var(--white);font-size:1.05rem;padding:.75rem 0;border-radius:0;}
   .nav-links{display:none;position:fixed;top:var(--nav-height);left:0;right:0;bottom:0;background:var(--navy);flex-direction:column;align-items:flex-start;gap:0;padding:1.5rem 2rem 2rem;border-top:1px solid rgba(255,255,255,.1);overflow-y:auto;}
   .nav-links.open{display:flex;}
   /* display:block è indispensabile, non cosmetico. Le voci di primo livello
@@ -139,7 +152,7 @@ p{color:var(--gray-700);font-size:1.02rem;}
      inline il padding verticale non occupa spazio e width:100% viene ignorato:
      "Diagnosi e cure" e "Prenota" avevano quindi la riga divisoria lunga quanto
      il testo (144px e 76px invece di 326px) e lo spazio attorno compresso. */
-  .nav-links a{display:block;padding:.75rem 0;font-size:.9rem;width:100%;border-bottom:1px solid rgba(255,255,255,.07);}
+  .nav-links a{display:block;padding:.75rem 0;font-size:1.05rem;width:100%;border-bottom:1px solid rgba(255,255,255,.07);}
   .lang-btn{margin-top:.75rem;}
 
   .nav-dropdown{display:block;width:100%;position:relative;}
@@ -155,8 +168,15 @@ p{color:var(--gray-700);font-size:1.02rem;}
      e senza il .nav-dropdown davanti (stessa specificità) il sottomenu aperto
      verrebbe comunque nascosto da :focus-within. */
   .nav-dropdown .nav-submenu.open{display:block;}
-  .nav-submenu a{padding:.6rem 0;font-size:.82rem;}
+  .nav-submenu a{padding:.6rem 0;font-size:1rem;}
 }
+@media(max-width:480px){
+  .nav-logo{gap:.6rem;}
+  .nav-logo-symbol{height:32px;}
+  .nav-logo-text .title{display:none;}
+  .nav-cta{padding:.5rem .8rem;}
+}
+@media(max-width:350px){.nav-logo-symbol{display:none;}.nav-logo-text .name{font-size:.92rem;}.nav-cta{margin-right:.4rem;}}
 
 /* ── Hero ── */
 .hero{min-height:100vh;background:linear-gradient(160deg,var(--navy) 0%,var(--navy-mid) 55%,#0f2a4a 100%);display:flex;align-items:center;position:relative;overflow:hidden;padding-top:var(--nav-height);}
@@ -164,7 +184,7 @@ p{color:var(--gray-700);font-size:1.02rem;}
 .hero-grid{display:grid;grid-template-columns:1fr 400px;gap:4rem;align-items:center;position:relative;z-index:1;}
 .hero-eyebrow{display:flex;align-items:center;gap:1rem;margin-bottom:1.25rem;}
 .hero-eyebrow::before{content:'';display:block;width:40px;height:1px;background:var(--gold);}
-.hero-eyebrow span{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-light);font-weight:700;}
+.hero-eyebrow span{font-size:.875rem;letter-spacing:.08em;text-transform:uppercase;color:var(--gold-light);font-weight:700;}
 
 /* ── Hero name+logo lockup ── */
 .hero-name-lockup{display:flex;align-items:center;gap:1.25rem;margin-bottom:.75rem;}
@@ -175,7 +195,7 @@ p{color:var(--gray-700);font-size:1.02rem;}
   .hero-logo-symbol{height:44px;}
 }
 
-.hero .subtitle{font-family:var(--font-accent);font-size:clamp(1rem,2vw,1.3rem);color:var(--gold-light);font-style:italic;font-weight:300;margin-bottom:1.5rem;}
+.hero .subtitle{font-size:clamp(1.05rem,1.6vw,1.2rem);color:var(--gold-light);margin-bottom:1.5rem;}
 .hero-desc{color:rgba(255,255,255,.82);font-size:1.05rem;max-width:520px;margin-bottom:3rem;line-height:1.75;}
 .hero-ctas{display:flex;gap:1rem;flex-wrap:wrap;}
 
@@ -183,7 +203,7 @@ p{color:var(--gray-700);font-size:1.02rem;}
 .hero-stat{display:flex;align-items:flex-start;gap:1rem;padding:1.25rem 0;border-bottom:1px solid rgba(255,255,255,.08);}
 .hero-stat:last-child{border-bottom:none;}
 .hero-stat-icon{width:38px;height:38px;background:rgba(184,150,46,.15);border-radius:6px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:1rem;}
-.hero-stat-label{font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-light);font-weight:700;margin-bottom:.15rem;}
+.hero-stat-label{font-size:.875rem;letter-spacing:.08em;text-transform:uppercase;color:var(--gold-light);font-weight:700;margin-bottom:.15rem;}
 .hero-stat-value{font-family:var(--font-display);font-size:.95rem;color:var(--white);line-height:1.35;}
 
 @media(max-width:900px){.hero-grid{grid-template-columns:1fr;}.hero-card{display:none;}}
@@ -191,7 +211,7 @@ p{color:var(--gray-700);font-size:1.02rem;}
 /* ── Page Hero ── */
 .page-hero{background:linear-gradient(160deg,var(--navy) 0%,var(--navy-mid) 100%);padding:calc(var(--nav-height) + 4rem) 0 4rem;}
 .page-hero h1{color:var(--white);}
-.page-hero .lead{color:rgba(255,255,255,.6);}
+.page-hero .lead{color:rgba(255,255,255,.85);}
 
 /* ── Section header ── */
 .section-header{margin-bottom:clamp(2.5rem,5vw,4rem);}
@@ -210,20 +230,20 @@ p{color:var(--gray-700);font-size:1.02rem;}
 .sede-header{background:var(--navy);padding:1.75rem 2rem;display:flex;align-items:flex-start;gap:1rem;}
 .sede-icon{width:44px;height:44px;background:rgba(184,150,46,.2);border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0;}
 .sede-header h3{color:var(--white);font-size:1.15rem;}
-.sede-header p{color:rgba(255,255,255,.6);font-size:.85rem;margin-top:.2rem;}
+.sede-header p{color:rgba(255,255,255,.6);font-size:.875rem;margin-top:.2rem;}
 .sede-body{padding:1.75rem 2rem;}
 .sede-contact-item{display:flex;align-items:center;gap:.6rem;font-size:.9rem;color:var(--gray-700);margin-bottom:.4rem;}
 .sede-contact-item .tel{display:inline-block;padding:.55rem 0;color:var(--navy);font-weight:700;text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:3px;}
 .sede-contact-item svg{color:var(--gold);flex-shrink:0;}
-.sede-services h4{font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-deep);margin-bottom:.75rem;font-family:var(--font-body);}
-.service-tag{display:inline-block;background:var(--gold-pale);color:var(--navy);font-size:.78rem;padding:.3rem .75rem;border-radius:2px;margin:.2rem .2rem .2rem 0;font-weight:700;}
+.sede-services h4{font-size:.875rem;letter-spacing:.08em;text-transform:uppercase;color:var(--gold-deep);margin-bottom:.75rem;font-family:var(--font-body);}
+.service-tag{display:inline-block;background:var(--gold-pale);color:var(--navy);font-size:.875rem;padding:.3rem .75rem;border-radius:2px;margin:.2rem .2rem .2rem 0;font-weight:700;}
 
 /* ── Etichetta dei post del blog (Novità / Approfondimento / Curiosità) ──
    Su sfondo chiaro usa gold-pale/gold-deep, verificato a 4,5:1. Sull'hero
    scuro dell'articolo va sovrascritta inline in gold-light su bordo, come
    già si fa altrove per un section-label su sfondo navy (vedi i CTA a fondo
    pagina): qui non basta e serve un default sensato anche in quel contesto. */
-.post-label{display:inline-block;background:var(--gold-pale);color:var(--gold-deep);font-size:.68rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:.3rem .85rem;border-radius:2px;}
+.post-label{display:inline-block;background:var(--gold-pale);color:var(--gold-deep);font-size:.875rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:.3rem .85rem;border-radius:2px;}
 .sede-map{width:100%;height:180px;border:none;display:block;filter:grayscale(30%);}
 
 /* ── Timeline ── */
@@ -231,9 +251,9 @@ p{color:var(--gray-700);font-size:1.02rem;}
 .timeline::before{content:'';position:absolute;left:0;top:0;bottom:0;width:1px;background:linear-gradient(to bottom,var(--gold) 0%,rgba(184,150,46,.1) 100%);}
 .timeline-item{position:relative;margin-bottom:2.5rem;}
 .timeline-item::before{content:'';position:absolute;left:-2.35rem;top:.45rem;width:10px;height:10px;border-radius:50%;background:var(--gold);border:2px solid var(--cream);box-shadow:0 0 0 2px var(--gold);}
-.timeline-date{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-deep);font-weight:700;margin-bottom:.3rem;}
+.timeline-date{font-size:.875rem;letter-spacing:.08em;text-transform:uppercase;color:var(--gold-deep);font-weight:700;margin-bottom:.3rem;}
 .timeline-title{font-family:var(--font-display);font-size:1.05rem;color:var(--navy);margin-bottom:.15rem;}
-.timeline-org{font-size:.88rem;color:var(--gray-600);font-style:italic;margin-bottom:.5rem;}
+.timeline-org{font-size:.88rem;color:var(--gray-600);margin-bottom:.5rem;}
 .timeline-desc{font-size:.92rem;color:var(--gray-700);line-height:1.65;}
 
 /* ── Publications ── */
@@ -249,7 +269,7 @@ p{color:var(--gray-700);font-size:1.02rem;}
 .brochure-btn--soon{opacity:.55;cursor:default;}
 .brochure-btn--soon:hover{background:var(--navy);transform:none;}
 .brochure-btn-icon{font-size:1.5rem;color:var(--gold-light);}
-.brochure-btn-text .label{font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-light);}
+.brochure-btn-text .label{font-size:.875rem;letter-spacing:.08em;text-transform:uppercase;color:var(--gold-light);}
 .brochure-btn-text .title{font-size:.95rem;font-weight:700;margin-top:.1rem;}
 
 /* ── Accordion ── */
@@ -262,7 +282,7 @@ p{color:var(--gray-700);font-size:1.02rem;}
 
 /* ── Form ── */
 .form-group{margin-bottom:1.5rem;}
-label{display:block;font-size:.75rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--navy);margin-bottom:.5rem;}
+label{display:block;font-size:.875rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--navy);margin-bottom:.5rem;}
 input,select,textarea{width:100%;padding:.85rem 1rem;border:1.5px solid var(--gray-300);border-radius:var(--radius);font-family:var(--font-body);font-size:.95rem;color:var(--text);background:var(--white);transition:border-color var(--transition),box-shadow var(--transition);outline:none;}
 input:focus,select:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(184,150,46,.12);}
 textarea{resize:vertical;min-height:120px;}
@@ -274,10 +294,10 @@ textarea{resize:vertical;min-height:120px;}
    va annullata, o la casella si allarga a tutta la riga. */
 .form-fieldset{padding-bottom:2rem;margin-bottom:2rem;border-bottom:1px solid var(--gray-100);}
 .form-legend{font-family:var(--font-display);font-size:1.15rem;color:var(--navy);margin-bottom:1.25rem;}
-.form-hint{font-size:.85rem;color:var(--gray-600);margin-bottom:1rem;}
+.form-hint{font-size:.875rem;color:var(--gray-600);margin-bottom:1rem;}
 .check-group{margin-bottom:1.5rem;}
 .check-group--soft{background:var(--gold-pale);border-radius:4px;padding:1rem 1.25rem;margin-bottom:0;}
-.check-group-title{font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-deep);margin-bottom:.6rem;}
+.check-group-title{font-size:.875rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gold-deep);margin-bottom:.6rem;}
 .check-item{display:flex;align-items:flex-start;gap:.75rem;padding:.5rem 0;cursor:pointer;font-size:.95rem;font-weight:400;letter-spacing:normal;text-transform:none;color:var(--text);line-height:1.5;}
 .check-item input[type=checkbox]{width:20px;height:20px;min-width:20px;margin:.15rem 0 0;padding:0;accent-color:var(--gold-deep);cursor:pointer;}
 .check-item:hover span{color:var(--navy);}
@@ -286,7 +306,7 @@ textarea{resize:vertical;min-height:120px;}
 
 /* ── Bio tabs ── */
 .tab-btns{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:2.5rem;}
-.tab-btn{padding:.6rem 1.4rem;border:1.5px solid var(--gray-300);border-radius:2px;background:none;font-family:var(--font-body);font-size:.8rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gray-600);cursor:pointer;transition:all var(--transition);}
+.tab-btn{padding:.6rem 1.4rem;border:1.5px solid var(--gray-300);border-radius:2px;background:none;font-family:var(--font-body);font-size:.875rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gray-600);cursor:pointer;transition:all var(--transition);}
 .tab-btn.active{background:var(--navy);border-color:var(--navy);color:var(--white);}
 .tab-panel{display:none;}
 .tab-panel.active{display:block;}
@@ -297,7 +317,7 @@ textarea{resize:vertical;min-height:120px;}
 @media(max-width:700px){.service-detail-header{grid-template-columns:1fr;padding:2rem;}}
 .service-detail-header h2{color:var(--white);}
 .service-detail-header .address{color:rgba(255,255,255,.6);font-size:.9rem;margin-top:.4rem;}
-.badge-full{background:var(--gold);color:var(--navy);font-size:.68rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:.4rem 1rem;border-radius:2px;white-space:nowrap;align-self:flex-start;}
+.badge-full{background:var(--gold);color:var(--navy);font-size:.875rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:.4rem 1rem;border-radius:2px;white-space:nowrap;align-self:flex-start;}
 .service-detail-body{display:grid;grid-template-columns:1fr 1fr;}
 @media(max-width:760px){.service-detail-body{grid-template-columns:1fr;}}
 .service-detail-left{padding:2.5rem 3rem;border-right:1px solid var(--gray-100);}
@@ -306,14 +326,14 @@ textarea{resize:vertical;min-height:120px;}
 @media(max-width:760px){.service-detail-right{padding:2rem;}}
 .contact-row{display:flex;align-items:flex-start;gap:.75rem;margin-bottom:.85rem;font-size:.95rem;color:var(--gray-700);}
 .contact-row svg{color:var(--gold);flex-shrink:0;margin-top:3px;}
-.contact-row strong{display:block;font-weight:700;color:var(--navy);font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;margin-bottom:.1rem;}
+.contact-row strong{display:block;font-weight:700;color:var(--navy);font-size:.875rem;letter-spacing:.08em;text-transform:uppercase;margin-bottom:.1rem;}
 .services-grid{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;}
 @media(max-width:500px){.services-grid{grid-template-columns:1fr;}}
 .service-item{display:flex;align-items:flex-start;gap:.6rem;padding:.85rem 1rem;background:var(--gray-100);border-radius:4px;font-size:.88rem;color:var(--navy);font-weight:600;}
 .service-item::before{content:'✓';color:var(--gold);font-weight:700;flex-shrink:0;}
 .orari-table{width:100%;border-collapse:collapse;margin-top:1rem;}
 .orari-table td{padding:.5rem 0;font-size:.9rem;border-bottom:1px solid var(--gray-100);}
-.orari-table td:first-child{color:var(--gray-600);font-size:.75rem;text-transform:uppercase;letter-spacing:.08em;font-weight:700;width:40%;}
+.orari-table td:first-child{color:var(--gray-600);font-size:.875rem;text-transform:uppercase;letter-spacing:.08em;font-weight:700;width:40%;}
 .map-full{width:100%;height:280px;border:none;display:block;filter:grayscale(20%);}
 .note-box{background:var(--gold-pale);border-left:4px solid var(--gold);padding:1.25rem 1.5rem;border-radius:0 4px 4px 0;font-size:.9rem;color:var(--navy);margin-top:2rem;}
 
@@ -325,9 +345,9 @@ textarea{resize:vertical;min-height:120px;}
 .contact-method{display:flex;align-items:flex-start;gap:1rem;padding:1.25rem 0;border-bottom:1px solid rgba(255,255,255,.1);}
 .contact-method:last-child{border-bottom:none;}
 .contact-method-icon{width:40px;height:40px;background:rgba(184,150,46,.2);border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0;}
-.contact-method-label{font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-light);font-weight:700;margin-bottom:.2rem;}
+.contact-method-label{font-size:.875rem;letter-spacing:.08em;text-transform:uppercase;color:var(--gold-light);font-weight:700;margin-bottom:.2rem;}
 .contact-method-val{color:var(--white);font-size:.95rem;font-weight:600;}
-.contact-method-sub{color:rgba(255,255,255,.5);font-size:.82rem;margin-top:.15rem;}
+.contact-method-sub{color:rgba(255,255,255,.5);font-size:.875rem;margin-top:.15rem;}
 .calendly-box{background:var(--white);border-radius:8px;overflow:hidden;min-height:620px;display:flex;flex-direction:column;}
 .calendly-placeholder{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:3rem;text-align:center;background:var(--gray-100);gap:1rem;}
 .form-card{background:var(--white);border-radius:8px;padding:2.5rem;box-shadow:var(--shadow-sm);}
@@ -339,19 +359,19 @@ textarea{resize:vertical;min-height:120px;}
 .sede-radio:focus-visible + .sede-radio-label{outline:2px solid var(--gold-deep);outline-offset:3px;}
 .sede-radio-label{display:block;border:2px solid var(--gray-300);border-radius:4px;padding:1rem;cursor:pointer;transition:all var(--transition);text-align:center;}
 .sede-radio-label h4{font-size:.95rem;margin-bottom:.25rem;}
-.sede-radio-label p{font-size:.8rem;color:var(--gray-600);}
+.sede-radio-label p{font-size:.875rem;color:var(--gray-600);}
 .sede-radio:checked + .sede-radio-label{border-color:var(--gold);background:var(--gold-pale);}
 .sede-radio:checked + .sede-radio-label p{color:var(--gray-700);}
 /* Tre sedi affiancate stanno solo da schermo largo: sotto i 600px sforerebbero
    la viewport e comparirebbe lo scroll orizzontale. */
 .sede-select-grid--tre{grid-template-columns:repeat(3,1fr);}
 @media(max-width:600px){.sede-select-grid--tre{grid-template-columns:1fr;}}
-.privacy-note{font-size:.8rem;color:var(--gray-600);margin-top:1.5rem;line-height:1.6;}
+.privacy-note{font-size:.875rem;color:var(--gray-600);margin-top:1.5rem;line-height:1.6;}
 
 /* ── Bio intro ── */
 .bio-intro-grid{display:grid;grid-template-columns:300px 1fr;gap:4rem;align-items:start;}
 @media(max-width:860px){.bio-intro-grid{grid-template-columns:1fr;}}
-.membership-tag{display:inline-flex;align-items:center;gap:.6rem;background:var(--white);border:1px solid var(--gray-300);padding:.6rem 1rem;border-radius:4px;font-size:.85rem;color:var(--navy);font-weight:600;margin:.25rem;}
+.membership-tag{display:inline-flex;align-items:center;gap:.6rem;background:var(--white);border:1px solid var(--gray-300);padding:.6rem 1rem;border-radius:4px;font-size:.875rem;color:var(--navy);font-weight:600;margin:.25rem;}
 
 /* ── Footer ── */
 footer{background:var(--navy);padding:4rem 0 2rem;}
@@ -360,14 +380,14 @@ footer{background:var(--navy);padding:4rem 0 2rem;}
 .footer-brand{display:flex;align-items:center;gap:1rem;margin-bottom:1.25rem;}
 .footer-logo-symbol{height:40px;width:auto;filter:brightness(0) invert(1);opacity:.75;}
 .footer-logo-name{font-family:var(--font-display);font-size:1.1rem;color:var(--white);}
-.footer-logo-title{font-family:var(--font-accent);font-size:.82rem;color:var(--gold-light);font-style:italic;}
+.footer-logo-title{font-size:.875rem;color:var(--gold-light);}
 footer p{color:rgba(255,255,255,.55);font-size:.9rem;}
-.footer-heading{font-family:var(--font-body);font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:1.25rem;}
+.footer-heading{font-family:var(--font-body);font-size:.875rem;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);margin-bottom:1.25rem;}
 .footer-links{display:flex;flex-direction:column;gap:.6rem;}
 .footer-links a{color:rgba(255,255,255,.6);font-size:.9rem;transition:color var(--transition);}
 .footer-links a:hover{color:var(--gold-light);}
 .footer-bottom{border-top:1px solid rgba(255,255,255,.08);padding-top:2rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;}
-.footer-bottom p,.footer-bottom a{font-size:.8rem;color:rgba(255,255,255,.65);}
+.footer-bottom p,.footer-bottom a{font-size:.875rem;color:rgba(255,255,255,.65);}
 
 /* ── Scroll reveal ── */
 .reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease;}
@@ -416,7 +436,7 @@ footer :focus-visible,
 .prose-blog a{color:var(--gold-deep);font-weight:700;}
 .prose-blog a:hover{text-decoration:underline;}
 .prose-blog strong{color:var(--navy);}
-.prose-blog blockquote{border-left:3px solid var(--gold);padding-left:1.25rem;margin:1.75rem 0;font-family:var(--font-accent);font-style:italic;font-size:1.1rem;color:var(--gray-700);}
+.prose-blog blockquote{border-left:3px solid var(--gold);padding-left:1.25rem;margin:1.75rem 0;font-size:1.1rem;color:var(--gray-700);}
 
 /* ── Blocco autore (E-E-A-T) ──
    Chi firma il contenuto clinico deve essere visibile al paziente, non solo
@@ -426,15 +446,15 @@ footer :focus-visible,
         background:var(--white);border:1px solid var(--gray-300);border-left:4px solid var(--gold);
         border-radius:var(--radius);box-shadow:var(--shadow-sm);}
 .autore-foto{width:88px;height:88px;border-radius:50%;object-fit:cover;flex-shrink:0;}
-.autore-label{font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;
+.autore-label{font-size:.875rem;letter-spacing:.08em;text-transform:uppercase;
               color:var(--gold-deep);font-weight:700;margin-bottom:.4rem;}
 .autore-nome{font-family:var(--font-display);font-size:1.15rem;font-weight:700;
              color:var(--navy);margin-bottom:.15rem;}
-.autore-ruolo{font-size:.86rem;color:var(--gray-700);margin-bottom:.75rem;}
-.autore-cred{font-size:.84rem;color:var(--gray-700);margin-bottom:.35rem;padding-left:1.1rem;
+.autore-ruolo{font-size:.875rem;color:var(--gray-700);margin-bottom:.75rem;}
+.autore-cred{font-size:.875rem;color:var(--gray-700);margin-bottom:.35rem;padding-left:1.1rem;
              position:relative;}
 .autore-cred::before{content:"—";position:absolute;left:0;color:var(--gold);}
-.autore-meta{margin-top:1rem;font-size:.78rem;color:var(--gray-600);
+.autore-meta{margin-top:1rem;font-size:.875rem;color:var(--gray-600);
              display:flex;gap:1.25rem;flex-wrap:wrap;align-items:center;}
 .autore-meta a{color:var(--gold-deep);font-weight:700;}
 .autore-meta a:hover{text-decoration:underline;}
@@ -465,4 +485,4 @@ footer :focus-visible,
 .modello3d-gruppo button:focus-visible{outline:3px solid var(--gold-deep);outline-offset:2px;}
 .modello3d-testo{max-width:760px;margin-top:1.25rem;min-height:3.5rem;}
 .modello3d-nota{max-width:760px;margin-top:1.5rem;font-size:.9rem;color:var(--gray-600);}
-@media(max-width:600px){.modello3d-palco{aspect-ratio:4/3;}.modello3d-gruppo button{padding:.5rem .8rem;}.modello3d-quota{font-size:.78rem;}}
+@media(max-width:600px){.modello3d-palco{aspect-ratio:4/3;}.modello3d-gruppo button{padding:.5rem .8rem;}.modello3d-quota{font-size:.875rem;}}

@@ -239,7 +239,7 @@ profilo di collo e testa dell'iStent (letto dal disegno del foglio Glaukos).
 Analisi con impeccable del 25/12/2026. Corrado vuole affrontare tutti i punti per gradi; niente su `main` senza il suo via.
 
 - [x] **Blocco 1** (25/12): contrasti, scelta della sede da tastiera, telefoni cliccabili in home, striscia crema sotto le avvertenze, banner compatto
-- [ ] **Blocco 2, leggibilità e menu**: menu a 15–16 px, nessun testo sotto i 14, sottotitoli in Lato al posto del corsivo sottile, «Prenota» come bottone visibile anche da telefono
+- [x] **Blocco 2, leggibilità e menu** (25/12): menu a 16 px senza maiuscole, nessun testo sotto i 14 px, Lato al posto del corsivo (Cormorant tolto dal sito), «Prenota» come bottone, nella barra anche da telefono
 - [ ] **Blocco 3, icone e schede**: icone a linee al posto delle emoji, meno etichette/lineette/bordi laterali ripetuti, spazi (terzo destro vuoto, titolo attaccato al testo)
 - [ ] **Blocco 4, home**: foto in apertura, percorsi per il paziente, un render 3D, via i numeri doppi
 - [ ] **Blocco 5, blog e brochure**: articolo in evidenza e temi; togliere le brochure «in preparazione»

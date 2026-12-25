@@ -237,6 +237,8 @@ Il contrasto non è un dettaglio estetico su questo sito.
   `.section-label`, `.btn-outline`. Passa 4,5:1 su crema, bianco, gold-pale e gray-100.
 - I bottoni oro portano testo **navy**, non bianco: bianco su oro è 2,82:1.
 
+**Nessun testo sotto i 14 px** (`.875rem`), etichette comprese, dal 25/12/2026.
+
 Prima di introdurre una nuova combinazione di colori, verificane il rapporto.
 Ogni controllo interattivo deve avere stato di focus visibile, `aria-expanded`
 sincronizzato dove apre/chiude qualcosa, e nome accessibile.

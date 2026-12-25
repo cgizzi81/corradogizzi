@@ -76,7 +76,7 @@ const NAV_PAGES = [
   },
   { key: 'blog', href: '/blog/',        label: 'Blog' },
   {
-    key: 'book', href: '/prenota.html', label: 'Prenota',
+    key: 'book', href: '/prenota.html', label: 'Prenota', cta: true,
     children: [
       { key: 'book',       href: '/prenota.html',          label: 'Prenota una visita' },
       { key: 'preventivo', href: '/richiedi-preventivo/',  label: 'Richiedi un preventivo' },
@@ -105,7 +105,7 @@ function getNavHTML(activePage) {
         appartiene(c) && c.key !== activePage ? ' class="nav-active"' : ''}>${c.label}</a>`
     ).join('');
     return `
-      <div class="nav-dropdown">
+      <div class="nav-dropdown${p.cta ? ' nav-dropdown--cta' : ''}">
         <a href="${p.href}"${cls}${cur}>${p.label}<span class="nav-caret" aria-hidden="true">▾</span></a>
         <button class="nav-sub-toggle" type="button" aria-expanded="false"
                 aria-label="Mostra le pagine di ${p.label}"></button>
@@ -123,6 +123,7 @@ function getNavHTML(activePage) {
         <span class="title">Specialista in Oftalmologia</span>
       </div>
     </a>
+    <a href="/prenota.html" class="nav-cta">Prenota</a>
     <button class="nav-toggle" id="nav-toggle" aria-label="Apri il menu"
             aria-expanded="false" aria-controls="nav-links">
       <span></span><span></span><span></span>

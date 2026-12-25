@@ -31,7 +31,7 @@ permalink: index.html
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Lato:wght@300;400;700&family=Cormorant+Garamond:ital,wght@0,300;1,300;1,400&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Lato:wght@300;400;700&display=swap">
   <link rel="stylesheet" href="../css/style.css">
   <script type="application/ld+json">
   {
@@ -78,7 +78,7 @@ permalink: index.html
           {%- if post.data.etichetta %}
           <span class="post-label" style="margin-right:.6rem;">{{ post.data.etichetta }}</span>
           {%- endif %}
-          <span style="font-size:.72rem; letter-spacing:.14em; text-transform:uppercase; color:var(--gold-deep); font-weight:700;">
+          <span style="font-size:.875rem; letter-spacing:.08em; text-transform:uppercase; color:var(--gold-deep); font-weight:700;">
             {{ post.date | dataItaliana }}{% if post.data.bozza %} · bozza da revisionare{% endif %}
           </span>
         </div>
@@ -87,7 +87,7 @@ permalink: index.html
         </h2>
         <p>{{ post.data.descrizione }}</p>
         <p style="margin-top:1rem;">
-          <a href="{{ post.fileSlug }}/" style="color:var(--gold-deep); font-weight:700; font-size:.85rem;">Leggi l'articolo →</a>
+          <a href="{{ post.fileSlug }}/" style="color:var(--gold-deep); font-weight:700; font-size:.875rem;">Leggi l'articolo →</a>
         </p>
       </article>
         {%- endfor %}
