@@ -157,46 +157,70 @@
 <body>
 
 <!-- ══ HERO ══ -->
-<section class="hero">
+<section class="hero hero--home">
   <div class="container">
     <div class="hero-grid">
       <div>
-        <div class="hero-eyebrow">
-          <span>Oculista · Specialista in Glaucoma</span>
-        </div>
-        <div class="hero-name-lockup">
-          <img src="assets/logo-symbol.svg" alt="" width="64" height="64" class="hero-logo-symbol">
-          <h1>Dott. Corrado Gizzi</h1>
-        </div>
-        <p class="subtitle">Fellowship in Glaucoma — Moorfields Eye Hospital, Londra</p>
-        <p class="hero-desc">Oltre 15 anni di esperienza nella diagnosi e trattamento del glaucoma. Attività clinica e chirurgica presso ambulatori specialistici in Emilia-Romagna.</p>
+        <h1>Dott. Corrado Gizzi</h1>
+        <p class="subtitle">Oculista, specialista in glaucoma a Bologna e Faenza</p>
+        <p class="hero-desc">Mi occupo del glaucoma in tutte le sue fasi: diagnosi, controlli nel tempo, laser e chirurgia. Mi sono formato al Moorfields Eye Hospital di Londra.</p>
         <div class="hero-ctas">
           <a href="prenota.html" class="btn btn-primary">Prenota una visita</a>
-          <a href="biografia.html" class="btn btn-white">Scopri di più</a>
+          <a href="biografia.html" class="btn btn-white">Chi sono</a>
         </div>
       </div>
-      <div class="hero-card">
-        <div class="hero-stat">
-          <div class="hero-stat-icon"><svg class="ico" aria-hidden="true"><use href="/assets/icone.svg#ospedale"/></svg></div>
-          <div>
-            <div class="hero-stat-label">Fellowship</div>
-            <div class="hero-stat-value">Moorfields Eye Hospital — Londra</div>
-          </div>
-        </div>
-        <div class="hero-stat">
-          <div class="hero-stat-icon"><svg class="ico" aria-hidden="true"><use href="/assets/icone.svg#laurea"/></svg></div>
-          <div>
-            <div class="hero-stat-label">Dottorato di Ricerca</div>
-            <div class="hero-stat-value">Università di Bologna</div>
-          </div>
-        </div>
-        <div class="hero-stat">
-          <div class="hero-stat-icon"><svg class="ico" aria-hidden="true"><use href="/assets/icone.svg#documento"/></svg></div>
-          <div>
-            <div class="hero-stat-label">Pubblicazioni</div>
-            <div class="hero-stat-value">Oltre 20 articoli scientifici internazionali</div>
-          </div>
-        </div>
+      <!-- È l'immagine più grande della prima schermata: niente loading="lazy". -->
+      <picture class="hero-foto">
+        <source srcset="assets/foto.webp" type="image/webp">
+        <img src="assets/foto.jpg" width="1000" height="750" fetchpriority="high" decoding="async"
+             alt="Il Dott. Corrado Gizzi, oculista specialista in glaucoma a Bologna e Faenza">
+      </picture>
+    </div>
+  </div>
+</section>
+
+<!-- ══ PERCORSI ══ -->
+<section class="section section--cream">
+  <div class="container">
+    <div class="section-header">
+      <h2>Da dove vuoi partire?</h2>
+    </div>
+    <div class="grid-3 grid-2--pari">
+      <a href="/blog/che-cos-e-il-glaucoma/" class="info-card percorso">
+        <svg class="ico" aria-hidden="true"><use href="/assets/icone.svg#occhio"/></svg>
+        <h3>Ho appena avuto la diagnosi</h3>
+        <p>Che cos'è il glaucoma, perché non dà sintomi e che cosa si può fare, spiegato senza allarmismi.</p>
+        <span class="percorso-vai">Comincia da qui →</span>
+      </a>
+      <a href="/chirurgia/" class="info-card percorso">
+        <svg class="ico" aria-hidden="true"><use href="/assets/icone.svg#bisturi"/></svg>
+        <h3>Mi hanno proposto un intervento</h3>
+        <p>Le tecniche una per una: quando si propongono, come si svolgono, che cosa succede dopo e quali rischi hanno.</p>
+        <span class="percorso-vai">Vedi gli interventi →</span>
+      </a>
+      <a href="/glaucoma-bologna/#secondo-parere" class="info-card percorso">
+        <svg class="ico" aria-hidden="true"><use href="/assets/icone.svg#documento"/></svg>
+        <h3>Cerco un secondo parere</h3>
+        <p>È una richiesta legittima e frequente. Quali esami portare perché la visita serva davvero.</p>
+        <span class="percorso-vai">Come funziona →</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ══ 3D ══
+     Immagine fissa e non il visore: in home peserebbe per tutti, qui serve solo
+     a portare alla pagina dove il modello si ruota. È la vista «Come funziona». -->
+<section class="section section--dark">
+  <div class="container">
+    <div class="vetrina3d">
+      <img src="assets/3d/trabeculectomia-flusso.webp" width="900" height="680" loading="lazy" decoding="async"
+           alt="Sezione in 3D di un occhio dopo la trabeculectomia: il liquido esce dalla camera anteriore attraverso una piccola apertura e si raccoglie sotto la congiuntiva.">
+      <div>
+        <h2>L'intervento, visto dall'interno</h2>
+        <p>Nella trabeculectomia si crea una piccola via d'uscita per il liquido dell'occhio, che si raccoglie sotto la congiuntiva: così la pressione scende. Nella scheda il modello si ruota e si guarda passo per passo.</p>
+        <a href="/chirurgia/trabeculectomia.html#modelli-3d" class="btn btn-primary">Esplora il modello 3D</a>
+        <p class="vetrina3d-altri">In 3D trovi anche gli <a href="/chirurgia/impianti-drenanti.html">impianti drenanti</a>, le <a href="/chirurgia/migs.html">MIGS</a> e le <a href="/chirurgia/mibs.html">MIBS</a>.</p>
       </div>
     </div>
   </div>
@@ -204,56 +228,28 @@
 
 <!-- ══ CHI SONO ══ -->
 <section class="section section--white">
-  <div class="container">
-    <div class="grid-2" style="align-items:center; gap:5rem;">
-      <div class="reveal">
-        <h2>Un medico al tuo fianco nella cura del glaucoma</h2>
-        <p style="margin-bottom:1rem;">
-          Sono un oculista con oltre 15 anni di esperienza clinica e chirurgica, specializzato nella
-          diagnosi e nel trattamento del glaucoma. Dopo la laurea con lode e la specializzazione in
-          Oftalmologia all'Università di Bologna, ho conseguito un dottorato di ricerca e trascorso
-          oltre quattro anni al <strong>Moorfields Eye Hospital di Londra</strong> — uno dei
-          centri di eccellenza oculistica più rinomati al mondo.
-        </p>
-        <p style="margin-bottom:2rem;">
-          Attualmente sono Responsabile del Servizio di Glaucoma presso l'Ospedale degli Infermi di
-          Faenza e l'Ospedale Morgagni-Pierantoni di Forlì, e svolgo attività libero-professionale
-          a Bologna e Faenza.
-        </p>
-        <a href="biografia.html" class="btn btn-outline">Leggi la biografia completa</a>
-      </div>
-      <div class="reveal">
-        <picture>
-          <source srcset="assets/foto.webp" type="image/webp">
-          <img src="assets/foto.jpg" width="1000" height="750" loading="lazy" decoding="async"
-               alt="Il Dott. Corrado Gizzi, oculista specialista in glaucoma a Bologna e Faenza"
-               style="border-radius:8px; width:100%; max-width:400px; height:auto; box-shadow:var(--shadow-lg);">
-        </picture>
-      </div>
+  <div class="container affianca">
+    <div class="section-header">
+      <h2>Un medico al tuo fianco nella cura del glaucoma</h2>
     </div>
-  </div>
-</section>
-
-<!-- ══ NUMERI ══ -->
-<section class="section section--dark">
-  <div class="container">
-    <div class="grid-4" style="text-align:center;">
-      <div class="reveal">
-        <div style="font-family:var(--font-display);font-size:3rem;font-weight:700;color:var(--gold-light);line-height:1;">4+</div>
-        <div style="font-size:.875rem;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.5);margin-top:.5rem;">Anni a Moorfields, Londra</div>
-      </div>
-      <div class="reveal">
-        <div style="font-family:var(--font-display);font-size:3rem;font-weight:700;color:var(--gold-light);line-height:1;">500+</div>
-        <div style="font-size:.875rem;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.5);margin-top:.5rem;">Interventi come primo operatore</div>
-      </div>
-      <div class="reveal">
-        <div style="font-family:var(--font-display);font-size:3rem;font-weight:700;color:var(--gold-light);line-height:1;">20+</div>
-        <div style="font-size:.875rem;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.5);margin-top:.5rem;">Pubblicazioni scientifiche internazionali</div>
-      </div>
-      <div class="reveal">
-        <div style="font-family:var(--font-display);font-size:3rem;font-weight:700;color:var(--gold-light);line-height:1;">15+</div>
-        <div style="font-size:.875rem;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.5);margin-top:.5rem;">Anni di esperienza clinica</div>
-      </div>
+    <div style="max-width:760px;">
+      <p style="margin-bottom:1rem;">
+        Dopo la laurea con lode, la specializzazione in Oftalmologia e il dottorato di ricerca
+        all'Università di Bologna, ho lavorato al <strong>Moorfields Eye Hospital di Londra</strong>,
+        uno dei centri di eccellenza oculistica più rinomati al mondo.
+      </p>
+      <p style="margin-bottom:2rem;">
+        Oggi sono Responsabile del Servizio di Glaucoma presso l'Ospedale degli Infermi di
+        Faenza e l'Ospedale Morgagni-Pierantoni di Forlì, e svolgo attività libero-professionale
+        a Bologna e Faenza.
+      </p>
+      <dl class="numeri">
+        <div><dt>Anni di esperienza clinica</dt><dd>15+</dd></div>
+        <div><dt>Anni al Moorfields, Londra</dt><dd>4+</dd></div>
+        <div><dt>Interventi come primo operatore</dt><dd>500+</dd></div>
+        <div><dt>Pubblicazioni internazionali</dt><dd>20+</dd></div>
+      </dl>
+      <a href="biografia.html" class="btn btn-outline">Leggi la biografia completa</a>
     </div>
   </div>
 </section>
