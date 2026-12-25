@@ -119,17 +119,21 @@ function paul(geo, occhio) {
   piatto.applyMatrix4(m);
   const I = da([4.2, -3.2]), U = sc(11.98, LIMBUS + 1.3 / 12), su = k => [I[0] + (U[0] - I[0]) * k, I[1] + (U[1] - I[1]) * k];
   const c = curva([I, su(0.25), su(0.5), su(0.75), su(0.93), sc(12.13, LIMBUS + 1.3 / 12 + 0.04), sc(12.25, LIMBUS + 1.3 / 12 + 0.1), ...gamma(1.3 / 12 + 0.17, P0 + 2.07 * mm, 9).map(t => sc(12.27 + 0.18 * liscio((t - P0 + 0.03) / 0.12), LIMBUS + t))], FI);
-  const tubo = insieme(pezzo(new TubeGeometry(c, 120, RT, 24), silicone()));
-  const t0 = c.getTangentAt(0), giraSu = (o, p, t) => { o.position.copy(p); o.quaternion.copy(new Quaternion().setFromUnitVectors(V(0, 0, 1), t)); return o; };
-  tubo.add(giraSu(pezzo(new CircleGeometry(RT, 24), silicone()), c.getPointAt(0), t0), giraSu(pezzo(new CircleGeometry(r, 16), new MeshBasicMaterial({ color: 0x1b3f55, side: DoubleSide })), c.getPointAt(0).addScaledVector(t0, -0.005), t0));
+  // la punta in camera anteriore è tagliata obliqua, con l'apertura rivolta in avanti, verso la cornea
+  const t0 = c.getTangentAt(0), P0T = c.getPointAt(0), avanti = V(0, 0, 1).addScaledVector(t0, -t0.z).normalize(), LUNGA = 1.6;
+  const bisello = g => { const p = g.attributes.position, v = new Vector3(); for (let i = 0; i < p.count; i++) { v.fromBufferAttribute(p, i); const q = v.clone().sub(P0T), s = q.dot(t0); if (s < LUNGA) p.setXYZ(i, ...v.addScaledVector(t0, (RT + q.dot(avanti)) * 1.2 * (1 - Math.max(0, s) / LUNGA))); } g.computeVertexNormals(); return g; };
+  const tubo = insieme(pezzo(bisello(new TubeGeometry(c, 120, RT, 24)), silicone()));
+  const disco = (R, arretra) => { const o = giraSu(new Mesh(new CircleGeometry(R, 32)), P0T, t0); o.updateMatrix(); return bisello(o.geometry.applyMatrix4(o.matrix)).translate(...t0.clone().multiplyScalar(-arretra)); };
+  const giraSu = (o, p, t) => { o.position.copy(p); o.quaternion.copy(new Quaternion().setFromUnitVectors(V(0, 0, 1), t)); return o; };
+  tubo.add(pezzo(disco(RT, 0), silicone()), pezzo(disco(r, 0.008), new MeshBasicMaterial({ color: 0x1b3f55, side: DoubleSide })));
   const dove = t => { let a = 0, b = 1; for (let i = 0; i < 30; i++) { const k = (a + b) / 2, p = c.getPointAt(k); if (Math.acos(p.z / p.length()) < t) a = k; else b = k; } return a; };
   const filo = new MeshStandardMaterial({ color: 0x24324d, roughness: 0.6 }), kLeg = dove(LIMBUS + 0.5);
-  for (const d of [-0.012, 0.012]) tubo.add(giraSu(pezzo(new TorusGeometry(RT + 0.02, 0.045, 10, 28), filo), c.getPointAt(kLeg + d), c.getTangentAt(kLeg + d)));
+  tubo.add(giraSu(pezzo(new TorusGeometry(RT + 0.02, 0.055, 10, 28), filo), c.getPointAt(kLeg), c.getTangentAt(kLeg)));   // una legatura di solito basta
 
   const lato = (f, t) => rad(f - FI) * 12 * Math.sin(t);
-  // innesto (patch) sul primo tratto del tubo
+  // innesto (patch) sul primo tratto del tubo, fino al limbus
   const bordo = (x, a, b, s) => liscio((x - a) / s) * liscio((b - x) / s);
-  const patch = velo((t, f) => { const x = t - LIMBUS, l = lato(f, t); return 0.02 + (0.5 * Math.exp(-((l / 0.5) ** 2)) + 0.28) * bordo(x, 0.03, 0.4, 0.05) * bordo(l, -2.1, 2.1, 0.35); }, [LIMBUS + 0.03, LIMBUS + 0.4], [30.5, 59.5], 50, 50);
+  const patch = velo((t, f) => { const x = t - LIMBUS, l = lato(f, t); return 0.02 + 0.2 * Math.max(0, -x) / 0.046 + (0.5 * Math.exp(-((l / 0.5) ** 2)) + 0.28) * liscio((x + 0.042) / 0.022) * liscio((0.4 - x) / 0.05) * bordo(l, -2.1, 2.1, 0.35); }, [LIMBUS - 0.042, LIMBUS + 0.4], [30.5, 59.5], 50, 50);
   // liquido raccolto intorno al piatto, dentro la capsula
   const hL = (t, f) => { const x = t - LIMBUS, s = 1 - ((x - P0 - 0.66) / 0.8) ** 2 - (lato(f, t) / 11.9) ** 2; return s > 0 ? 1.55 * s ** 0.45 : 0; };
   const capsula = velo(hL, [LIMBUS + P0 - 0.14, LIMBUS + P0 + 1.46], [-18, 108], 90, 110);
@@ -169,9 +173,11 @@ function paul(geo, occhio) {
         quote: [[[fine.x, fine.y + 0.33, -RT], [fine.x, fine.y + 0.33, RT], [0, 0.03, 0]], [[fine.x, fine.y - 0.33, -r], [fine.x, fine.y - 0.33, r], [0, 0.03, 0]]],
         guide: [[[fine.x, fine.y, -RT], [fine.x, fine.y + 0.33, -RT]], [[fine.x, fine.y, RT], [fine.x, fine.y + 0.33, RT]], [[fine.x - 0.01, fine.y, -r], [fine.x - 0.01, fine.y - 0.33, -r]], [[fine.x - 0.01, fine.y, r], [fine.x - 0.01, fine.y - 0.33, r]]],
         etichette: [['Diametro 0,467 mm', [fine.x, fine.y + 0.4, 0]], ['Lume 0,127 mm', [fine.x, fine.y - 0.4, 0]]] },
+      punta: { gruppo: 'occhio', largo: 7.5, basso: 5.2, giro: -26, alto: 30, punto: [...P0T.clone().add(V(-0.3, 0.2, 0))], etichette: [
+        ['Punta obliqua del tubo', P0T.clone().addScaledVector(t0, RT * 1.2), [-0.16, 0.12]], ['Innesto (patch)', suGlobo(12.8, LIMBUS + 0.08, 45), [0.1, -0.12]], ['Iride', nelPiano(da([3.4, -3.8]), 100), [-0.12, -0.05]], ['Pupilla', nelPiano(da([1.0, -3.9]), 200), [-0.12, 0.05]]] },
       occhio: { gruppo: 'occhio', largo: 30, basso: 24.5, giro: 62, alto: 33, punto: [0.6, 0.8, 0.3], flussi, etichette: [
         ['Piatto', suGlobo(12.5, LIMBUS + P0 + 9 * mm, 47), [0.16, -0.1]], ['Tubo', c.getPointAt(dove(LIMBUS + 0.62)), [0.03, 0.12]], ['Innesto (patch)', suGlobo(12.8, LIMBUS + 0.22, 45), [-0.13, -0.15]],
-        ['Punta del tubo', c.getPointAt(0.02), [-0.17, -0.03]], ['Muscolo retto superiore', suGlobo(12.9, LIMBUS + 0.85, 90), [-0.13, -0.05]], ['Muscolo retto laterale', suGlobo(12.9, LIMBUS + 0.85, 0), [0.07, 0.14]], ['Cornea', suGlobo(13, 0.15, 250), [-0.13, 0.08]]] },
+        ['Legatura', c.getPointAt(kLeg).multiplyScalar(1.02), [-0.06, -0.17]], ['Muscolo retto superiore', suGlobo(12.9, LIMBUS + 0.85, 90), [-0.13, -0.05]], ['Muscolo retto laterale', suGlobo(12.9, LIMBUS + 0.85, 0), [0.07, 0.14]], ['Cornea', suGlobo(13, 0.15, 250), [-0.13, 0.08]]] },
     },
   };
 }

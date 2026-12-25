@@ -221,7 +221,9 @@ costruita nel codice (`tools/modelli3d/trabeculectomia.js`) su tre foto intraope
 repository. Confermato da Corrado il 25/12: sportello 5 x 2 mm, squadrato (bordi dritti, angoli vivi), con tagli laterali che si fermano prima del limbus e
 cerniera continua, iridectomia triangolare fino alla radice dell'iride, quattro punti congiuntivali (due a borsa di
 tabacco ai lati, due a materassaio orizzontale al centro), bozza ampia e posteriore, testo sulle rilasciabili.
-Da rivedere: il risultato e i testi nuovi. Stimate: fine dei tagli (0,75 mm dal limbus), sclerostomia, misure dell'iridectomia.
+Il 25/12 Corrado ha approvato modelli e testi sotto i modelli 3D (tagli a 0,75 mm dal limbus, punti, celletta del PAUL compresi).
+Dopo l'approvazione, sul PAUL: patch fino al limbus, punta del tubo obliqua con l'apertura in avanti (vista «La punta»,
+didascalia nuova), una sola legatura. **Restano da rivedere**: questi tre e le frasi cambiate nelle sezioni di `mibs.html`.
 
 Modelli fatti con Claude 3D Builds; sorgenti in `tools/modelli3d/`, visore in `js/modelli3d.js`, geometrie in
 `assets/3d/`. Misure reali: lunghezze, diametri, lumi, apertura delle alette, larghezza e profondità del piatto.
