@@ -55,6 +55,26 @@ Il secondo punto è quello che pesa di più nel glaucoma, perché alcune forme d
 proprio l'area vicina al centro. Per le patenti professionali, come quelle per camion e
 autobus, i requisiti sono più severi.
 
+## Se si vede da un occhio solo
+
+Si può guidare anche con un occhio solo, sia quando l'altro manca sia quando c'è ma non vede
+abbastanza. Per le patenti del gruppo 1 la legge chiede però qualcosa in più all'occhio che
+resta:
+
+- almeno **8 decimi**, anche con gli occhiali o le lenti a contatto;
+- un campo visivo orizzontale sempre di 120 gradi, ma con almeno 60 gradi per lato, 25 verso
+  l'alto e 30 verso il basso;
+- nessun difetto nei **30 gradi centrali**, invece di 20;
+- almeno **sei mesi** trascorsi dalla perdita dell'altro occhio, il tempo per adattarsi.
+
+Valgono anche qui le richieste su poca luce, abbagliamento e contrasto. Se manca uno di questi
+requisiti decide la Commissione medica locale, con il parere dell'oculista.
+
+Per chi ha il glaucoma nell'unico occhio che vede è la situazione più delicata: non c'è un
+secondo occhio a coprire le zone perse, e la parte centrale che deve restare integra è più
+ampia. Qui conviene parlare della guida con l'oculista fin dall'inizio, anche se il danno è
+ancora limitato.
+
 ## Cosa succede al rinnovo
 
 Avere il glaucoma non comporta di per sé la perdita della patente. La legge prevede però che,
