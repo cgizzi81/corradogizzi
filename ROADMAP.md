@@ -244,7 +244,7 @@ Analisi con impeccable del 25/12/2026. Corrado vuole affrontare tutti i punti pe
 - [x] **Blocco 4, home** (25/12): foto in apertura (provvisoria), tre percorsi per il paziente, vista 3D «Come funziona» della trabeculectomia come immagine fissa, chi sono con i numeri una volta sola. Testi nuovi da approvare da Corrado
 - [x] **Blocco 5, blog e brochure** (25/12): ultimo articolo in evidenza, quattro temi, articoli su colonna centrata con testo più grande e «Continua a leggere»; tolte le brochure «in preparazione» da Info Pazienti, al loro posto un rimando al blog
 - [ ] **Foto ritratto** senza la stellina di Gemini: serve una foto vera da Corrado
-- [ ] **Privacy policy**: non cita Google (Fonts, Maps) né Calendly e dichiara che non ci sono cookie di terze parti: testo da rivedere con Corrado
+- [ ] **Privacy policy**: riscritta il 25/12/2026 su `revisione` (Calendly, Google, Aruba, app «Le Mie Gocce», cookie misurati col browser, reclamo al Garante); da rileggere da Corrado. Proposti: caratteri ospitati sul sito, mappe e calendario caricati solo al clic. ⚠️ Se cambiano servizi o cookie va aggiornata
 
 ### Illustrazioni anatomiche — in lavorazione da Corrado
 
