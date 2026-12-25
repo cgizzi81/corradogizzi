@@ -144,6 +144,8 @@ function paul(geo, occhio) {
     viste: {
       intero: { gruppo: 'intero', largo: 29, basso: 16, giro: -30, alto: 50, punto: [-4.4, -2.6, 0], archi: [mezzaLarg],
         etichette: [['Piatto: largo 21,9 mm', [0.45, 0.9, 0], [0.03, -0.17]], ['Tubo', [-13, -4.95, 0], [-0.05, -0.1]], ['Vaschetta', [-1, 0.22, 1.6], [0.0, 0.2]]] },
+      davanti: { gruppo: 'intero', largo: 9.5, basso: 6.6, giro: 30, alto: 56, punto: [-5.4, -0.7, 0],
+        etichette: [['Blocco anteriore', [-6, -0.45, 1.2], [-0.13, 0.13]], ['Sbocco del tubo', [-4.85, -0.5, 0], [0.13, 0.1]], ['Vaschetta', [-2.2, 0.0, -1.2], [0.1, -0.1]], ['Foro per la sutura', [-5.64, -0.95, -2.94], [-0.08, -0.13]]] },
       tubo: { gruppo: 'intero', largo: 1.5, basso: 1.15, giro: -58, alto: 12, punto: [-17.95, -5.82, 0],
         quote: [[[fine.x, fine.y + 0.33, -RT], [fine.x, fine.y + 0.33, RT], [0, 0.03, 0]], [[fine.x, fine.y - 0.33, -r], [fine.x, fine.y - 0.33, r], [0, 0.03, 0]]],
         guide: [[[fine.x, fine.y, -RT], [fine.x, fine.y + 0.33, -RT]], [[fine.x, fine.y, RT], [fine.x, fine.y + 0.33, RT]], [[fine.x - 0.01, fine.y, -r], [fine.x - 0.01, fine.y - 0.33, -r]], [[fine.x - 0.01, fine.y, r], [fine.x - 0.01, fine.y - 0.33, r]]],

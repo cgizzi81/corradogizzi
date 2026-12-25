@@ -216,9 +216,15 @@ PAUL in `impianti-drenanti.html`, iStent inject W in `migs.html`. Testi e modell
 Corrado; poi si aggiorna la data di revisione di ogni pagina (blocco autore e `lastReviewed`).
 Nella pagina MIBS sono cambiate anche le frasi su spessore del tubicino e regolazione del flusso (ripcord).
 
+Aggiunta anche la **trabeculectomia** (`trabeculectomia.html`, quattro viste): non è un dispositivo, quindi la scena è
+costruita nel codice (`tools/modelli3d/trabeculectomia.js`) su tre foto intraoperatorie di Corrado, che non sono nel
+repository. Da confermare: sportello 5 x 2,5 mm (misurato in proporzione alla cornea), sede di sclerostomia e iridectomia,
+punti congiuntivali, bozza ampia e posteriore (nel depliant è più vicina al limbus).
+
 Modelli fatti con Claude 3D Builds; sorgenti in `tools/modelli3d/`, visore in `js/modelli3d.js`, geometrie in
 `assets/3d/`. Misure reali: lunghezze, diametri, lumi, apertura delle alette, larghezza e profondità del piatto.
-**Stimati, da controllare a occhio**: forma e posizione delle alette del Preserflo, spessori e contorno del piatto PAUL,
+**Stimati, da controllare a occhio**: forma e posizione delle alette del Preserflo (arrotondate il 25/12), spessori e contorno del
+piatto PAUL (blocco anteriore rifatto il 25/12 sulle foto di Corrado e sulla brochure della casa),
 profilo di collo e testa dell'iStent (letto dal disegno del foglio Glaukos).
 
 ### Illustrazioni anatomiche — in lavorazione da Corrado

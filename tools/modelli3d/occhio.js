@@ -12,7 +12,7 @@ export const TESSUTI = {
 };
 
 // Chiude dietro i gusci che nella sezione dei depliant sfumano prima del polo posteriore
-function chiudi(p) {
+export function chiudi(p) {
   const th = p.map(([u, z]) => Math.atan2(u, z)), k = th.indexOf(Math.max(...th));
   const i = Math.abs(th[(k + 1) % p.length] - th[k]) < 0.02 ? k : (k + p.length - 1) % p.length, j = (i + 1) % p.length;
   const arco = (q, verso) => { const R = Math.hypot(...q), t = Math.atan2(...q); return Array.from({ length: 13 }, (_, s) => { const a = t + (Math.PI - t) * s / 12; return [Math.max(0, R * Math.sin(a)), R * Math.cos(a)]; })[verso ? 'slice' : 'reverse'](); };
@@ -21,7 +21,7 @@ function chiudi(p) {
 
 // La sezione dei depliant fa arrivare la punta della cornea fin sopra il canale di Schlemm. Visto da vicino
 // il canale deve stare nella sclera, dietro la linea di Schwalbe: qui la giunzione si porta più avanti.
-function angoloFine(prof) {
+export function angoloFine(prof) {
   const P = (R, t) => [R * Math.sin(t), R * Math.cos(t)], E = [5.5, 10.8788], A = P(11.64, 0.612), S = P(11.3, 0.5336), N = P(11.62, 0.545);
   const dove = (p, a, b) => { const d = [b[0] - a[0], b[1] - a[1]], t = ((p[0] - a[0]) * d[0] + (p[1] - a[1]) * d[1]) / (d[0] ** 2 + d[1] ** 2); return { t, d: Math.hypot(p[0] - a[0] - t * d[0], p[1] - a[1] - t * d[1]) }; };
   const sposta = p => {

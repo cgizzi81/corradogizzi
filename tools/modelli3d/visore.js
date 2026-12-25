@@ -2,8 +2,11 @@
 import { WebGLRenderer, Scene, PerspectiveCamera, BufferGeometry, Float32BufferAttribute, LineSegments, LineBasicMaterial, MeshBasicMaterial, SphereGeometry, InstancedMesh, Matrix4, DirectionalLight, PMREMGenerator, Vector3, Group, CatmullRomCurve3, SRGBColorSpace, ACESFilmicToneMapping } from 'three';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import { decodifica, rad } from './forme.js';
-import { creaOcchio } from './occhio.js';
+import { creaOcchio, angoloFine } from './occhio.js';
 import { DISPOSITIVI } from './dispositivi.js';
+import { trabeculectomia } from './trabeculectomia.js';
+
+const SCENE = { ...DISPOSITIVI, trabeculectomia };
 
 const scarica = nome => fetch(new URL(`../assets/3d/${nome}.json`, import.meta.url)).then(r => { if (!r.ok) throw new Error(nome); return r.json(); });
 let profili;
@@ -34,7 +37,7 @@ function corrente({ punti, largo, n, v, r, sopra }) {
 export async function avvia(radice) {
   const nome = radice.dataset.modello, palco = radice.querySelector('.modello3d-palco');
   const renderer = new WebGLRenderer({ antialias: true, alpha: true });       // senza WebGL lancia: resta la foto
-  const [dati, prof] = await Promise.all([scarica(nome), profili ??= scarica('occhio')]);
+  const [dati, prof] = await Promise.all([nome in DISPOSITIVI ? scarica(nome) : {}, profili ??= scarica('occhio')]);
   const fermo = matchMedia('(prefers-reduced-motion: reduce)').matches;
   renderer.outputColorSpace = SRGBColorSpace;
   renderer.toneMapping = ACESFilmicToneMapping;
@@ -50,7 +53,7 @@ export async function avvia(radice) {
   scena.add(luce, luce.target);
 
   const geo = Object.fromEntries(Object.entries(dati).map(([k, g]) => [k, decodifica(g)]));
-  const { gruppi, viste } = DISPOSITIVI[nome](geo, (tolto, fine) => creaOcchio(prof, tolto, fine));
+  const { gruppi, viste } = SCENE[nome](geo, (tolto, fine) => creaOcchio(prof, tolto, fine), angoloFine(prof));
   scena.add(...Object.values(gruppi));
 
   // Quote, etichette e correnti di ogni vista
@@ -91,8 +94,8 @@ export async function avvia(radice) {
     vista = quale; zoomA = 1; giraFino = 0;
     for (const c of ['largo', 'basso', 'giro', 'alto']) meta[c] = v[c];
     meta.punto.set(...v.punto);
-    const nellOcchio = v.gruppo === 'occhio';                                  // i tessuti opachi vogliono più luce del metallo e del silicone
-    scena.environmentIntensity = nellOcchio ? 0.6 : 0.38; luce.intensity = nellOcchio ? 1.75 : 1.5;
+    const nellOcchio = v.gruppo === 'occhio', campo = !nellOcchio && !(nome in DISPOSITIVI);                                  // i tessuti opachi vogliono più luce del metallo e del silicone
+    scena.environmentIntensity = nellOcchio ? 0.6 : campo ? 0.34 : 0.38; luce.intensity = nellOcchio ? 1.75 : campo ? 1.35 : 1.5;
     if (!stessoPezzo) {                                                        // cambia scala di molto: si riparte già vicini
       Object.assign(ora, { largo: v.largo * 1.35, basso: v.basso * 1.35, giro: v.giro - 14, alto: v.alto });
       ora.punto.copy(meta.punto); zoom = 1;
