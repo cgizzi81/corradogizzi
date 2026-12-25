@@ -1,6 +1,6 @@
 // Che cosa mostra ogni visore: pezzi, inquadrature, etichette e percorsi del liquido. Misure in mm.
 // Anatomia e posizione degli impianti seguono le sezioni dei depliant (figure-brochure/sorgente/*-sagittale.mjs).
-import { Group, Mesh, MeshPhysicalMaterial, MeshStandardMaterial, MeshBasicMaterial, DoubleSide, TubeGeometry, CylinderGeometry, CircleGeometry, TorusGeometry, CatmullRomCurve3, Vector3, Quaternion, EdgesGeometry, LineSegments, LineBasicMaterial } from 'three';
+import { Group, Mesh, MeshPhysicalMaterial, MeshStandardMaterial, MeshBasicMaterial, DoubleSide, TubeGeometry, CylinderGeometry, CircleGeometry, TorusGeometry, CatmullRomCurve3, Vector3, Quaternion, EdgesGeometry, BufferGeometry, Float32BufferAttribute, LineSegments, LineBasicMaterial } from 'three';
 import { LIMBUS, suGlobo, nelPiano, terna, rotazione, velo, facciaVelo, curva, piega, rad } from './forme.js';
 import { TESSUTI } from './occhio.js';
 
@@ -104,10 +104,21 @@ function preserflo(geo, occhio) {
 function paul(geo, occhio) {
   const FI = 45, P0 = 10 / 12, mm = 1 / 12, RT = 0.2335, r = 0.0635, silicone = polimero;
   const piatto = pezzo(geo.piatto, silicone()), m = terna(12.01, LIMBUS + P0 + 8 * mm, FI);
-  piatto.add(spigoli(geo.piatto, 24));
+  // celletta: il vano nel blocco anteriore in cui sbocca il tubo, visto in trasparenza (coordinate del CAD)
+  const celletta = () => {
+    const v = (R, x, y) => { const t = Math.asin(x / 12.45); return V(R * Math.sin(t), y, R * Math.cos(t) - 12); }, S = 0.3, n = 6;
+    const xs = gamma(-5.9, -5.03, n), an = [[12.28, -S], [12.62, -S], [12.62, S], [12.28, S]], riga = [], P = [];
+    const quad = (a, b, c, d) => P.push(...a, ...b, ...c, ...a, ...c, ...d);
+    for (let i = 0; i < n; i++) an.forEach(([R, y], k) => { const [R2, y2] = an[(k + 1) % 4], a = v(R, xs[i], y), b = v(R, xs[i + 1], y); riga.push(a, b); quad(a, b, v(R2, xs[i + 1], y2), v(R2, xs[i], y2)); });
+    for (const x of [xs[0], xs[n]]) { const c = an.map(([R, y]) => v(R, x, y)); c.forEach((q, k) => riga.push(q, c[(k + 1) % 4])); quad(...c); }
+    const o = new LineSegments(new BufferGeometry().setFromPoints(riga), new LineBasicMaterial({ color: 0x0f5c86, transparent: true, depthTest: false }));
+    o.renderOrder = 7;
+    return insieme(pezzo(new BufferGeometry().setAttribute('position', new Float32BufferAttribute(P, 3)), Object.assign(inTrasparenza(0x2f9fd6, 0.16), { side: DoubleSide }), 6), o);
+  };
+  piatto.add(spigoli(geo.piatto, 24), celletta());
   piatto.applyMatrix4(m);
   const I = da([4.2, -3.2]), U = sc(11.98, LIMBUS + 1.3 / 12), su = k => [I[0] + (U[0] - I[0]) * k, I[1] + (U[1] - I[1]) * k];
-  const c = curva([I, su(0.25), su(0.5), su(0.75), su(0.93), sc(12.13, LIMBUS + 1.3 / 12 + 0.04), sc(12.25, LIMBUS + 1.3 / 12 + 0.1), ...gamma(1.3 / 12 + 0.17, P0 + 3.2 * mm, 9).map(t => sc(12.27 + 0.18 * liscio((t - P0 + 0.03) / 0.12), LIMBUS + t))], FI);
+  const c = curva([I, su(0.25), su(0.5), su(0.75), su(0.93), sc(12.13, LIMBUS + 1.3 / 12 + 0.04), sc(12.25, LIMBUS + 1.3 / 12 + 0.1), ...gamma(1.3 / 12 + 0.17, P0 + 2.07 * mm, 9).map(t => sc(12.27 + 0.18 * liscio((t - P0 + 0.03) / 0.12), LIMBUS + t))], FI);
   const tubo = insieme(pezzo(new TubeGeometry(c, 120, RT, 24), silicone()));
   const t0 = c.getTangentAt(0), giraSu = (o, p, t) => { o.position.copy(p); o.quaternion.copy(new Quaternion().setFromUnitVectors(V(0, 0, 1), t)); return o; };
   tubo.add(giraSu(pezzo(new CircleGeometry(RT, 24), silicone()), c.getPointAt(0), t0), giraSu(pezzo(new CircleGeometry(r, 16), new MeshBasicMaterial({ color: 0x1b3f55, side: DoubleSide })), c.getPointAt(0).addScaledVector(t0, -0.005), t0));
@@ -138,14 +149,22 @@ function paul(geo, occhio) {
   const flussi = [-1, -0.4, 0.4, 1].map(k => ({ n: 24, v: 0.085, r: 0.085, sopra: true,
     punti: [nelPiano(da([1.0, -2.3]), FI).add(V(-k, k, 0)), nelPiano(da([3, -2.8]), FI), ...lungo, P(5, k * 2), P(8, k * 5), P(10, k * 7.5)], largo: [0.8, 0.25, ...lungo.map(() => 0.02), 0.3, 0.8, 1.2] }));
 
+  // vista da vicino: silicone più trasparente, con la ripcord che corre nel tubo, attraversa la celletta ed esce sul piatto
+  const asse = [[-18, -5.8], [-14.2, -5.3], [-10.7, -4.05], [-7.699, -2.216], [-6.33, -1.279], [-5.9, -1.037]].map(([x, z]) => V(x, z, 0));
+  const sulPiatto = (x, y, R) => V(x, Math.sqrt(R * R - x * x - y * y) - 12, -y);
+  const ripcord = [...asse, sulPiatto(-5.4, 0, 12.45), sulPiatto(-4.85, 0, 12.44), sulPiatto(-4.2, 0.05, 12.41), sulPiatto(-3, 0.45, 12.36), sulPiatto(-1.5, 1.4, 12.36), sulPiatto(-0.2, 2.6, 12.44), sulPiatto(0.9, 3.8, 12.56), sulPiatto(1.9, 5.2, 12.56), sulPiatto(2.7, 6.8, 12.56)];
+  const chiaro = o => Object.assign(silicone(), { opacity: o, depthWrite: false });
+  const vicino = insieme(inPiedi(insieme(pezzo(geo.tubo, chiaro(0.42), 1), pezzo(geo.piatto, chiaro(0.5), 2), spigoli(geo.piatto, 24), celletta())),
+    pezzo(new TubeGeometry(new CatmullRomCurve3(ripcord, false, 'centripetal'), 260, 0.045, 10), new MeshStandardMaterial({ color: 0x1d4f9c, roughness: 0.4 })));
+  const goccia = [{ n: 46, v: 0.07, r: 0.032, sopra: true, punti: [...asse.slice(2), sulPiatto(-5.6, 0, 12.45), sulPiatto(-5.15, 0, 12.45), sulPiatto(-4.8, 0, 12.44), sulPiatto(-4.1, 0, 12.45), sulPiatto(-2.6, 0, 12.45), sulPiatto(-0.8, 0, 12.45)], largo: [0.05, 0.05, 0.05, 0.05, 0.14, 0.16, 0.14, 0.35, 0.9, 1.5] }];
   const fine = V(-18.0, -5.8, 0), mezzaLarg = gamma(-10.95, 10.95, 24).map(l => [8.35 - 8 + 0.1, 0.9 - 12.6 + 12.6 * Math.cos(l / 12), 12.6 * Math.sin(l / 12)]);
   return {
-    gruppi: { intero: inPiedi(insieme(pezzo(geo.piatto, silicone()), spigoli(geo.piatto, 24), pezzo(geo.tubo, silicone()))), occhio: nellOcchio },
+    gruppi: { intero: inPiedi(insieme(pezzo(geo.piatto, silicone()), spigoli(geo.piatto, 24), pezzo(geo.tubo, silicone()), celletta())), vicino, occhio: nellOcchio },
     viste: {
       intero: { gruppo: 'intero', largo: 29, basso: 16, giro: -30, alto: 50, punto: [-4.4, -2.6, 0], archi: [mezzaLarg],
-        etichette: [['Piatto: largo 21,9 mm', [0.45, 0.9, 0], [0.03, -0.17]], ['Tubo', [-13, -4.95, 0], [-0.05, -0.1]], ['Vaschetta', [-1, 0.22, 1.6], [0.0, 0.2]]] },
-      davanti: { gruppo: 'intero', largo: 9.5, basso: 6.6, giro: 30, alto: 56, punto: [-5.4, -0.7, 0],
-        etichette: [['Blocco anteriore', [-6, -0.45, 1.2], [-0.13, 0.13]], ['Sbocco del tubo', [-4.85, -0.5, 0], [0.13, 0.1]], ['Vaschetta', [-2.2, 0.0, -1.2], [0.1, -0.1]], ['Foro per la sutura', [-5.64, -0.95, -2.94], [-0.08, -0.13]]] },
+        etichette: [['Piatto: largo 21,9 mm', [0.45, 0.9, 0], [0.03, -0.17]], ['Tubo', [-13, -4.95, 0], [-0.05, -0.1]], ['Celletta', [-5.35, -0.76, 0], [0.1, 0.2]]] },
+      davanti: { gruppo: 'vicino', largo: 7.2, basso: 5.2, giro: 24, alto: 60, punto: [-5.3, -0.75, 0.1], flussi: goccia,
+        etichette: [['Celletta', sulPiatto(-5.35, -0.3, 12.62), [0.1, 0.2]], ['Blocco anteriore', sulPiatto(-6.2, -1.35, 12.95), [-0.1, 0.13]], ['Ripcord', ripcord[9], [0.14, 0.05]], ['Tubo', asse[3], [-0.02, -0.14]], ['Foro per la sutura', [-5.64, -0.95, -2.94], [0.17, -0.05]]] },
       tubo: { gruppo: 'intero', largo: 1.5, basso: 1.15, giro: -58, alto: 12, punto: [-17.95, -5.82, 0],
         quote: [[[fine.x, fine.y + 0.33, -RT], [fine.x, fine.y + 0.33, RT], [0, 0.03, 0]], [[fine.x, fine.y - 0.33, -r], [fine.x, fine.y - 0.33, r], [0, 0.03, 0]]],
         guide: [[[fine.x, fine.y, -RT], [fine.x, fine.y + 0.33, -RT]], [[fine.x, fine.y, RT], [fine.x, fine.y + 0.33, RT]], [[fine.x - 0.01, fine.y, -r], [fine.x - 0.01, fine.y - 0.33, -r]], [[fine.x - 0.01, fine.y, r], [fine.x - 0.01, fine.y - 0.33, r]]],
