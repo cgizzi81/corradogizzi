@@ -127,6 +127,13 @@
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
 
+# Le guide dell'app Iride: l'app gira nel telefono su un'altra origine e senza
+# questa intestazione non potrebbe leggerle. Sono depliant pubblici, nessun dato.
+[[headers]]
+  for = "/app/guide/*"
+  [headers.values]
+    Access-Control-Allow-Origin = "*"
+
 [[headers]]
   for = "/*"
   [headers.values]

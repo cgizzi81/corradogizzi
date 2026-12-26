@@ -1,0 +1,68 @@
+{
+ "v": 1,
+ "aggiornato": "2026-12-26T10:42:13Z",
+ "categorie": [
+  [
+   "chirurgia",
+   "Chirurgia"
+  ],
+  [
+   "laser",
+   "Laser"
+  ],
+  [
+   "esami",
+   "Esami"
+  ],
+  [
+   "gocce",
+   "Gocce"
+  ]
+ ],
+ "guide": [
+  {
+   "id": "trabeculectomia",
+   "cat": "chirurgia",
+   "tipo": "depliant",
+   "titolo": "Trabeculectomia",
+   "nota": "8 capitoli · si legge anche senza rete",
+   "file": "trabeculectomia.txt",
+   "sha256": "2eaece3cd9b00731b1e0531928537f76fc1b6c2c1791ad73ff11f32e588fd75c"
+  },
+  {
+   "id": "impianti-drenanti",
+   "cat": "chirurgia",
+   "tipo": "depliant",
+   "titolo": "Impianti drenanti",
+   "nota": "In preparazione"
+  },
+  {
+   "id": "migs",
+   "cat": "chirurgia",
+   "tipo": "depliant",
+   "titolo": "MIGS",
+   "nota": "In preparazione"
+  },
+  {
+   "id": "mibs",
+   "cat": "chirurgia",
+   "tipo": "depliant",
+   "titolo": "MIBS",
+   "nota": "In preparazione"
+  },
+  {
+   "id": "video-trabeculectomia",
+   "cat": "chirurgia",
+   "tipo": "video",
+   "titolo": "Trabeculectomia",
+   "nota": "In preparazione"
+  },
+  {
+   "id": "video-impianti-drenanti",
+   "cat": "chirurgia",
+   "tipo": "video",
+   "titolo": "Impianti drenanti",
+   "nota": "In preparazione"
+  }
+ ]
+}
