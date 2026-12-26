@@ -77,6 +77,14 @@
     color: #fff; font-weight: 900; display: flex; align-items: center; justify-content: center;
     font-size: 0.95rem;
   }
+  /* Le guide scelte in ambulatorio, e il riquadro in cui si leggono. */
+  .guida { display: flex; justify-content: space-between; align-items: center; gap: 0.7rem;
+           text-align: left; margin-top: 0.6rem; }
+  .lettore { position: fixed; inset: 0; z-index: 10; background: var(--crema); display: flex; flex-direction: column; }
+  .lettore[hidden] { display: none; }
+  .lettoreBarra { background: var(--navy); padding: calc(0.4rem + env(safe-area-inset-top)) 0.6rem 0.4rem; }
+  .lettoreBarra button { width: auto; background: none; color: #fff; }
+  .lettore iframe { flex: 1; width: 100%; border: 0; background: #fff; }
   footer { text-align: center; color: var(--tenue); font-size: 0.8rem; margin-top: 2rem; }
   /* ⚠️ Oro scuro e non oro: l'oro chiaro su fondo crema dà 2,66:1, sotto il
      minimo leggibile, e questa è un'app per chi ci vede poco. Il collegamento
@@ -94,6 +102,16 @@
     <h1>Le Mie Gocce</h1>
     <p class="sottotitolo">Il telefono le ricorda al posto suo.</p>
   </header>
+
+  <!-- Le guide scelte in ambulatorio, dal QR. Sono le stesse dell'app Iride: qui le
+       trova chi non ce l'ha, iPhone compresi. In cima, perché un codice di sole
+       guide porta qui e il resto della pagina parla d'altro. -->
+  <div class="scheda" id="riquadroGuide" hidden>
+    <h2>Le guide per lei</h2>
+    <p id="testoGuide">Le ha scelte il Dott. Gizzi. Le ritrova qui ogni volta che apre questa pagina.</p>
+    <div id="elencoGuide"></div>
+    <div id="statoGuide" role="status"></div>
+  </div>
 
   <!-- ⚠️ Prova tecnica, e lo dice. Finché non c'è il parere del legale e la
        terapia non arriva dall'EMR, questa pagina serve a una cosa sola:
@@ -219,6 +237,12 @@
   </footer>
 </div>
 
+<!-- ⚠️ Senza allow-scripts: il depliant si legge e basta, non può vedere la terapia. -->
+<div class="lettore" id="lettore" role="dialog" aria-modal="true" aria-label="Guida" hidden>
+  <div class="lettoreBarra"><button type="button" id="chiudiLettore">‹ Indietro</button></div>
+  <iframe id="paginaLettore" title="Guida" sandbox="allow-same-origin"></iframe>
+</div>
+
 <script>
 // ⚠️ La chiave pubblica del server: non è un segreto (la privata sta solo su
 // Netlify), ma dev'essere la stessa, o il telefono si iscrive a un mittente
@@ -271,7 +295,7 @@ let terapia = leggiTerapia()
  * che basta il tasto «condividi» per mandarla a qualcuno — cioè si perderebbe
  * per distrazione proprio la cosa che il cancelletto serve a proteggere.
  */
-function terapiaDalCollegamento() {
+function datiDalCollegamento() {
   const hash = window.location.hash || ''
   const m = hash.match(/[#&]t=([A-Za-z0-9_-]+)/)
   if (!m) return null
@@ -281,14 +305,14 @@ function terapiaDalCollegamento() {
     const grezzo = atob(normale)
     const byte = Uint8Array.from(grezzo, c => c.charCodeAt(0))
     const dati = JSON.parse(new TextDecoder('utf-8').decode(byte))
-    if (dati?.v !== 1 || !Array.isArray(dati.terapia)) return null
-    return dati.terapia
+    return dati?.v === 1 ? dati : null
   } catch { return null } finally {
     history.replaceState(null, '', window.location.pathname + window.location.search)
   }
 }
 
-const consegnata = terapiaDalCollegamento()
+const consegna = datiDalCollegamento()
+const consegnata = Array.isArray(consegna?.terapia) ? consegna.terapia : null
 if (consegnata && consegnata.length) {
   // ⚠️ La consegna SOSTITUISCE quello che c'era. Un paziente a cui il medico ha
   // appena cambiato terapia non deve ritrovarsi gli orari vecchi accanto ai
@@ -296,6 +320,18 @@ if (consegnata && consegnata.length) {
   orari = consegnata.map(x => x.ora)
   terapia = Object.fromEntries(consegnata.map(x => [x.ora, x.colliri ?? []]))
   salvaOrari(orari); salvaTerapia(terapia)
+}
+
+// Gli id delle guide (`g`), scelti dal medico. Un codice senza guide lascia
+// quelle di prima, e uno di sole guide non tocca gli orari: come in Iride.
+const guideNuove = Array.isArray(consegna?.g)
+  ? [...new Set(consegna.g.filter(x => typeof x === 'string' && /^[a-z0-9-]{1,60}$/.test(x)))].slice(0, 12)
+  : []
+let guide = []
+try { guide = JSON.parse(localStorage.getItem('gocce-guide') || '[]') } catch { /* nessuna */ }
+if (guideNuove.length) {
+  guide = guideNuove
+  try { localStorage.setItem('gocce-guide', JSON.stringify(guide)) } catch { /* si fa senza */ }
 }
 
 if (orari.length === 0) orari = ['08:00', '20:00']
@@ -535,7 +571,68 @@ if (typeof Notification !== 'undefined' && Notification.permission === 'granted'
 
 disegnaOrari()
 
-if (Notification.permission === 'granted') {
+// ── Le guide ───────────────────────────────────────────────────────────────
+// ⚠️ L'elenco è quello di Iride (/app/guide/catalogo.json): una guida senza
+// `file` non è ancora pubblicata, e una tolta dall'elenco sparisce anche qui.
+const statoGuide = (testo) => { $('statoGuide').innerHTML = testo ? `<div class="stato attesa">${testo}</div>` : '' }
+
+async function mostraGuide() {
+  if (!guide.length) return
+  let pubblicate
+  try {
+    const r = await fetch('/app/guide/catalogo.json', { cache: 'no-cache' })
+    if (!r.ok) throw new Error('elenco')
+    pubblicate = (await r.json()).guide
+  } catch {
+    $('riquadroGuide').hidden = false
+    statoGuide('Per vedere le guide serve la rete. Si colleghi e riapra questa pagina.')
+    return
+  }
+  const mie = guide.map(id => pubblicate.find(g => g.id === id && /^[a-z0-9-]+\.txt$/.test(g.file ?? ''))).filter(Boolean)
+  if (!mie.length && !guideNuove.length) return
+  $('riquadroGuide').hidden = false
+  if (!mie.length) { statoGuide('La guida scelta per lei non è ancora pronta: la troverà qui appena pubblicata.'); return }
+  $('elencoGuide').replaceChildren(...mie.map(g => {
+    const b = document.createElement('button')
+    b.type = 'button'; b.className = 'secondario guida'; b.dataset.guida = g.id
+    const nome = document.createElement('span'); nome.textContent = g.titolo
+    const freccia = document.createElement('span'); freccia.textContent = '→'; freccia.setAttribute('aria-hidden', 'true')
+    b.append(nome, freccia)
+    b.addEventListener('click', () => apriGuida(g, b))
+    return b
+  }))
+}
+
+let apertaDa = null
+async function apriGuida(g, pulsante) {
+  statoGuide('')
+  pulsante.disabled = true
+  try {
+    const r = await fetch(`/app/guide/${g.file}`)
+    if (!r.ok) throw new Error('guida')
+    $('paginaLettore').srcdoc = await r.text()
+    $('paginaLettore').title = g.titolo
+    $('lettore').hidden = false
+    document.body.style.overflow = 'hidden'
+    apertaDa = pulsante
+    // Il tasto indietro del telefono chiude la guida, non la pagina.
+    history.pushState({ guida: g.id }, '')
+    $('chiudiLettore').focus()
+  } catch {
+    statoGuide('Non è stato possibile aprire la guida. Controlli la rete e riprovi.')
+  } finally { pulsante.disabled = false }
+}
+$('chiudiLettore').addEventListener('click', () => history.back())
+window.addEventListener('popstate', () => {
+  if ($('lettore').hidden) return
+  $('lettore').hidden = true
+  $('paginaLettore').srcdoc = ''
+  document.body.style.overflow = ''
+  apertaDa?.focus()
+})
+mostraGuide()
+
+if (typeof Notification !== 'undefined' && Notification.permission === 'granted') {
   messaggio('Le notifiche sono già permesse su questo telefono. Prema «Attiva» per aggiornare gli orari.', 'attesa')
 }
 </script>
