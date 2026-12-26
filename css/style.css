@@ -529,3 +529,20 @@ footer :focus-visible,
 .modello3d-testo{max-width:760px;margin-top:1.25rem;min-height:3.5rem;}
 .modello3d-nota{max-width:760px;margin-top:1.5rem;font-size:.9rem;color:var(--gray-600);}
 @media(max-width:600px){.modello3d-palco{aspect-ratio:4/3;}.modello3d-gruppo button{padding:.5rem .8rem;}.modello3d-quota{font-size:.875rem;}}
+
+/* ── Come trovarci (Faenza) ── */
+.trovarci{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,380px);gap:3rem;align-items:center;}
+.trovarci-passi{list-style:none;counter-reset:passo;padding:0;margin:0;font-size:1.1rem;}
+.trovarci-passi li{counter-increment:passo;position:relative;padding-left:3.4rem;min-height:2.4rem;margin-bottom:1.5rem;}
+.trovarci-passi li::before{content:counter(passo);position:absolute;left:0;top:-.15rem;width:2.4rem;height:2.4rem;border-radius:50%;background:var(--navy);color:var(--white);font-weight:700;display:grid;place-items:center;}
+.trovarci-pianta{margin:0;}
+.trovarci-pianta svg{display:block;width:100%;height:auto;font-family:var(--font-body);}
+.trovarci-foto{margin:2.5rem 0 1.5rem;}
+.trovarci-foto img,.sede-dove img{display:block;width:100%;height:auto;border-radius:6px;}
+.trovarci figcaption,.trovarci-foto figcaption{font-size:.9rem;color:var(--gray-600);margin-top:.6rem;}
+.sede-dove{padding:2rem 3rem 2.5rem;border-top:1px solid var(--gray-100);}
+.sede-dove h3{font-size:1.3rem;margin-bottom:.6rem;}
+.sede-dove p{max-width:760px;margin-bottom:1.25rem;}
+.sede-dove a,#come-trovarci p a{color:var(--gold-deep);font-weight:700;}
+@media(max-width:860px){.trovarci{grid-template-columns:1fr;gap:1.5rem;}.trovarci-pianta{max-width:380px;}}
+@media(max-width:760px){.sede-dove{padding:2rem;}}
