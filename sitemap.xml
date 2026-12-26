@@ -98,7 +98,7 @@
   </url>
   <url>
     <loc>https://corradogizzi.it/blog/</loc>
-    <lastmod>2026-08-14</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -219,6 +219,12 @@
   <url>
     <loc>https://corradogizzi.it/blog/progressione-ricorrente-campo-visivo/</loc>
     <lastmod>2026-11-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://corradogizzi.it/blog/glaucoma-guida-patente/</loc>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
