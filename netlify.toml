@@ -146,3 +146,9 @@
   for = "/site.webmanifest"
   [headers.values]
     Content-Type = "application/manifest+json"
+
+# Indirizzo corto per Calendly, messaggi e telefono: porta al percorso per lo studio.
+[[redirects]]
+  from = "/faenza"
+  to = "/glaucoma-faenza/#come-trovarci"
+  status = 302
