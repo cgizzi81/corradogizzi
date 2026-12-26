@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "it.corradogizzi.iride",
+      "sha256_cert_fingerprints": [
+        "9D:18:AC:B9:28:08:83:83:6D:D1:70:73:BE:AC:39:98:1B:FD:4A:D6:47:91:3F:F4:37:4F:47:9C:7B:76:80:EC"
+      ]
+    }
+  }
+]
