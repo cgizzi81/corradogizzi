@@ -1,5 +1,36 @@
 {
  "v": 1,
- "aggiornato": "2026-12-26T13:27:15Z",
- "novita": []
+ "aggiornato": "2026-12-26T13:42:03Z",
+ "novita": [
+  {
+   "id": "dove-e-quando",
+   "cat": "ambulatorio",
+   "data": "2026-12-27",
+   "titolo": "Dove e quando mi trovi",
+   "testo": "Visito a Faenza il lunedì e a Bologna il mercoledì, dalle 15 alle 19. I numeri per prenotare o spostare una visita sono nella scheda «Contatti». Se cambia un orario o l'ambulatorio resta chiuso, lo trovi scritto qui."
+  },
+  {
+   "id": "guide-nell-app",
+   "cat": "app",
+   "data": "2026-12-27",
+   "titolo": "Le guide si leggono nell'app",
+   "testo": "In «Guide» c'è il primo depliant, sulla trabeculectomia: come si svolge l'intervento, il recupero, quando chiamare. Si legge anche senza rete e puoi ingrandire il testo. Se in ambulatorio scelgo una guida per te, la trovi in cima all'elenco."
+  },
+  {
+   "id": "laser-slt-prima-del-collirio",
+   "cat": "glaucoma",
+   "data": "2026-12-27",
+   "titolo": "Il laser prima del collirio",
+   "testo": "In alcuni glaucomi ad angolo aperto il laser SLT si può proporre anche come prima cura, prima delle gocce. Non va bene per tutti e l'effetto può ridursi nel tempo. Se usi già i colliri continua a metterli: ne parliamo insieme alla prossima visita.",
+   "link": "https://corradogizzi.it/blog/laser-slt-primo-trattamento/"
+  },
+  {
+   "id": "sport-caffe-piscina",
+   "cat": "glaucoma",
+   "data": "2026-12-27",
+   "titolo": "Sport, caffè e piscina",
+   "testo": "Nuotare fa bene, ma gli occhialini troppo stretti possono alzare la pressione dell'occhio. E il caffè? E lo yoga? Ho raccolto quello che dice la ricerca sulle abitudini di tutti i giorni.",
+   "link": "https://corradogizzi.it/blog/sport-caffe-piscina-pressione-oculare/"
+  }
+ ]
 }

@@ -28,7 +28,7 @@
 * { box-sizing: border-box; }
 html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 body { margin: 0; font-family: 'Source Sans 3', sans-serif; color: var(--inchiostro);
-  font-size: 12pt; line-height: 1.5; font-variant-numeric: lining-nums; hyphens: manual; }
+  font-size: calc(12pt * var(--iride-scala, 1)); line-height: 1.5; font-variant-numeric: lining-nums; hyphens: manual; }
 ::selection { background: var(--acqua-velo); }
 p { margin: 0 0 2.6mm; }
 strong { font-weight: 700; }
@@ -38,22 +38,22 @@ h1, h2, h3 { margin: 0; text-wrap: balance; }
 .segno { width: 4.4mm; height: 4.4mm; flex: none; }
 
 /* ---------- testatina di pagina 1 ---------- */
-.riga-testa { display: flex; justify-content: space-between; align-items: center; font-size: 9.5pt; font-weight: 700;
+.riga-testa { display: flex; justify-content: space-between; align-items: center; font-size: calc(9.5pt * var(--iride-scala, 1)); font-weight: 700;
   color: var(--inchiostro); border-bottom: .5mm solid var(--inchiostro); padding-bottom: 1.6mm; }
 .riga-testa .marchio { display: flex; align-items: center; gap: 2.2mm; }
 .riga-testa svg { width: 6mm; height: 6mm; color: var(--acqua); }
 
 /* ---------- numerazione delle sezioni nel margine ---------- */
 .sezione { position: relative; padding-left: 20mm; }
-.sezione > .num { position: absolute; left: 0; top: -1.2mm; width: 14mm; font-size: 28pt; font-weight: 800; color: var(--acqua); line-height: 1; }
-.sezione h2 { font-size: 18pt; font-weight: 800; line-height: 1.15; margin-bottom: 3mm; break-after: avoid; }
-.sezione h3 { font-size: 13pt; font-weight: 700; margin: 4mm 0 1.2mm; break-after: avoid; }
+.sezione > .num { position: absolute; left: 0; top: -1.2mm; width: 14mm; font-size: calc(28pt * var(--iride-scala, 1)); font-weight: 800; color: var(--acqua); line-height: 1; }
+.sezione h2 { font-size: calc(18pt * var(--iride-scala, 1)); font-weight: 800; line-height: 1.15; margin-bottom: 3mm; break-after: avoid; }
+.sezione h3 { font-size: calc(13pt * var(--iride-scala, 1)); font-weight: 700; margin: 4mm 0 1.2mm; break-after: avoid; }
 
 /* ---------- tavole delle figure ---------- */
 .tavola { background: var(--carta-fig); break-inside: avoid; overflow: hidden; border: .3mm solid #e9e1d6; }
 /* l'SVG sborda di 0,6 mm a destra e la tavola lo taglia: il bordo rasterizzato della figura (filtri) non lascia filetti sul margine */
 .tavola svg { display: block; width: calc(100% + .6mm); height: auto; }
-.didascalia { font-size: 10.5pt; line-height: 1.45; color: var(--inchiostro-2); }
+.didascalia { font-size: calc(10.5pt * var(--iride-scala, 1)); line-height: 1.45; color: var(--inchiostro-2); }
 .didascalia b { color: var(--inchiostro); }
 
 /* ---------- riquadri ---------- */
@@ -78,19 +78,19 @@ h1, h2, h3 { margin: 0; text-wrap: balance; }
 }
 @page :first { margin-top: 14mm; @top-left { content: none; border: 0; } @top-right { content: none; border: 0; } }
 
-h1 { font-size: 40pt; font-weight: 800; line-height: 1; letter-spacing: -.01em; margin-top: 6mm; }
-.sotto { font-size: 15pt; font-weight: 700; color: var(--acqua-scuro); margin-top: 2.2mm; text-wrap: balance; }
+h1 { font-size: calc(40pt * var(--iride-scala, 1)); font-weight: 800; line-height: 1; letter-spacing: -.01em; margin-top: 6mm; }
+.sotto { font-size: calc(15pt * var(--iride-scala, 1)); font-weight: 700; color: var(--acqua-scuro); margin-top: 2.2mm; text-wrap: balance; }
 .indice { margin: 5mm 0 6mm; padding: 4.4mm 5.4mm 3.6mm; }
-.indice h2 { font-size: 13pt; font-weight: 800; margin-bottom: 2.4mm; }
+.indice h2 { font-size: calc(13pt * var(--iride-scala, 1)); font-weight: 800; margin-bottom: 2.4mm; }
 .indice ol { list-style: none; margin: 0; padding: 0; columns: 2; column-gap: 8mm; }
-.indice li { display: flex; gap: 2.4mm; margin-bottom: 1.4mm; font-size: 12pt; }
+.indice li { display: flex; gap: 2.4mm; margin-bottom: 1.4mm; font-size: calc(12pt * var(--iride-scala, 1)); }
 .indice li b { color: var(--acqua-scuro); width: 4mm; }
 
 .sezione { margin-top: 8mm; }
 .sezione:first-of-type { margin-top: 0; }
 
 .tavola { margin: 3mm 0 5mm; }
-.tavola .didascalia { font-size: 12pt; line-height: 1.4; padding: 2.6mm 4mm 3.2mm; border-top: .3mm solid #e9e1d6; }
+.tavola .didascalia { font-size: calc(12pt * var(--iride-scala, 1)); line-height: 1.4; padding: 2.6mm 4mm 3.2mm; border-top: .3mm solid #e9e1d6; }
 .tavola svg text { font-family: 'Source Sans 3', sans-serif; font-weight: 700; font-size: 27px; stroke-width: 8px; fill: #14213D; }
 
 .mitomicina { margin: 1mm 0 3.4mm; }
@@ -98,8 +98,8 @@ h1 { font-size: 40pt; font-weight: 800; line-height: 1; letter-spacing: -.01em; 
 
 .tappe { margin: 2mm 0 5mm; }
 .tappe .righe { display: grid; grid-template-columns: repeat(4, 1fr); padding: 0 1mm 3.8mm; text-align: center; }
-.tappe .quando { font-size: 12pt; font-weight: 800; color: var(--acqua-scuro); }
-.tappe .cosa { font-size: 12pt; line-height: 1.3; }
+.tappe .quando { font-size: calc(12pt * var(--iride-scala, 1)); font-weight: 800; color: var(--acqua-scuro); }
+.tappe .cosa { font-size: calc(12pt * var(--iride-scala, 1)); line-height: 1.3; }
 .tappe .riga { display: block; text-wrap: balance; }
 .tappe .didascalia { padding: 2.6mm 4mm 3.2mm; border-top: .3mm solid #e9e1d6; }
 
@@ -110,24 +110,25 @@ h1 { font-size: 40pt; font-weight: 800; line-height: 1; letter-spacing: -.01em; 
 .voci dd p:last-child { margin: 0; }
 
 .allarme { margin-top: 0; }
-.allarme h2 { font-size: 17pt; margin-bottom: 2.4mm; }
-.allarme p { font-size: 12.5pt; margin: 0; }
+.allarme h2 { font-size: calc(17pt * var(--iride-scala, 1)); margin-bottom: 2.4mm; }
+.allarme p { font-size: calc(12.5pt * var(--iride-scala, 1)); margin: 0; }
 
 .faq { border-top: .3mm solid var(--filetto); padding-top: 2.4mm; margin-bottom: 1.6mm; break-inside: avoid; }
 .faq h3 { margin: 0 0 1mm; }
 
 .numeri { display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 6mm; margin: 4mm 0 4mm; border-top: .5mm solid var(--inchiostro); border-bottom: .3mm solid var(--filetto); padding: 3mm 0; break-inside: avoid; }
-.numeri b { display: block; font-size: 22pt; font-weight: 800; line-height: 1.05; color: var(--acqua-scuro); }
-.numeri span { display: block; font-size: 12pt; line-height: 1.35; margin-top: 1.2mm; }
+.numeri b { display: block; font-size: calc(22pt * var(--iride-scala, 1)); font-weight: 800; line-height: 1.05; color: var(--acqua-scuro); }
+.numeri span { display: block; font-size: calc(12pt * var(--iride-scala, 1)); line-height: 1.35; margin-top: 1.2mm; }
 
 .chiusura { margin-top: 9mm; padding-top: 4mm; border-top: .5mm solid var(--inchiostro); display: grid; grid-template-columns: 12mm 1fr; gap: 5mm; break-inside: avoid; }
 .chiusura svg { width: 12mm; height: 12mm; color: var(--acqua); }
-.chiusura p { font-size: 12pt; line-height: 1.45; color: var(--inchiostro-2); }
-.chiusura .firma { font-size: 12pt; color: var(--inchiostro); }
+.chiusura p { font-size: calc(12pt * var(--iride-scala, 1)); line-height: 1.45; color: var(--inchiostro-2); }
+.chiusura .firma { font-size: calc(12pt * var(--iride-scala, 1)); color: var(--inchiostro); }
 </style>
 <style>/* Iride: il depliant A4 ridistribuito sul telefono. Lo stile della collana resta quello
    approvato; qui cambiano solo margini e colonne. La barra con «Guide» e la
-   grandezza del testo sta nell'app, che regola --iride-scala. */
+   grandezza del testo sta nell'app, che regola --iride-scala: le grandezze in punti le
+   collega guide.py. Il titolo no: ingrandito, la parola si spezzerebbe. */
 html { font-size: calc(100% * var(--iride-scala, 1)); }
 body { margin: 0 !important; padding: 12px 18px 40px !important; max-width: none !important; width: auto !important; }
 body > * { max-width: 100% !important; }
@@ -141,6 +142,16 @@ h1 { font-size: 44px !important; line-height: 1.1 !important; overflow-wrap: any
 dl.voci { display: block !important; }
 dl.voci dt { margin-top: 12px; }
 dl.voci dd { margin: 2px 0 0 !important; }
+/* Le colonne dell'A4 una sotto l'altra: a testo ingrandito uscivano dallo schermo. */
+.voci > div { display: block !important; }
+.voci dt { margin-bottom: 2px; }
+.numeri { grid-template-columns: 1fr !important; row-gap: 14px; }
+.numeri span { margin-top: 2px !important; }
+.tappe .righe { grid-template-columns: 1fr !important; row-gap: 8px; padding: 0 14px 14px !important; text-align: left !important; }
+.tappe .righe > div { display: flex; gap: 12px; }
+.tappe .quando { flex: 0 0 5.6em; line-height: 1.3; }
+.tappe .riga { display: inline !important; }
+.tappe .riga::after { content: " "; }
 </style>
 </head>
 <body>

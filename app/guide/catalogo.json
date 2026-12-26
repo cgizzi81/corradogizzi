@@ -1,6 +1,6 @@
 {
  "v": 1,
- "aggiornato": "2026-12-26T10:42:13Z",
+ "aggiornato": "2026-12-26T13:42:40Z",
  "categorie": [
   [
    "chirurgia",
@@ -27,7 +27,7 @@
    "titolo": "Trabeculectomia",
    "nota": "8 capitoli · si legge anche senza rete",
    "file": "trabeculectomia.txt",
-   "sha256": "2eaece3cd9b00731b1e0531928537f76fc1b6c2c1791ad73ff11f32e588fd75c"
+   "sha256": "fa9f97dc26bd1fc111a1d45140a37606a2d7a6bdac43aae4b035b28075d23278"
   },
   {
    "id": "impianti-drenanti",
