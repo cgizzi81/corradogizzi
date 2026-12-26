@@ -375,6 +375,9 @@ dover ridistribuire il sito.
   futuro diventano frequenti abbastanza da giustificare il lavoro, riprendere da qui invece
   di ridiscutere l'architettura da capo.
 
+  **Superato il 26/12/2026**: le giornate extra aperte dall'EMR arrivano da sole su
+  Calendly, quindi sono prenotabili nel calendario della pagina. Riquadro tolto.
+
 ---
 
 ## Debito tecnico noto
