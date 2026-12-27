@@ -244,9 +244,11 @@ Data di revisione aggiornata al 27/12/2026 su `revisione`: va online col prossim
 ### Esami in 3D — su `revisione`, da approvare (27/12/2026)
 
 Tonometria, pachimetria, gonioscopia, disco ottico, OCT e campo visivo: sezione «L'esame in 3D» dopo «Come si svolge», fra i commenti
-`MODELLO 3D`. Scene in codice (`tools/modelli3d/diagnostica.js`). Scelte di Corrado: lente a quattro specchi, pachimetro ottico, stesso
+`MODELLO 3D`. Scene in codice (`tools/modelli3d/diagnostica.js`). Scelte di Corrado: lente Volk G-4 (tonda, senza flangia), pachimetro ottico, stesso
 caso in disco, OCT e campo (occhio destro, incisura in basso e temporale a ore 7 → fibre ridotte lì → difetto arcuato superiore).
-**Da controllare**: strutture dell'angolo, aspetto dei tre dischi, sede del difetto nel campo, didascalie. Spessori, profondità e altezze sono accentuati.
+OCT e campo visivo hanno anche «Il referto»: stampe di esempio ispirate a Cirrus (RNFL e ONH) e Humphrey 24-2 SITA Fast, con dati inventati, dichiarati
+sul foglio e senza marchi. Sorgente `tools/modelli3d/referti.html`; immagini `assets/3d/referto-*.webp`.
+**Da controllare**: valori e aspetto dei due referti, strutture dell'angolo, aspetto dei tre dischi, sede del difetto nel campo, didascalie. Spessori, profondità e altezze sono accentuati.
 Alla validazione: aggiornare insieme `lastReviewed` e «Ultima revisione» nelle sei pagine (in tonometria e disco ottico oggi non coincidono:
 18 agosto nei dati, 14 in pagina), poi `main`.
 

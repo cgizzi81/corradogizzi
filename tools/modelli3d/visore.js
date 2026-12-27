@@ -92,6 +92,11 @@ export async function avvia(radice) {
   const chiedi = () => { if (!attivo) { attivo = true; ultimo = 0; requestAnimationFrame(passo); } };
 
   function mostra(quale) {
+    const foglio = !(quale in viste);                                          // «Il referto»: un foglio al posto del modello
+    radice.classList.toggle('modello3d--foglio', foglio);
+    radice.querySelectorAll('[data-vista]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.vista === quale)));
+    radice.querySelectorAll('[data-testo]').forEach(t => { t.hidden = t.dataset.testo !== quale; });
+    if (foglio) return;
     const v = viste[quale], stessoPezzo = viste[vista].gruppo === v.gruppo;
     vista = quale; zoomA = 1; giraFino = 0;
     for (const c of ['largo', 'basso', 'giro', 'alto']) meta[c] = v[c];
@@ -107,8 +112,6 @@ export async function avvia(radice) {
       w.extra.visible = k === quale;
       for (const s of w.scritte) { s.el.hidden = k !== quale; if (s.linea) s.linea.style.display = k === quale ? '' : 'none'; }
     }
-    radice.querySelectorAll('[data-vista]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.vista === quale)));
-    radice.querySelectorAll('[data-testo]').forEach(t => { t.hidden = t.dataset.testo !== quale; });
     chiedi();
   }
 
@@ -167,6 +170,7 @@ export async function avvia(radice) {
   radice.querySelectorAll('[data-zoom]').forEach(b => b.addEventListener('click', () => { giraFino = 0; zoomA = Math.max(0.35, Math.min(2.2, zoomA * +b.dataset.zoom)); chiedi(); }));
 
   new ResizeObserver(() => {
+    if (!palco.clientWidth) return;                                            // palco nascosto dal foglio
     larg = palco.clientWidth; alt = palco.clientHeight;
     renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
     renderer.setSize(larg, alt, false);

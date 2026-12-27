@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<!-- Referti di esempio per OCT e campo visivo: layout ispirati a Cirrus (RNFL e ONH) e Humphrey (24-2 SITA Fast), dati inventati, senza marchi.
+     Stesso caso dei modelli 3D: occhio destro, danno in basso e temporale → difetto arcuato superiore.
+     Si apre in un browser; assets/3d/referto-*.webp sono gli scatti di #oct e #campo. -->
+<html lang="it"><meta charset="utf-8"><title>Referti di esempio</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fff;font-family:"Liberation Sans",Arial,sans-serif;color:#111}
+.foglio{position:relative;width:1000px;background:#fff;overflow:hidden}
+.foglio svg{position:absolute;left:0;top:0;width:100%;height:100%}.foglio canvas{position:absolute}
+</style>
+<div class="foglio" id="oct" style="height:1290px"></div><div class="foglio" id="campo" style="height:1330px"></div>
+<script>
+const NS='http://www.w3.org/2000/svg';
+const rad=g=>g*Math.PI/180, mix=(a,b,k)=>a+(b-a)*k, stretto=(x,a,b)=>Math.max(a,Math.min(b,x)), liscio=x=>{x=stretto(x,0,1);return x*x*(3-2*x)};
+const g=(a,c,w)=>{const d=((a-c)%360+540)%360-180;return Math.exp(-d*d/(2*w*w))};
+const caso=n=>{let s=n;return()=>{s=(s*1664525+1013904223)%4294967296;return s/4294967296}};
+function foglio(id){const f=document.getElementById(id),s=document.createElementNS(NS,'svg');const [w,h]=[1000,parseInt(f.style.height)];s.setAttribute('viewBox',`0 0 ${w} ${h}`);let html='';
+ return{f,s,p:(d,o={})=>html+=`<path d="${d}" fill="${o.f??'none'}" stroke="${o.s??'none'}" stroke-width="${o.w??1}" ${o.d?`stroke-dasharray="${o.d}"`:''} stroke-linejoin="round"/>`,
+ r:(x,y,w,h,o={})=>html+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${o.f??'none'}" stroke="${o.s??'none'}" stroke-width="${o.w??1}"/>`,
+ c:(x,y,r,o={})=>html+=`<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${o.ry??r}" fill="${o.f??'none'}" stroke="${o.s??'none'}" stroke-width="${o.w??1}"/>`,
+ t:(x,y,t,o={})=>html+=`<text x="${x}" y="${y}" font-size="${o.z??16}" text-anchor="${o.a??'start'}" font-weight="${o.b?700:400}" fill="${o.c??'#111'}" ${o.i?'font-style="italic"':''}>${t}</text>`,
+ tela:(x,y,w,h,pw,ph,fn,liscia=true)=>{const c=document.createElement('canvas');c.width=pw;c.height=ph;Object.assign(c.style,{left:x+'px',top:y+'px',width:w+'px',height:h+'px',imageRendering:liscia?'auto':'pixelated'});f.append(c);const k=c.getContext('2d'),im=k.createImageData(pw,ph);for(let j=0;j<ph;j++)for(let i=0;i<pw;i++){const v=fn(i,j);im.data.set([v[0],v[1],v[2],255],(j*pw+i)*4)}k.putImageData(im,0,0);return k},
+ fine:()=>{s.innerHTML=html;f.append(s)}}}
+const esempio=(d,y)=>{d.r(772,y,200,46,{s:'#8a8a8a',w:1.5});d.t(872,y+20,'ESEMPIO ILLUSTRATIVO',{a:'middle',z:14,b:1,c:'#555'});d.t(872,y+37,'dati inventati',{a:'middle',z:13,c:'#555'})};
+
+// ═════════ OCT ═════════  a in gradi: 0 = destra di chi guarda, 90 = alto. OD: destra = naso; OS è speculare
+(()=>{
+const d=foglio('oct'),V='#7ac943',G='#f4ea2a',R='#ee4056',N='#cfcfcf',BLU='#26307a';
+const norma=a=>56+72*g(a,112,24)+80*g(a,250,23)+30*g(a,62,20)+28*g(a,296,20)+14*g(a,0,34);       // spessore medio in µm lungo il cerchio, occhio destro
+const perdita=a=>0.66*g(a,249,15)+0.06;
+const od=a=>norma(a)*(1-perdita(a))+2.5*Math.sin(a*.11)+2*Math.sin(a*.29+1), os=a=>norma(a)*(1.03+.03*Math.sin(a*.05+2))+3*Math.sin(a*.13+2)+2*Math.sin(a*.31);    // os già ribaltato: stessa convenzione (180 = tempia)
+const sd=a=>norma(a)*.155+3, z=(v,a)=>(v-norma(a))/sd(a), classe=(v,a)=>z(v,a)<-2.33?R:z(v,a)<-1.645?G:V;
+// intestazione
+[['Name:','Paziente di esempio'],['ID:','—'],['DOB:','—'],['Gender:','—']].forEach(([a,b],i)=>{d.t(28,40+i*24,a);d.t(110,40+i*24,b)});
+d.t(530,40,'OD',{b:1});d.t(630,40,'OS',{b:1});[['Exam Date:','—','—'],['Exam Time:','—','—'],['Signal Strength:','8/10','8/10']].forEach(([a,b,c],i)=>{d.t(385,64+i*24,a);d.t(530,64+i*24,b);d.t(630,64+i*24,c)});
+esempio(d,26);
+d.p('M28 132H972M28 172H972',{s:'#111',w:2});d.t(30,160,'RNFL and ONH: Optic Disc Cube 200x200',{z:23,b:1});d.t(790,160,'OD',{z:22,b:1});d.c(848,152,11,{f:BLU});d.p('M872 132V172',{s:'#111',w:2});d.c(896,152,11,{f:BLU});d.t(918,160,'OS',{z:22,b:1});
+// mappe: 6 × 6 mm attorno al disco
+const scala=[[0,[8,8,60]],[45,[24,52,170]],[80,[44,120,230]],[105,[90,215,225]],[128,[235,240,70]],[158,[245,150,30]],[190,[226,30,20]],[260,[248,170,160]],[350,[255,255,255]]];
+const col=v=>{v=stretto(v,0,349);for(let i=1;i<scala.length;i++)if(v<=scala[i][0]){const[a,p]=scala[i-1],[b,q]=scala[i],k=(v-a)/(b-a);return p.map((x,j)=>mix(x,q[j],k))}};
+const ruv=(s,n=26)=>{const c=caso(s),t=Array.from({length:(n+1)**2},c);return(u,v)=>{u*=n;v*=n;const i=Math.min(n-1,u|0),j=Math.min(n-1,v|0),a=liscio(u-i),b=liscio(v-j);return mix(mix(t[j*(n+1)+i],t[j*(n+1)+i+1],a),mix(t[(j+1)*(n+1)+i],t[(j+1)*(n+1)+i+1],a),b)-.5}};
+// i fasci si incurvano verso la tempia allontanandosi dal disco
+const origine=(x,y)=>{const r=Math.hypot(x,y),a=(Math.atan2(y,x)*180/Math.PI+360)%360;return[r,a-(x<.4?Math.sign(y)*(r-1.73)*11*liscio((.4-x)/.8):0)]};
+const mappa=(f,x,y,n)=>{const[r,a]=origine(x,y);return Math.max(18,f(a)*Math.min(1.35,(1.73/Math.max(r,.95))**.72)*(1+.3*n))};
+// vasi principali in coordinate mm (occhio destro)
+const VASI=[[[.1,.1],[.05,.8],[-.3,1.45],[-1.3,2.3],[-3,2.95]],[[.1,-.1],[.05,-.8],[-.35,-1.5],[-1.3,-2.35],[-3,-3]],[[.15,.1],[.6,.9],[1.4,1.8],[3,2.9]],[[.15,-.1],[.6,-.9],[1.4,-1.7],[3,-2.8]],[[0,.8],[.15,1.8],[.1,3]],[[0,-.9],[.1,-1.9],[.3,-3]],[[-.4,.2],[-1.2,.5],[-2,.55]],[[-.4,-.2],[-1.2,-.5],[-2,-.6]]];
+const LM=195,tipo=[['od',118,1,od,3],['os',776,-1,os,8]];
+for(const[n,X,sx,f,seme]of tipo){
+ const D={od:[.76,.86,.5,.66],os:[.75,.85,.34,.38]}[n], bordo=n==='od'?a=>1+.0*a:null, ru=ruv(seme),ru2=ruv(seme+20,60),YM=222;
+ d.t(X+LM/2-8,YM-10,'RNFL Thickness Map',{a:'middle',z:15});
+ // conca: nell'occhio destro si allunga in basso verso la tempia
+ const conca=a=>n==='od'?.56+.05*Math.abs(Math.sin(rad(a)))+.34*g(a,250,24)+.06*g(a,90,40):.44+.02*Math.sin(rad(a*2));
+ d.tela(X,YM,LM,LM,200,200,(i,j)=>{const x=(i/199-.5)*6*sx,y=(.5-j/199)*6,q=Math.hypot(x/D[0],y/D[1]),a=(Math.atan2(y/D[1],x/D[0])*180/Math.PI+360)%360;if(q<conca(a))return[176,176,176];if(q<1)return[118,118,118];return col(mappa(f,x,y,ru(i/200,j/200)+.35*ru2(i/200,j/200)))});
+ d.r(X,YM,LM,LM,{s:'#222'});
+ const bx=X-26;d.tela(bx,YM,18,LM,1,100,(i,j)=>col(349*(1-j/99)));d.r(bx,YM,18,LM,{s:'#222',w:.7});[[350,0],[175,.5],['0 µm',1]].forEach(([t,k])=>d.t(bx-5,YM+k*LM+(k===1?0:k?5:11),t,{a:'end',z:14}));
+ // mappa di deviazione
+ const YD=458;d.t(X+LM/2-8,YD-10,'RNFL Deviation Map',{a:'middle',z:15});
+ const c=d.tela(X,YD,LM,LM,300,300,(i,j)=>{const x=(i/299-.5)*6*sx,y=(.5-j/299)*6,v=208+44*ru(i/300,j/300)+60*ru2(i/300,j/300)+12*Math.sin((origine(x,y)[1])*1.1),b=Math.floor(i/6)/50,h=Math.floor(j/6)/50,X2=((b+.01)-.5)*6*sx,Y2=(.5-(h+.01))*6,r=Math.hypot(X2,Y2);
+  if(r>1.02){const[,a]=origine(X2,Y2),t=z(f(a)*(1+.38*ru(b,h)),a)+.35;if(t<-2.33)return[238,96,112].map(k=>k*v/225);if(t<-1.645)return[244,232,70].map(k=>k*v/225)}return[v,v,v]});
+ c.lineCap='round';c.strokeStyle='rgba(70,70,70,.62)';for(const[k,w]of VASI.entries()){c.lineWidth=k<4?4.2:2.2;c.beginPath();w.forEach(([x,y],i)=>{const px=150+x*sx*50,py=150-y*50;if(!i)c.moveTo(px,py);else{const[u,v]=w[i-1],mx=150+(u+x)/2*sx*50,my=150-(v+y)/2*50;c.quadraticCurveTo(150+u*sx*50,150-v*50,mx,my);if(i===w.length-1)c.lineTo(px,py)}});c.stroke()}
+ const cx=X+LM/2,cy=YD+LM/2,u=LM/6,anello=(k,s,w)=>d.p('M'+Array.from({length:73},(_,i)=>{const a=i*5,q=k(a);return`${(cx+sx*q*D[0]*u*Math.cos(rad(a))).toFixed(1)} ${(cy-q*D[1]*u*Math.sin(rad(a))).toFixed(1)}`}).join('L')+'Z',{s,w});
+ anello(()=>1,'#111',2);anello(conca,'#e01020',2);d.c(cx,cy,1.73*u,{s:'#8b2fa0',w:1.8});d.r(X,YD,LM,LM,{s:'#58a838',w:2});
+ d.t(cx,YD+LM+17,`Disc Center (${n==='od'?'0.04,-0.05':'-0.02,0.06'}) mm`,{a:'middle',z:14});
+ // tomogrammi
+ const T=(y,tit,ilm,rnfl,rpe,extra)=>{const W=224,H=128,x0=X-(LM===195?28:0),pw=300,ph=150,s=caso(seme*77+y),r2=ruv(seme+y,40);d.t(x0+W/2,y-8,tit,{a:'middle',z:15});
+  d.tela(x0,y,W,H,pw,ph,(i,j)=>{const x=i/(pw-1),t=j/(ph-1),a=ilm(x),b=rnfl(x),e=rpe(x),rum=s()*34;let v=16+rum;if(t>a){const on=e===null;if(on)v=mix(105,20,liscio((t-a)/.32))*(.6+.8*s())*(1+r2(x,t));else if(t<b)v=150+rum*1.5;else if(t<e-.055)v=(74+38*Math.sin((t-b)/(e-b)*15))*(.65+.7*s());else if(t<e-.03)v=62+rum;else if(t<e+.018)v=205*(.8+.4*s());else v=mix(120,14,liscio((t-e)/.3))*(.5+s())}v=stretto(v,0,235);return[v,v,v]});
+  const L=(k,s,w)=>{let q='',su=false;for(let i=0;i<=150;i++){const v=k(i/150);if(v===null){su=false;continue}q+=(su?'L':'M')+(x0+i/150*W).toFixed(1)+' '+(y+v*H).toFixed(1);su=true}d.p(q,{s,w})};
+  if(extra)L(rnfl,'#a04fc0',1.6);L(rpe,extra?'#111':'#000',1.6);L(ilm,'#ff2a2a',1.8);
+  };
+ // profilo che attraversa il disco: p = posizione in mm, ax = direzione
+ const taglio=(ax)=>{const da=ax==='o'?(sx>0?[180,0]:[0,180]):[270,90];const pos=x=>(x-.5)*6,rr=ax==='o'?D[0]:D[1];
+  const ilm=x=>{const p=pos(x),a=p<0?da[0]:da[1],q=Math.abs(p)/rr,al=ax==='o'?a:(p<0?256:a),k=conca(al),sp=f(al)/900*Math.min(1.25,(1.73/Math.max(Math.abs(p),1))**.7),fuori=.36-sp+.012*p*p*.8;if(q>=1)return fuori-.02*Math.exp(-(q-1)*3);const fondo=n==='od'?.60:.5;return mix(fondo,fuori-.02,liscio((q-k*.72)/Math.max(.08,1-k*.8)))};
+  const rn=x=>{const p=pos(x);return .36+.012*p*p*.8},rpe=x=>{const p=pos(x);return Math.abs(p)<rr*1.02?null:.53+.012*p*p*.8};return[ilm,rn,rpe]};
+ T(700,'Extracted Horizontal Tomogram',...taglio('o'));T(868,'Extracted Vertical Tomogram',...taglio('v'));
+ const ang=x=>sx>0?180-360*x:180-360*x,onda=x=>.40+.05*Math.sin(x*6.28+.6);
+ T(1036,'RNFL Circular Tomogram',x=>onda(x)-f(ang(x))/560,x=>onda(x),x=>onda(x)+.2,true);
+}
+// tabella
+const X0=336,Y0=205,W=[172,88,88],righe=[['Average RNFL Thickness'],['RNFL Symmetry'],['Rim Area'],['Disc Area'],['Average C/D Ratio'],['Vertical C/D Ratio'],['Cup Volume']];
+const media=(f,a0,a1)=>{let s=0;for(let i=0;i<60;i++)s+=f(mix(a0,a1,(i+.5)/60));return s/60},mo=Math.round(media(od,0,360)),ms=Math.round(media(os,0,360)),mn=media(norma,0,360);
+const cor=(()=>{let a=0,b=0,c=0;const m=media(od,0,360),n=media(os,0,360);for(let i=0;i<360;i++){a+=(od(i)-m)*(os(i)-n);b+=(od(i)-m)**2;c+=(os(i)-n)**2}return Math.round(100*a/Math.sqrt(b*c))})();
+const cel=[[[mo+' µm',mo<mn-1.645*8?(mo<mn-2.33*8?R:G):V],[ms+' µm',V]],[[cor+'%',cor<74?R:cor<83?G:V]],[['0.88 mm²',G],['1.38 mm²',V]],[['1.94 mm²',N],['1.90 mm²',N]],[['0.72',G],['0.50',V]],[['0.80',R],['0.47',V]],[['0.386 mm³',V],['0.142 mm³',V]]];
+d.r(X0,Y0,348,28,{s:'#111'});d.t(X0+W[0]+44,Y0+20,'OD',{a:'middle',b:1,z:15});d.t(X0+W[0]+132,Y0+20,'OS',{a:'middle',b:1,z:15});d.p(`M${X0+W[0]} ${Y0}v28M${X0+W[0]+88} ${Y0}v28`,{s:'#111'});
+righe.forEach(([t],i)=>{const y=Y0+28+i*28;d.r(X0,y,W[0],28,{s:'#111'});d.t(X0+W[0]-6,y+19,t,{a:'end',z:14.5});const c=cel[i];c.forEach(([v,k],j)=>{const w=c.length===1?176:88,x=X0+W[0]+j*88;d.r(x,y,w,28,{f:k,s:'#111'});d.t(x+w/2,y+19,v,{a:'middle',z:15})})});
+// grafici TSNIT: 0 = tempia, poi alto, naso, basso
+const ANG=u=>180-360*u;
+function grafico(y0,tit,h,max,tac,lin,fo,fs,m,s,num){const x0=404,w=300,Y=v=>y0+h-stretto(v/max,0,1)*h,area=(lo,hi,f)=>{let a='M',b='';for(let i=0;i<=150;i++){const u=i/150;a+=(i?'L':'')+(x0+u*w).toFixed(1)+' '+Y(hi(ANG(u))).toFixed(1);b='L'+(x0+u*w).toFixed(1)+' '+Y(lo(ANG(u))).toFixed(1)+b}d.p(a+b+'Z',{f})};
+ d.t(x0+w/2,y0-40,tit,{a:'middle',b:1,z:17});d.t(x0-8,y0-12,'µm',{a:'end',z:14});d.p(`M${x0+55} ${y0-17}h32`,{s:'#111',w:1.8});d.t(x0+92,y0-12,'OD',{z:15});d.p(`M${x0+145} ${y0-17}h32`,{s:'#111',w:2.4,d:'5 4'});d.t(x0+182,y0-12,'OS',{z:15});
+ area(()=>0,a=>m(a)-2.33*s(a),R);area(a=>m(a)-2.33*s(a),a=>m(a)-1.645*s(a),G);area(a=>m(a)-1.645*s(a),a=>m(a)+1.645*s(a),V);
+ const L=(f,o)=>{let q='M';for(let i=0;i<=180;i++){const u=i/180;q+=(i?'L':'')+(x0+u*w).toFixed(1)+' '+Y(f(ANG(u))).toFixed(1)}d.p(q,o)};L(fs,{s:'#111',w:2.4,d:'5 4'});L(fo,{s:'#111',w:1.8});
+ d.p(`M${x0} ${y0-4}V${y0+h}H${x0+w}`,{s:'#111',w:1.4});tac.forEach(v=>{d.p(`M${x0-7} ${Y(v)}h7`,{s:'#111'});d.t(x0-11,Y(v)+5,v,{a:'end',z:14})});
+ if(num)[0,30,60,90,120,150,180,210,240].forEach(v=>{const x=x0+v/256*w;d.p(`M${x} ${y0+h}v5`,{s:'#111'});d.t(x,y0+h+18,v,{a:'middle',z:13})});
+ ['TEMP','SUP','NAS','INF','TEMP'].forEach((t,i)=>d.t(x0+i*w/4,y0+h+(num?33:19),t,{a:'middle',z:13}))}
+const rn=a=>340+165*g(a,90,45)+165*g(a,270,45)+80*g(a,0,50),rs=a=>rn(a)*.24;
+grafico(505,'Neuro-retinal Rim Thickness',98,800,[0,400,800],0,a=>(300+70*g(a,90,40)+40*g(a,0,40))*(1-.82*g(a,250,24))-20*g(a,180,30),a=>rn(a)*.9+14*Math.sin(a*.07),rn,rs);
+grafico(690,'RNFL Thickness',98,220,[0,100,200],0,od,os,norma,sd,true);
+// quadranti e ore, con il naso verso il centro del foglio… OD: naso a destra; OS: naso a sinistra
+d.t(550,850,'Distribution of Normals',{a:'middle',z:14});[[N,'NA'],['#fff','95%'],[V,'5%'],[G,'1%'],[R,'']].forEach(([c,t],i)=>{d.r(484+i*28,858,28,20,{f:c,s:'#111',w:.8});if(i===0)d.t(498,893,'NA',{a:'middle',z:13});else if(t)d.t(484+(i+1)*28,893,t,{a:'middle',z:13})});
+const spicchio=(x,y,r,a0,a1,f)=>d.p(`M${x} ${y}L${x+r*Math.cos(rad(a0))} ${y-r*Math.sin(rad(a0))}A${r} ${r} 0 0 0 ${x+r*Math.cos(rad(a1))} ${y-r*Math.sin(rad(a1))}Z`,{f,s:'#111',w:1.1});
+const cl=(f,a,w)=>{const v=media(f,a-w,a+w),m=media(norma,a-w,a+w),k=(v-m)/(m*(w>20?.105:.15)+2);return[Math.round(v),k<-2.33?R:k<-1.645?G:V]};
+for(const[f,cx,sx]of[[od,432,1],[os,668,-1]]){const y1=945,y2=1112,r=50;
+ for(const[a,t]of[[90,'S'],[0,'N'],[270,'I'],[180,'T']]){const[v,c]=cl(f,a,45),b=sx>0?a:180-a;spicchio(cx,y1,r,b-45,b+45,c);d.t(cx+29*Math.cos(rad(b)),y1-29*Math.sin(rad(b))+5,t,{a:'middle',z:15});d.t(cx+68*Math.cos(rad(b)),y1-65*Math.sin(rad(b))+5,v,{a:'middle',z:15})}
+ for(let h=0;h<12;h++){const b=90-30*h,a=sx>0?b:180-b,[v,c]=cl(f,a,15);spicchio(cx,y2,r,b-15,b+15,c);d.t(cx+68*Math.cos(rad(b)),y2-66*Math.sin(rad(b))+5,v,{a:'middle',z:14.5})}}
+d.t(550,942,'RNFL',{a:'middle',b:1,z:14});d.t(550,961,'Quadrants',{a:'middle',b:1,z:14});d.t(550,1103,'RNFL',{a:'middle',b:1,z:14});d.t(550,1121,'Clock',{a:'middle',b:1,z:14});d.t(550,1139,'Hours',{a:'middle',b:1,z:14});
+d.p('M28 1215H972',{s:'#999'});d.t(28,1240,'Esempio illustrativo con dati inventati: non è il referto di una persona reale. Il layout si ispira a quello di uno strumento in commercio.',{z:14,c:'#555'});
+d.fine();document.title+=` | RNFL ${mo}/${ms} sim ${cor}`;
+})();
+
+// ═════════ Campo visivo ═════════  24-2, occhio destro: x > 0 = tempia
+(()=>{
+const d=foglio('campo'),B='#2f4a9c',RO='#e2604f';
+const X={21:[-9,-3,3,9],15:[-15,-9,-3,3,9,15],9:[-21,-15,-9,-3,3,9,15,21],3:[-27,-21,-15,-9,-3,3,9,15,21]};
+// soglie misurate e attese (dB)
+const MIS={21:[20,17,21,24],15:[10,7,8,14,22,26],9:[6,3,4,9,15,24,27,28],3:[9,5,11,21,29,31,29,12,28],'-3':[25,27,29,31,32,32,30,0,29],'-9':[25,29,30,31,31,30,30,29],'-15':[28,29,30,30,29,29],'-21':[27,29,28,28]};
+const ATT={21:[26,27,27,26],15:[27,28,29,29,28,28],9:[27,29,30,31,31,30,30,29],3:[26,28,30,32,33,33,31,0,30],'-3':[27,29,31,32,33,33,31,0,31],'-9':[28,30,31,32,32,32,31,31],'-15':[29,30,31,31,31,30],'-21':[29,30,30,30]};
+const P=Object.keys(MIS).map(Number).flatMap(y=>MIS[y].map((v,i)=>{const x=X[Math.abs(y)][i];return{x,y,v,cieca:x===15&&Math.abs(y)===3,td:v-ATT[y][i],att:ATT[y][i]}}));
+const T=P.filter(p=>!p.cieca),ord=T.map(p=>p.td).sort((a,b)=>b-a),spost=ord[6];T.forEach(p=>p.pd=p.td-spost);
+// limiti di probabilità, più larghi in periferia
+const prob=(p,v)=>{const e=Math.hypot(p.x,p.y),k=e<10?1:e<20?1.25:1.7,s=[-3.6,-4.8,-6,-7.4].map(q=>q*k);return v<=s[3]?4:v<=s[2]?3:v<=s[1]?2:v<=s[0]?1:0};
+const media=T.reduce((a,p)=>a+p.td,0)/T.length,psd=Math.sqrt(T.reduce((a,p)=>a+(p.td-media)**2,0)/(T.length-1));
+const peso=p=>{const e=Math.hypot(p.x,p.y);return e<7?3.29:e<13?1.28:e<18?.79:e<24?.57:.45};
+const vfi=Math.round(T.reduce((a,p)=>a+peso(p)*(prob(p,p.pd)?100-Math.abs(p.td)/p.att*100:100),0)/T.reduce((a,p)=>a+peso(p),0));
+// intestazione
+[['Patient:','Paziente di esempio'],['Date of Birth:','—'],['Gender:','—'],['Patient ID:','—']].forEach(([a,b],i)=>{d.t(40,42+i*22,a,{z:17});d.t(165,42+i*22,b,{z:17,c:B})});esempio(d,28);
+d.r(40,132,30,26,{f:'#808080'});d.t(92,153,'OD',{a:'middle',z:21,b:1,c:B});d.r(114,132,846,26,{f:'#808080'});d.t(128,152,'Single Field Analysis',{z:19,b:1,c:'#fff'});d.t(944,152,'Central 24-2 Threshold Test',{z:19,b:1,c:'#fff',a:'end'});
+[['Fixation Monitor:','Gaze/Blind Spot'],['Fixation Target:','Central'],['Fixation Losses:','1/12'],['False POS Errors:','2%'],['False NEG Errors:','6%'],['Test Duration:','03:24'],['Fovea:','Off']].forEach(([a,b],i)=>{d.t(40,192+i*20,a,{z:17});d.t(215,192+i*20,b,{z:17,c:B})});
+[['Stimulus:','III, White'],['Background:','31.5 asb'],['Strategy:','SITA Fast'],['Pupil Diameter:','4.2 mm'],['Visual Acuity:','—'],['Rx:','+2.50 DS']].forEach(([a,b],i)=>{d.t(420,192+i*20,a,{z:17});d.t(570,192+i*20,b,{z:17,c:B})});
+[['Date:','—'],['Time:','—'],['Age:','62']].forEach(([a,b],i)=>{d.t(770,192+i*20,a,{z:17});d.t(840,192+i*20,b,{z:17,c:B})});
+// soglie
+const croce=(cx,cy,L,tac)=>{d.p(`M${cx-L} ${cy}h${2*L}M${cx} ${cy-L}v${2*L}`,{s:'#111',w:1.3});if(tac)for(const k of[-3,-2,-1,1,2,3]){const q=k*L/3;d.p(`M${cx+q} ${cy-4}v8M${cx-4} ${cy+q}h8`,{s:'#111',w:1.1})}};
+const C1=[290,505],u1=156/30,C2=[690,505];croce(...C1,156,true);P.forEach(p=>d.t(C1[0]+p.x*u1,C1[1]-p.y*u1+6,p.v<0?'&lt;0':p.v,{a:'middle',z:17}));
+{const x=C1[0]+15*u1,y=C1[1];d.p(`M${x-5} ${y+10}h10l-5 -9z`,{s:'#111',w:1.4})}
+d.t(C1[0]-166,C1[1]+6,'30°',{a:'end',z:18,i:1,c:B});d.t(C1[0]+166,C1[1]+6,'30°',{z:18,i:1,c:B});
+// scala di grigi: interpolata fra i punti senza attraversare il meridiano orizzontale
+const LATO=2*156,n=52,gran=30/26;
+const dentro=(x,y)=>{const r=Object.entries(X).find(([k])=>Math.abs(y)<=+k+3&&Math.abs(y)>+k-3);if(!r)return false;return x>=r[1][0]-3&&x<=r[1].at(-1)+3};
+const val=(x,y)=>{let a=0,b=0;for(const p of P){if(p.y*y<0)continue;const q=1/(((p.x-x)**2+(p.y-y)**2)**1.6+.02);a+=q*p.v;b+=q}return a/b};
+const dens=v=>v>=31?.05:v>=26?.1:v>=21?.2:v>=16?.34:v>=11?.5:v>=6?.68:v>=1?.86:1;
+const BAY=[0,32,8,40,2,34,10,42,48,16,56,24,50,18,58,26,12,44,4,36,14,46,6,38,60,28,52,20,62,30,54,22,3,35,11,43,1,33,9,41,51,19,59,27,49,17,57,25,15,47,7,39,13,45,5,37,63,31,55,23,61,29,53,21];
+const N2=n*4;d.tela(C2[0]-156,C2[1]-156,LATO,LATO,N2,N2,(i,j)=>{const cx=(Math.floor(i/4)+.5)/n*60-30,cy=30-(Math.floor(j/4)+.5)/n*60;if(!dentro(cx,cy))return[255,255,255];return BAY[(j%8)*8+i%8]/64<dens(val(cx,cy))?[20,20,20]:[255,255,255]},false);
+croce(...C2,156,true);d.t(C2[0]-166,C2[1]+6,'30°',{a:'end',z:18,i:1,c:B});d.t(C2[0]+166,C2[1]+6,'30°',{z:18,i:1,c:B});
+// deviazioni
+const simb=(x,y,k,s=13)=>{if(!k)return d.c(x,y,1.3,{f:'#111'});if(k===4)return d.r(x-s/2,y-s/2,s,s,{f:'#111'});const M=[0,['1001','0000','0000','1001'],['0110','1001','0110','1001'],['1101','0111','1110','1011']][k],q=s/4;M.forEach((r,j)=>[...r].forEach((c,i)=>+c&&d.r(x-s/2+i*q,y-s/2+j*q,q,q,{f:'#111'})))};
+const u2=3.62,dev=(cx,k,tit)=>{croce(cx,775,112);T.forEach(p=>d.t(cx+p.x*u2,775-p.y*u2+5,p[k],{a:'middle',z:15}));d.t(cx,912,tit,{a:'middle',z:18,c:B});croce(cx,1030,104);T.forEach(p=>simb(cx+p.x*u2,1030-p.y*u2,prob(p,p[k])))};
+dev(190,'td','Total Deviation');dev(505,'pd','Pattern Deviation');
+[['GHT:','Outside Normal Limits',RO],['',''],['VFI:',vfi+'%',B],['MD24-2:',media.toFixed(2)+' dB P &lt; 0.5%',RO],['PSD24-2:',psd.toFixed(2)+' dB P &lt; 0.5%',RO]].forEach(([a,b,c],i)=>{d.t(690,770+i*22,a,{z:17});d.t(780,770+i*22,b,{z:17,c})});
+[[1,'5%'],[2,'2%'],[3,'1%'],[4,'0.5%']].forEach(([k,t],i)=>{simb(860,1010+i*24,k,15);d.t(885,1016+i*24,'P &lt; '+t,{z:17})});
+// tracciato dello sguardo
+d.r(40,1160,920,54,{s:'#777',w:1.5});{const c=caso(5);let q='M46 1188';for(let i=0;i<430;i++){const x=46+i*1.6,h=c()<.045?6+c()*16:c()*2.4;q+=`M${x} 1188v${-h}`;if(c()<.02)q+=`M${x} 1188v7`}d.p(q+'M46 1188h688',{s:'#111',w:1.3})}
+d.t(40,1250,'Esempio illustrativo con dati inventati: non è il referto di una persona reale.',{z:15,c:'#555'});d.t(40,1272,'Il layout si ispira a quello di uno strumento in commercio.',{z:15,c:'#555'});
+d.fine();document.title+=` | MD ${media.toFixed(2)} PSD ${psd.toFixed(2)} VFI ${vfi} spost ${spost}`;
+})();
+</script></html>

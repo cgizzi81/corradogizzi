@@ -283,11 +283,12 @@
     <div class="modello3d" id="modello-gonioscopia" data-modello="gonioscopia" data-titolo="Gonioscopia">
       <div class="modello3d-palco">
         <img src="../assets/3d/gonioscopia.webp" width="1160" height="560" loading="lazy" decoding="async"
-             alt="Mezzo occhio in sezione con la lente a specchi appoggiata sulla cornea: la luce che viene dall'angolo si riflette su uno specchio ed esce verso il medico.">
+             alt="La lente da gonioscopia, rotonda e con un anello nero, appoggiata sulla cornea: all'interno si vedono gli specchi.">
       </div>
       <div class="modello3d-comandi">
         <div class="modello3d-gruppo" role="group" aria-label="Che cosa guardare">
-          <button type="button" data-vista="lente" aria-pressed="true">La lente</button>
+          <button type="button" data-vista="intera" aria-pressed="true">La lente</button>
+          <button type="button" data-vista="lente" aria-pressed="false">Il percorso della luce</button>
           <button type="button" data-vista="perche" aria-pressed="false">Senza lente</button>
           <button type="button" data-vista="aperto" aria-pressed="false">Angolo aperto</button>
           <button type="button" data-vista="chiuso" aria-pressed="false">Angolo chiuso</button>
@@ -299,7 +300,8 @@
         </div>
       </div>
       <div class="modello3d-testo" aria-live="polite">
-        <p data-testo="lente">La lente appoggiata sull'occhio ha quattro specchi. La luce che arriva dall'angolo colpisce lo specchio dal lato opposto e viene rimandata verso il medico.</p>
+        <p data-testo="intera">Una lente a quattro specchi, qui sul modello della Volk G-4. Si appoggia al centro della cornea e i quattro specchi permettono di guardare tutto il giro dell'angolo.</p>
+        <p data-testo="lente" hidden>La lente e l'occhio in sezione. La luce che arriva dall'angolo colpisce lo specchio dal lato opposto e viene rimandata verso il medico.</p>
         <p data-testo="perche" hidden>Senza la lente, la luce che parte dall'angolo rimbalza sulla superficie interna della cornea e torna indietro. Per questo da fuori l'angolo non si vede.</p>
         <p data-testo="aperto" hidden>L'angolo visto da vicino, in sezione. Quando è aperto si riconoscono tutte le strutture, dalla linea di Schwalbe alla banda ciliare, e il liquido raggiunge il trabecolato.</p>
         <p data-testo="chiuso" hidden>L'iride è spinta in avanti e si appoggia alla parete: il trabecolato è coperto e il liquido non riesce a uscire.</p>

@@ -1,5 +1,5 @@
 // Esami del glaucoma: tonometria, pachimetria, gonioscopia, disco ottico, OCT e campo visivo. Scene in codice, come i laser.
-// Scelte di Corrado (27/12/2026): lente gonioscopica a quattro specchi, pachimetro ottico, e lo stesso caso in disco, OCT e campo:
+// Scelte di Corrado (27/12/2026): lente gonioscopica Volk G-4, pachimetro ottico, e lo stesso caso in disco, OCT e campo:
 // occhio destro, danno in basso e temporale (ore 7) → fibre ridotte nello stesso punto → difetto arcuato superiore. Misure in mm;
 // nel fondo oculare x = nasale (+), y = alto, z = verso chi guarda, come lo vede l'esaminatore. Gli spessori sono accentuati.
 import { Group, Mesh, MeshPhysicalMaterial, MeshStandardMaterial, MeshBasicMaterial, DoubleSide, TubeGeometry, CylinderGeometry, ConeGeometry, CircleGeometry, RingGeometry, SphereGeometry, TorusGeometry, CatmullRomCurve3, Vector3, Matrix4, Float32BufferAttribute, InstancedMesh, Color } from 'three';
@@ -114,14 +114,31 @@ export function gonioscopia(_, occhio, prof) {
     let s = 0.3; while (s < 9 && zc(B[0] + r[0] * s) > B[1] + r[1] * s && Math.abs(B[0] + r[0] * s) < 5.45) s += 0.05;
     return [linea(A, B, 0.07), linea(B, [B[0] + r[0] * s, B[1] + r[1] * s], 0.07), alone(0.35, LUCE, 0.9, sulTaglio(B, F, 0.05))]; };
   const perche = insieme(occhio([-90, 90], true), trabecolato(90, 270), [0.5, 1.4, 2.3].map(rimbalzo), alone(0.6, LUCE, 0.95, sulTaglio(bersaglio, F, 0.05)));
-  // ── La lente: tronco di piramide, uno specchio per lato, inclinato come nella SLT ──
-  const Z1 = 19.6, meta = z => 6.0 + (z - 15.97) * 0.593, base = (x, y) => Math.max(zc(Math.min(5.4, Math.hypot(x, y))) + 0.07, 12.05), H0 = meta(12.05);
-  const corpoLente = () => {
-    const pos = (a, b, c) => { const zb = base(H0 * (a - 1), H0 * (2 * b - 1)), z = mix(zb, Z1, c), h = meta(z); return V(-h * (1 - a), h * (2 * b - 1), z); };
-    const specchio = (dir, da, a, op = 1) => { const n = V(...dir, 0), t = V(-n.y, n.x, 0), g = cassa((i, k, c) => { const z = mix(13.0, 19.0, i), h = meta(z); return n.clone().multiplyScalar(h - 0.05 - 0.14 * c).addScaledVector(t, mix(da, a, k) * h * 0.88).setZ(z); }, 1, 1); return pezzo(g, new MeshStandardMaterial({ color: 0xdfe9ef, metalness: 0.9, roughness: 0.16, side: DoubleSide, transparent: op < 1, opacity: op }), 2); };
-    return [pezzo(cassa(pos, 14, 28), vetro({ opacity: 0.17 }), 5), specchio([0, -1], -1, -0.01), specchio([0, 1], 0.01, 1), specchio([-1, 0], -1, 1, 0.55)];
+  // ── La lente: Volk G-4 senza flangia. Corpo di vetro tondo (contatto 8,4 mm) tagliato da quattro facce piane a specchio, laccate di azzurro
+  // fuori, e anello nero zigrinato. Lo specchio è inclinato in modo che la luce dell'angolo esca parallela all'asse ──
+  const ZT = 19.5, meta = z => 6.0 + (z - 15.97) * 0.593, tondo = z => interpola([[11.9, 4.2], [12.3, 4.35], [15.2, 7.75], [17, 8.15], [ZT, 8.2]], z), semi = z => Math.sqrt(Math.max(0, tondo(z) ** 2 - meta(z) ** 2));
+  const griglia = (f, n, m) => { const pos = [], idx = []; for (let i = 0; i <= n; i++) for (let k = 0; k <= m; k++) { pos.push(...f(i / n, k / m)); if (i && k) { const j = i * (m + 1) + k; idx.push(j, j - 1, j - m - 1, j - 1, j - m - 2, j - m - 1); } } return geo(pos, null, idx); };
+  const corpoLente = intera => {
+    const Z0 = 12.02, alt = q => mix(Z0, ZT, q), lati = [[-1, 0], [0, -1], [0, 1], ...(intera ? [[1, 0]] : [])], g = [], giroL = intera ? [0, 360] : mezzo;
+    const argento = () => new MeshStandardMaterial({ color: 0xe6eef3, metalness: 0.92, roughness: 0.12, side: DoubleSide }), lacca = () => new MeshPhysicalMaterial({ color: 0x5fa3cf, roughness: 0.38, clearcoat: 0.5, side: DoubleSide });
+    for (const [nx, ny] of lati) {
+      const da = intera || nx ? -1 : ny > 0 ? 0 : -1, a = intera || nx ? 1 : ny > 0 ? 1 : 0;                    // metà faccia sul taglio (si tiene x < 0)
+      const f = d => (q, k) => { const z = alt(q), h = meta(z) + d, w = Math.min(semi(z), meta(z)) * mix(da, a, k); return [nx * h - ny * w, ny * h + nx * w, z]; };
+      g.push(pezzo(griglia(f(-0.04), 60, 24), argento(), 2), pezzo(griglia(f(0.03), 60, 24), lacca(), 2));
+    }
+    // fra una faccia e l'altra resta il corpo tondo
+    for (const c of intera ? [45, 135, 225, 315] : [135, 225]) g.push(pezzo(griglia((q, k) => { const z = alt(q), l = 45 - Math.atan2(Math.min(semi(z), meta(z)), meta(z)) * 180 / Math.PI, a = rad(c + l * (2 * k - 1)), R = Math.min(tondo(z), meta(z) * Math.SQRT2); return [R * Math.cos(a), R * Math.sin(a), z]; }, 60, 16), lacca(), 2));
+    const vetroTaglio = [...serie(0, 4.2, 20).map(u => [u, Math.max(zc(u) + 0.07, 11.9)]), ...serie(12.02, ZT, 24).map(z => [Math.min(tondo(z), meta(z)) - 0.05, z]), [0, ZT]];
+    if (!intera) g.push(pezzo(rotazione(vetroTaglio, 90, 90, 1, 'facce'), vetro({ opacity: 0.2 }), 4), pezzo(rotazione(vetroTaglio, 270, 270, 1, 'facce'), vetro({ opacity: 0.2 }), 4));
+    g.push(pezzo(rotazione([[0, zc(0) + 0.07], ...serie(0.3, 4.2, 14).map(u => [u, Math.max(zc(u) + 0.07, 11.9)]), [3.7, 12.05], [0, zc(0) + 0.09]], ...giroL, 72, 'guscio'), vetro({ opacity: 0.22 }), 5), pezzo(rotazione([[0, ZT], [8.2, ZT], [8.2, ZT + 0.02], [0, ZT + 0.02]], ...giroL, 72, 'guscio'), vetro({ opacity: 0.13 }), 5));
+    // anello: due fasce zigrinate con la gola liscia in mezzo
+    const nera = () => new MeshStandardMaterial({ color: 0x1b2029, metalness: 0.45, roughness: 0.42, side: DoubleSide }), anello = [[8.2, 18.7], [9.0, 18.7], [9.7, 19.3], [9.7, 20.9], [9.25, 21.05], [9.25, 22.35], [9.7, 22.5], [9.7, 23.6], [9.4, 23.9], [8.5, 23.9], [8.2, 23.4]];
+    g.push(pezzo(rotazione(anello, ...giroL, 120), nera()));
+    for (const [z0, z1] of [[19.35, 20.85], [22.55, 23.55]]) { const nk = intera ? 720 : 360; g.push(pezzo(griglia((q, k) => { const a = rad(mix(...giroL, k)), z = mix(z0, z1, q), R = 9.72 + 0.09 * Math.abs(Math.sin(a * 45 + z * 5)) * Math.abs(Math.sin(a * 45 - z * 5)); return [R * Math.cos(a), R * Math.sin(a), z]; }, 14, nk), nera())); }
+    return g;
   };
-  const lenteV = insieme(occhio([-90, 90], true), trabecolato(90, 270), corpoLente(), linea(bersaglio, SP, 0.16), linea(SP, [SP[0], 24.5], 0.16), alone(0.7, LUCE, 0.95, sulTaglio(bersaglio, F, 0.05)), alone(0.6, LUCE, 0.8, sulTaglio(SP, F, 0.25)));
+  const interaV = insieme(pupillaNera(occhio(null, true)), corpoLente(true));
+  const lenteV = insieme(occhio([-90, 90], true), trabecolato(90, 270), corpoLente(), linea(bersaglio, SP, 0.16), linea(SP, [SP[0], 27], 0.16), alone(0.7, LUCE, 0.95, sulTaglio(bersaglio, F, 0.05)), alone(0.6, LUCE, 0.8, sulTaglio(SP, F, 0.25)));
   // ── L'angolo da vicino: linea di Schwalbe, trabecolato, sperone sclerale, banda ciliare ──
   const fitto = irideFitta(prof), chiusa = irideChiusa(fitto), rett = (R1, R2, a, b) => [P(R1, a), P(R2, a), P(R2, b), P(R1, b)];
   const fetta = (p, g, m) => { const o = pezzo(rotazione(p, g, g, 1, 'facce'), m); o.position.x = 0.004; return o; };
@@ -135,25 +152,27 @@ export function gonioscopia(_, occhio, prof) {
   const morfo = (a, b, giro, seg, quali, m, ordine) => { const [A, B] = [a, b].map(p => rotazione(p, ...giro, seg, quali)), o = pezzo(A.clone(), m, ordine); parti.push(k => { for (const n of ['position', 'normal']) { const x = A.attributes[n].array, y = B.attributes[n].array, d = o.geometry.attributes[n]; for (let i = 0; i < x.length; i++) d.array[i] = x[i] + (y[i] - x[i]) * k; d.needsUpdate = true; } }); return o; };
   const cor = infittisci(prof.cornea, 0.2), dinO = occhio([-90, 90], true); conCornea(dinO, cor, mezzo); dinO.remove(...dinO.children.slice(-2), dinO.getObjectByName('uvea'));
   dinO.add(morfo(cor, incava(cor), mezzo, 60, 'guscio', TESSUTI.cornea(), 5), morfo(cor, incava(cor), mezzo, 1, 'facce', opaco(0x8fcbd2, { roughness: 0.35 })), morfo(fitto.map((_, i) => chiusa[i]), riaperta, mezzo, 72, 'tutto', TESSUTI.uvea()));
-  const lenteD = insieme(corpoLente()), spinta = insieme([-1.6, 1.6].map(y => freccia(V(0.2, y, 23.4), V(0.2, y, 20.2), 0.17, new MeshBasicMaterial({ color: 0xffc85a }))));
+  const lenteD = insieme(corpoLente()), spinta = insieme([-1.6, 1.6].map(y => freccia(V(0.2, y * 5.6, 27.4), V(0.2, y * 5.6, 24.2), 0.17, new MeshBasicMaterial({ color: 0xffc85a }))));
   const flussoD = new MeshBasicMaterial({ color: 0x63c8ff, transparent: true }), onda = insieme([1, -1].map(s => freccia(V(0.15, s * 2.6, 10.75), V(0.15, s * 4.75, 9.95), 0.075, flussoD)));
   const dinamica = insieme(dinO, trabecolato(90, 270), lenteD, spinta, onda);
   let prima = -1;
   const animaD = t => { const c = (t - 3) % 7, k = t > 3.001 ? liscio((c - 0.8) / 1.6) * (1 - liscio((c - 5) / 1.4)) : 1; if (Math.abs(k - prima) < 1e-4) return; prima = k; parti.forEach(f => f(k)); lenteD.position.z = spinta.position.z = -AF * k; flussoD.opacity = k; };
   const vicino = { dentro: true, largo: 3.3, basso: 2.1, giro: 80, alto: -16, punto: [0, 5.72, 9.62] };
   return {
-    gruppi: { perche, lente: lenteV, aperto, chiuso, dinamica },
+    gruppi: { perche, intera: interaV, lente: lenteV, aperto, chiuso, dinamica },
     viste: {
       perche: { gruppo: 'perche', dentro: true, largo: 22, basso: 14.2, giro: 76, alto: 8, punto: [0, 0, 9.6], etichette: [
         ['Angolo', taglio(bersaglio), [-0.1, -0.06]], ['La luce torna indietro', taglio([1.4, zc(1.4)]), [-0.16, -0.1]], ['Cornea', taglio([-3.8, 11.9]), [-0.12, 0.05]], ['Iride', taglio([-3.4, 9.3]), [0.2, 0.05]]] },
-      lente: { gruppo: 'lente', dentro: true, largo: 28, basso: 19.5, giro: 68, alto: 12, punto: [0, 0, 14.2], etichette: [
-        ['Verso il medico', taglio([SP[0], 23]), [-0.02, -0.13]], ['Specchio', taglio([-7.0, 17.7]), [0.12, 0.09]], ['Lente a specchi', taglio([6.6, 18.2]), [0.12, -0.05]], ['Angolo', taglio(bersaglio), [0.13, -0.06]]] },
+      intera: { gruppo: 'intera', largo: 40, basso: 29, giro: 34, alto: 16, punto: [0, 0.3, 13], etichette: [
+        ['Anello per impugnarla', V(9.3, -1.5, 21.7), [0.27, 0.12]], ['Specchi', V(-6.4, 0.6, 16.8), [-0.27, 0.05]]] },
+      lente: { gruppo: 'lente', dentro: true, largo: 31, basso: 21.5, giro: 68, alto: 12, punto: [0, 0, 15.5], etichette: [
+        ['Verso il medico', taglio([SP[0], 25.6]), [0.0, 0.12]], ['Specchio', taglio([-7.0, 17.7]), [0.14, 0.09]], ['Lente a quattro specchi', taglio([6.4, 17.2]), [-0.02, -0.14]], ['Angolo', taglio(bersaglio), [0.13, -0.06]]] },
       aperto: { ...vicino, gruppo: 'aperto', etichette: [
         ['Linea di Schwalbe', taglio(P(11.2, 0.532)), [-0.27, 0.04]], ['Trabecolato', taglio(P(11.24, 0.555)), [-0.27, -0.09]], ['Sperone sclerale', taglio(P(11.22, 0.5775)), [0.13, -0.1]], ['Banda ciliare', taglio([6.0, 9.22]), [0.2, -0.04]], ['Iride', taglio([5.2, 9.05]), [0.15, 0.04]], ['Cornea', taglio(P(11.6, 0.47)), [-0.12, 0.05]]] },
       chiuso: { ...vicino, gruppo: 'chiuso', etichette: [
         ['Trabecolato coperto', taglio(P(11.24, 0.555)), [-0.25, -0.09]], ['Iride contro la parete', taglio([5.45, 9.62]), [0.22, 0.07]], ['Cornea', taglio(P(11.6, 0.47)), [-0.12, 0.05]]] },
-      dinamica: { gruppo: 'dinamica', dentro: true, largo: 24, basso: 15.5, giro: 74, alto: 9, punto: [0, 0, 14.6], anima: animaD, etichette: [
-        ['Leggera pressione', V(0.2, 1.6, 21.6), [-0.04, -0.15]], ['La cornea si incurva', taglio([0, zc(0) - AF - 0.3]), [-0.15, 0.17]], ['L\u2019angolo si apre', taglio([5.75, 9.4]), [0.12, -0.12]], ['Iride', taglio([-3.6, 9.3]), [0.12, 0.13]]] },
+      dinamica: { gruppo: 'dinamica', dentro: true, largo: 31, basso: 24, giro: 74, alto: 9, punto: [0, 0, 16.4], anima: animaD, etichette: [
+        ['Leggera pressione', V(0.2, 8.96, 26), [-0.1, 0.1]], ['La cornea si incurva', taglio([0, zc(0) - AF - 0.3]), [-0.15, 0.17]], ['L\u2019angolo si apre', taglio([5.75, 9.4]), [0.12, -0.12]], ['Iride', taglio([-3.6, 9.3]), [0.12, 0.13]]] },
     },
   };
 }

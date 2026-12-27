@@ -283,12 +283,24 @@
         <img src="../assets/3d/oct.webp" width="1160" height="560" loading="lazy" decoding="async"
              alt="L'occhio aperto visto dall'alto: un fascio di luce entra dalla pupilla e traccia un cerchio sulla retina attorno al nervo ottico.">
       </div>
+      <figure class="modello3d-foglio">
+        <div class="modello3d-carta">
+          <img src="../assets/3d/referto-oct.webp" width="1600" height="2064" loading="lazy" decoding="async"
+               alt="Referto OCT di esempio dei due occhi: nell'occhio destro le mappe, il grafico dello spessore e il quadrante delle ore mostrano una perdita di fibre in basso, verso la tempia; l'occhio sinistro è nella norma.">
+          <span class="modello3d-segno" aria-hidden="true" style="left:5.5%;top:29.5%">1</span>
+          <span class="modello3d-segno" aria-hidden="true" style="left:5.5%;top:49%">2</span>
+          <span class="modello3d-segno" aria-hidden="true" style="left:72.5%;top:54.6%">3</span>
+          <span class="modello3d-segno" aria-hidden="true" style="left:33%;top:91.5%">4</span>
+        </div>
+        <figcaption><a href="../assets/3d/referto-oct.webp" target="_blank" rel="noopener">Apri il foglio ingrandito</a></figcaption>
+      </figure>
       <div class="modello3d-comandi">
         <div class="modello3d-gruppo" role="group" aria-label="Che cosa guardare">
           <button type="button" data-vista="scansione" aria-pressed="true">La scansione</button>
           <button type="button" data-vista="cerchio" aria-pressed="false">Il nervo</button>
           <button type="button" data-vista="tempo" aria-pressed="false">Dopo la perdita</button>
           <button type="button" data-vista="macula" aria-pressed="false">La macula</button>
+          <button type="button" data-vista="referto" aria-pressed="false">Il referto</button>
         </div>
         <div class="modello3d-gruppo" role="group" aria-label="Ingrandimento">
           <button type="button" data-zoom="1.3" aria-label="Allontana">−</button>
@@ -300,6 +312,16 @@
         <p data-testo="cerchio" hidden>Lo spessore delle fibre lungo quel cerchio, disegnato come un nastro: più è alto, più fibre ci sono. In un occhio sano forma due rilievi, uno in alto e uno in basso.</p>
         <p data-testo="tempo" hidden>Lo stesso occhio dopo una perdita di fibre. La linea azzurra è lo spessore di partenza: la distanza dal nastro è ciò che si è perso, soprattutto in basso. È questo confronto nel tempo che conta.</p>
         <p data-testo="macula" hidden>La zona centrale della retina, in sezione. In giallo lo strato delle cellule ganglionari: a destra si è assottigliato nella metà inferiore, la stessa parte in cui si sono perse le fibre.</p>
+        <div data-testo="referto" hidden>
+          <p>Come può apparire quel difetto sulla stampa consegnata al paziente. A sinistra l'occhio destro (OD), con la perdita; a destra l'occhio sinistro (OS), sano.</p>
+          <ol class="modello3d-legenda">
+            <li><strong>Mappa dello spessore.</strong> I colori caldi indicano dove le fibre sono più spesse. In basso manca il fascio che nell'altro occhio si vede bene.</li>
+            <li><strong>Mappa delle deviazioni.</strong> In rosso e giallo le zone più sottili rispetto alle persone sane della stessa età: qui un cuneo che parte dal nervo.</li>
+            <li><strong>Grafico dello spessore.</strong> La linea continua è l'occhio destro. In basso (INF) scende nella fascia rossa, mentre quella tratteggiata dell'altro occhio resta nel verde.</li>
+            <li><strong>Le ore dell'orologio.</strong> Lo spessore medio in ogni settore: il difetto è a ore 7 e sfiora le 6.</li>
+          </ol>
+          <p>Verde, giallo e rosso dicono solo quanto un valore è frequente nelle persone sane: non bastano per una diagnosi. Esempio illustrativo con dati inventati.</p>
+        </div>
       </div>
     </div>
     <p class="modello3d-nota">Il modello si ruota trascinandolo. È illustrativo: gli spessori sono molto ingranditi e il fascio di luce, in realtà quasi invisibile, è disegnato per farsi vedere.</p>

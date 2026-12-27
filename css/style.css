@@ -532,8 +532,21 @@ footer :focus-visible,
 .modello3d-gruppo button[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:var(--white);}
 .modello3d-gruppo button:focus-visible{outline:3px solid var(--gold-deep);outline-offset:2px;}
 .modello3d-testo{max-width:760px;margin-top:1.25rem;min-height:3.5rem;}
+/* Foglio del referto al posto del modello, con i numeri che rimandano alla spiegazione */
+.modello3d-foglio{display:none;margin:0;}
+.modello3d--foglio .modello3d-palco,.modello3d--foglio [aria-label="Ingrandimento"]{display:none;}
+.modello3d--foglio .modello3d-foglio{display:block;}
+.modello3d-carta{position:relative;max-width:820px;margin:0 auto;border:1px solid var(--gray-200);border-radius:var(--radius);box-shadow:var(--shadow-md);overflow:hidden;background:#fff;}
+.modello3d-carta img{display:block;width:100%;height:auto;}
+.modello3d-segno{position:absolute;transform:translate(-50%,-50%);}
+.modello3d-segno,.modello3d-testo ol.modello3d-legenda>li::before{display:inline-flex;align-items:center;justify-content:center;width:1.75rem;height:1.75rem;border-radius:50%;background:var(--gold);color:var(--navy);font-size:.95rem;font-weight:700;line-height:1;box-shadow:0 0 0 2px var(--white);}
+.modello3d-foglio figcaption{max-width:820px;margin:.75rem auto 0;}
+.modello3d-foglio figcaption a{display:inline-block;padding:.6rem 0;color:var(--gold-deep);font-weight:700;text-decoration:underline;}
+.modello3d-legenda{list-style:none;margin:1rem 0 0;padding:0;counter-reset:segno;}
+.modello3d-legenda>li{position:relative;padding-left:2.6rem;margin-bottom:.75rem;counter-increment:segno;}
+.modello3d-testo ol.modello3d-legenda>li::before{content:counter(segno);position:absolute;left:0;top:0;}
 .modello3d-nota{max-width:760px;margin-top:1.5rem;font-size:.9rem;color:var(--gray-600);}
-@media(max-width:600px){.modello3d-palco{aspect-ratio:4/3;}.modello3d-gruppo button{padding:.5rem .8rem;}.modello3d-quota{font-size:.875rem;}}
+@media(max-width:600px){.modello3d-palco{aspect-ratio:4/3;}.modello3d-gruppo button{padding:.5rem .8rem;}.modello3d-quota{font-size:.875rem;}.modello3d-segno{width:1.4rem;height:1.4rem;font-size:.875rem;}}
 
 /* ── Come trovarci (Faenza) ── */
 .trovarci{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,400px);gap:3rem;align-items:center;}
