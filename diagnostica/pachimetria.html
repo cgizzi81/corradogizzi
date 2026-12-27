@@ -251,6 +251,41 @@
   </div>
 </section>
 
+<!-- MODELLO 3D -->
+<section class="section section--white" style="padding-top:0;">
+  <div class="container">
+    <div class="section-header reveal">
+      <h2>L'esame in 3D</h2>
+    </div>
+    <div class="modello3d" id="modello-pachimetria" data-modello="pachimetria" data-titolo="Pachimetria corneale">
+      <div class="modello3d-palco">
+        <img src="../assets/3d/pachimetria.webp" width="1160" height="560" loading="lazy" decoding="async"
+             alt="Mezzo occhio in sezione davanti a uno strumento ottico: un fascio di luce attraversa la cornea senza che nulla la tocchi.">
+      </div>
+      <div class="modello3d-comandi">
+        <div class="modello3d-gruppo" role="group" aria-label="Che cosa guardare">
+          <button type="button" data-vista="esame" aria-pressed="true">L'esame</button>
+          <button type="button" data-vista="spessore" aria-pressed="false">Lo spessore</button>
+          <button type="button" data-vista="tre" aria-pressed="false">Tre cornee</button>
+          <button type="button" data-vista="effetto" aria-pressed="false">Che cosa cambia</button>
+        </div>
+        <div class="modello3d-gruppo" role="group" aria-label="Ingrandimento">
+          <button type="button" data-zoom="1.3" aria-label="Allontana">−</button>
+          <button type="button" data-zoom="0.77" aria-label="Avvicina">+</button>
+        </div>
+      </div>
+      <div class="modello3d-testo" aria-live="polite">
+        <p data-testo="esame">Lo strumento resta davanti all'occhio e lo illumina con un fascio di luce. Niente tocca la cornea.</p>
+        <p data-testo="spessore" hidden>La luce viene riflessa dalla superficie esterna e da quella interna della cornea. La distanza fra i due riflessi è lo spessore: in media poco più di mezzo millimetro.</p>
+        <p data-testo="tre" hidden>Da una persona all'altra lo spessore cambia di pochi centesimi di millimetro. Qui la differenza è ingrandita per renderla visibile.</p>
+        <p data-testo="effetto" hidden>Due occhi con la stessa pressione. La cornea sottile si appiattisce con meno forza e fa leggere un valore più basso del reale, quella spessa ne richiede di più e fa leggere un valore più alto.</p>
+      </div>
+    </div>
+    <p class="modello3d-nota">Il modello si ruota trascinandolo. È illustrativo: lo strumento e le forze sono schematici e le differenze di spessore sono accentuate.</p>
+  </div>
+</section>
+<!-- /MODELLO 3D -->
+
 <section class="section section--cream">
   <div class="container affianca">
     <div class="section-header reveal">

@@ -46,6 +46,7 @@ export function creaOcchio(prof, tolto, fine) {
   // la cornea è trasparente, ma nel taglio si vede piena, come nella sezione dei depliant
   if (tolto) g.add(new Mesh(rotazione(prof.cornea, da, a, 1, 'facce'), mat(0x8fcbd2, { roughness: 0.35 })));
   const nervo = new Mesh(new CylinderGeometry(1.6, 1.9, 5, 32).rotateX(Math.PI / 2), mat(0xe0c4a4));
+  nervo.name = 'nervo';
   nervo.position.set(-2.8, 0, -13.8);
   g.add(nervo);
   return g;

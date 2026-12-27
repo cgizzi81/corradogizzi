@@ -5,19 +5,19 @@ import { Group, Mesh, MeshPhysicalMaterial, MeshStandardMaterial, MeshBasicMater
 import { LIMBUS, suGlobo, nelPiano, terna, rotazione, velo, cassa, geo, rad } from './forme.js';
 import { TESSUTI } from './occhio.js';
 
-const P = (R, t) => [R * Math.sin(t), R * Math.cos(t)];
-const liscio = x => { const e = Math.max(0, Math.min(1, x)); return e * e * (3 - 2 * e); };
-const serie = (a, b, n) => Array.from({ length: n + 1 }, (_, i) => a + (b - a) * i / n);
-const pezzo = (g, m, ordine = 0) => { const o = new Mesh(g, m); o.renderOrder = ordine; return o; };
-const insieme = (...p) => { const g = new Group(); g.add(...p.flat(9).filter(Boolean)); return g; };
-const interpola = (tab, x) => { if (x <= tab[0][0]) return tab[0][1]; for (let i = 1; i < tab.length; i++) if (x <= tab[i][0]) { const [a, p] = tab[i - 1], [b, q] = tab[i]; return p + (q - p) * liscio((x - a) / (b - a)); } return tab.at(-1)[1]; };
+export const P = (R, t) => [R * Math.sin(t), R * Math.cos(t)];
+export const liscio = x => { const e = Math.max(0, Math.min(1, x)); return e * e * (3 - 2 * e); };
+export const serie = (a, b, n) => Array.from({ length: n + 1 }, (_, i) => a + (b - a) * i / n);
+export const pezzo = (g, m, ordine = 0) => { const o = new Mesh(g, m); o.renderOrder = ordine; return o; };
+export const insieme = (...p) => { const g = new Group(); g.add(...p.flat(9).filter(Boolean)); return g; };
+export const interpola = (tab, x) => { if (x <= tab[0][0]) return tab[0][1]; for (let i = 1; i < tab.length; i++) if (x <= tab[i][0]) { const [a, p] = tab[i - 1], [b, q] = tab[i]; return p + (q - p) * liscio((x - a) / (b - a)); } return tab.at(-1)[1]; };
 
-const luceM = (color, opacity, o = {}) => new MeshBasicMaterial({ color, transparent: true, opacity, depthWrite: false, side: DoubleSide, ...o });
-const vetro = o => new MeshPhysicalMaterial({ color: 0xd4e8f5, roughness: 0.06, transparent: true, opacity: 0.2, depthWrite: false, side: DoubleSide, ...o });
-const pupillaNera = o => { o.getObjectByName('cristallino').material = new MeshPhysicalMaterial({ color: 0x080606, roughness: 0.85 }); return o; };
+export const luceM = (color, opacity, o = {}) => new MeshBasicMaterial({ color, transparent: true, opacity, depthWrite: false, side: DoubleSide, ...o });
+export const vetro = o => new MeshPhysicalMaterial({ color: 0xd4e8f5, roughness: 0.06, transparent: true, opacity: 0.2, depthWrite: false, side: DoubleSide, ...o });
+export const pupillaNera = o => { o.getObjectByName('cristallino').material = new MeshPhysicalMaterial({ color: 0x080606, roughness: 0.85 }); return o; };
 
 // disco luminoso che sfuma verso il bordo; m = matrice che lo mette in posa (il disco nasce nel piano xy)
-function alone(r, colore, op, m, extra = {}) {
+export function alone(r, colore, op, m, extra = {}) {
   const g = new CircleGeometry(r, 48), c = new Color(colore), col = [];
   const K = 7, pos = [], idx = [];
   for (let i = 0; i <= K; i++) for (let k = 0; k <= 48; k++) { const q = i / K, a = k / 24 * Math.PI; pos.push(r * q * Math.cos(a), r * q * Math.sin(a), 0); col.push(c.r, c.g, c.b, op * (1 - q) ** 1.4); if (i && k) { const j = i * 49 + k; idx.push(j, j - 1, j - 49, j - 1, j - 50, j - 49); } }
@@ -27,13 +27,13 @@ function alone(r, colore, op, m, extra = {}) {
   o.applyMatrix4(m); return o;
 }
 // posa sulla faccia del taglio al meridiano fi, spostata di s verso chi guarda
-const sulTaglio = ([u, z], fi, s = 0.012) => { const x = nelPiano([1, 0], fi), y = new Vector3(0, 0, 1), n = new Vector3().crossVectors(x, y); return new Matrix4().makeBasis(x, y, n).setPosition(nelPiano([u, z], fi).addScaledVector(n, s)); };
-const tratto = (a, b, ra, rb, m, ordine = 7) => { const d = new Vector3().subVectors(b, a), g = new CylinderGeometry(rb, ra, d.length(), 32, 1, true), o = pezzo(g, m, ordine); o.quaternion.setFromUnitVectors(new Vector3(0, 1, 0), d.clone().normalize()); o.position.copy(a).addScaledVector(d, 0.5); return o; };
+export const sulTaglio = ([u, z], fi, s = 0.012) => { const x = nelPiano([1, 0], fi), y = new Vector3(0, 0, 1), n = new Vector3().crossVectors(x, y); return new Matrix4().makeBasis(x, y, n).setPosition(nelPiano([u, z], fi).addScaledVector(n, s)); };
+export const tratto = (a, b, ra, rb, m, ordine = 7) => { const d = new Vector3().subVectors(b, a), g = new CylinderGeometry(rb, ra, d.length(), 32, 1, true), o = pezzo(g, m, ordine); o.quaternion.setFromUnitVectors(new Vector3(0, 1, 0), d.clone().normalize()); o.position.copy(a).addScaledVector(d, 0.5); return o; };
 
 // ── Angolo: trabecolato, canale di Schlemm, vene collettrici (stesse posizioni dell'iStent) ──
-const TH = 0.556, RC = 11.375;
+export const TH = 0.556, RC = 11.375;
 const rett = (R1, R2, a, b) => [P(R1, a), P(R2, a), P(R2, b), P(R1, b)];
-const trabecolato = (a, b, o) => pezzo(rotazione(rett(11.2, 11.302, 0.5365, 0.579), a, b, 140), new MeshPhysicalMaterial({ color: 0xc98f3e, roughness: 0.8, side: DoubleSide, ...o }));
+export const trabecolato = (a, b, o) => pezzo(rotazione(rett(11.2, 11.302, 0.5365, 0.579), a, b, 140), new MeshPhysicalMaterial({ color: 0xc98f3e, roughness: 0.8, side: DoubleSide, ...o }));
 const canaleP = Array.from({ length: 24 }, (_, i) => { const a = i / 12 * Math.PI; return P(RC + 0.075 * Math.cos(a), TH + 0.155 / RC * Math.sin(a)); });
 const collettore = fi => new CatmullRomCurve3([suGlobo(RC, TH, fi), suGlobo(11.62, TH + 0.012, fi - 1), suGlobo(11.85, TH + 0.045, fi + 0.6), suGlobo(12.05, TH + 0.085, fi - 0.6), suGlobo(12.07, TH + 0.17, fi + 1)]);
 
@@ -102,12 +102,14 @@ export function slt(_, occhio, prof) {
   };
 }
 
+// Profilo dell'iride infittito, così si può incurvare; GOBBA = di quanto si sposta in avanti nell'angolo chiuso
+export const irideFitta = prof => prof.uvea.flatMap((a, i, p) => { const b = p[(i + 1) % p.length], k = Math.max(1, Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / 0.12)); return a[1] > 8.6 && b[1] > 8.6 && a[0] < 6.2 && b[0] < 6.2 ? Array.from({ length: k }, (_, j) => j).map(j => [a[0] + (b[0] - a[0]) * j / k, a[1] + (b[1] - a[1]) * j / k]) : [a]; });
+const GOBBA = [[2.1, -0.2], [2.9, 0.2], [3.7, 0.62], [4.5, 0.86], [5.1, 0.82], [5.5, 0.68], [5.7, 0.55], [5.85, 0.4], [5.95, 0.29], [6.07, 0.17], [6.17, 0]];
+export const irideChiusa = (fitto, q = 1) => fitto.map(([u, z]) => z > 8.55 && u < 6.17 ? [u, z + q * interpola(GOBBA, u) * (u > 5.6 && z < 8.75 ? 1 - 0.9 * liscio((u - 5.6) / 0.27) : 1)] : [u, z]);
+
 export function iridotomia(_, occhio, prof) {
   const F = 120, UC = 4.9, RF = 0.25, faccia = q => nelPiano(q, F), ROSSO = 0xff5a4a;   // ore 11, foro di mezzo millimetro
-  // profilo dell'iride infittito, così si può incurvare; h = di quanto si sposta in avanti
-  const fitto = prof.uvea.flatMap((a, i, p) => { const b = p[(i + 1) % p.length], k = Math.max(1, Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / 0.12)); return a[1] > 8.6 && b[1] > 8.6 && a[0] < 6.2 && b[0] < 6.2 ? Array.from({ length: k }, (_, j) => j).map(j => [a[0] + (b[0] - a[0]) * j / k, a[1] + (b[1] - a[1]) * j / k]) : [a]; });
-  const GOBBA = [[2.1, -0.2], [2.9, 0.2], [3.7, 0.62], [4.5, 0.86], [5.1, 0.82], [5.5, 0.68], [5.7, 0.55], [5.85, 0.4], [5.95, 0.29], [6.07, 0.17], [6.17, 0]];
-  const chiusa = fitto.map(([u, z]) => z > 8.55 && u < 6.17 ? [u, z + interpola(GOBBA, u) * (u > 5.6 && z < 8.75 ? 1 - 0.9 * liscio((u - 5.6) / 0.27) : 1)] : [u, z]);
+  const fitto = irideFitta(prof), chiusa = irideChiusa(fitto);
 
   const taglia = (p, x, v) => p.flatMap((a, i) => { const b = p[(i + 1) % p.length], ia = v * (a[0] - x) <= 0, ib = v * (b[0] - x) <= 0, m = () => { const t = (x - a[0]) / (b[0] - a[0]); return [x, a[1] + (b[1] - a[1]) * t]; }; return ia ? (ib ? [b] : [m()]) : ib ? [m(), b] : []; });
   const quota = (p, dietro, u) => { const [a, b] = p.map((q, i) => [q, p[(i + 1) % p.length]]).find(([q, w]) => (dietro ? q[0] > u && w[0] <= u : q[0] <= u && w[0] > u) && q[1] > 8.6 && w[1] > 8.6); return a[1] + (b[1] - a[1]) * (u - a[0]) / (b[0] - a[0]); };

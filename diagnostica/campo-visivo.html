@@ -281,6 +281,41 @@
   </div>
 </section>
 
+<!-- MODELLO 3D -->
+<section class="section section--white" style="padding-top:0;">
+  <div class="container">
+    <div class="section-header reveal">
+      <h2>L'esame in 3D</h2>
+    </div>
+    <div class="modello3d" id="modello-campo" data-modello="campo" data-titolo="Campo visivo">
+      <div class="modello3d-palco">
+        <img src="../assets/3d/campo-visivo.webp" width="1160" height="560" loading="lazy" decoding="async"
+             alt="L'occhio visto da dietro mentre fissa il centro di una cupola chiara, su cui si accende uno stimolo luminoso.">
+      </div>
+      <div class="modello3d-comandi">
+        <div class="modello3d-gruppo" role="group" aria-label="Che cosa guardare">
+          <button type="button" data-vista="esame" aria-pressed="true">L'esame</button>
+          <button type="button" data-vista="sana" aria-pressed="false">Campo sano</button>
+          <button type="button" data-vista="iniziale" aria-pressed="false">Primo difetto</button>
+          <button type="button" data-vista="avanzata" aria-pressed="false">Difetto avanzato</button>
+        </div>
+        <div class="modello3d-gruppo" role="group" aria-label="Ingrandimento">
+          <button type="button" data-zoom="1.3" aria-label="Allontana">−</button>
+          <button type="button" data-zoom="0.77" aria-label="Avvicina">+</button>
+        </div>
+      </div>
+      <div class="modello3d-testo" aria-live="polite">
+        <p data-testo="esame">L'occhio fissa il punto arancione al centro della cupola. Gli stimoli si accendono uno alla volta in posizioni diverse, con intensità variabile.</p>
+        <p data-testo="sana" hidden>Il risultato si può immaginare come una collina: più è alta, meglio si vede in quel punto. La cima è il centro dello sguardo. Il pozzetto di lato è la macchia cieca, presente in tutti: corrisponde al nervo ottico.</p>
+        <p data-testo="iniziale" hidden>Un avvallamento nella parte alta del campo, dal lato del naso. Corrisponde alle fibre perse nella parte bassa del nervo, perché nell'occhio l'immagine è capovolta. Di solito non ci si accorge di nulla.</p>
+        <p data-testo="avanzata" hidden>Il difetto disegna un arco che dalla macchia cieca passa sopra il centro. La cima resiste a lungo: si può leggere bene e non vedere più una parte del campo.</p>
+      </div>
+    </div>
+    <p class="modello3d-nota">Il modello si ruota trascinandolo. È illustrativo: mostra un occhio destro con un difetto di esempio, e le altezze non corrispondono a un referto reale.</p>
+  </div>
+</section>
+<!-- /MODELLO 3D -->
+
 <section class="section section--cream">
   <div class="container affianca">
     <div class="section-header reveal">

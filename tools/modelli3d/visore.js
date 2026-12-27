@@ -6,8 +6,9 @@ import { creaOcchio, angoloFine } from './occhio.js';
 import { DISPOSITIVI } from './dispositivi.js';
 import { trabeculectomia } from './trabeculectomia.js';
 import { slt, iridotomia, ciclo } from './laser.js';
+import { tonometria, pachimetria, gonioscopia, disco, oct, campo } from './diagnostica.js';
 
-const SCENE = { ...DISPOSITIVI, trabeculectomia, slt, iridotomia, ciclo };
+const SCENE = { ...DISPOSITIVI, trabeculectomia, slt, iridotomia, ciclo, tonometria, pachimetria, gonioscopia, disco, oct, campo };
 
 const scarica = nome => fetch(new URL(`../assets/3d/${nome}.json`, import.meta.url)).then(r => { if (!r.ok) throw new Error(nome); return r.json(); });
 let profili;
