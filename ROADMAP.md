@@ -247,7 +247,8 @@ Tonometria, pachimetria, gonioscopia, disco ottico, OCT e campo visivo: sezione 
 `MODELLO 3D`. Scene in codice (`tools/modelli3d/diagnostica.js`). Scelte di Corrado: lente Volk G-4 (tonda, senza flangia), pachimetro ottico, stesso
 caso in disco, OCT e campo (occhio destro, incisura in basso e temporale a ore 7 → fibre ridotte lì → difetto arcuato superiore).
 Seconda revisione (27/12): testina del tonometro ridisegnata sull'AT 900, «applanazione» e non «appianamento», angolo chiuso con contatto
-iridotrabecolare, profilo RNFL a doppia gobba. Campo visivo approvato.
+iridotrabecolare, profilo RNFL a doppia gobba. Campo visivo approvato. Terza (27/12): scala del cono solo in alto (0–180°), OCT con cerchio sul nervo
+e linee sulla macula, profilo srotolato T-S-N-I-T accanto al nervo.
 OCT e campo visivo hanno anche i referti: stampe di esempio ispirate a Cirrus (RNFL e ONH, cellule ganglionari) e Humphrey 24-2 SITA Fast, con dati inventati, dichiarati
 sul foglio e senza marchi. Sorgente `tools/modelli3d/referti.html`; immagini `assets/3d/referto-*.webp`.
 **Da controllare**: cono e cerchio di fluoresceina, valori e aspetto dei referti OCT, strutture dell'angolo, aspetto dei tre dischi, didascalie. Spessori, profondità e altezze sono accentuati.

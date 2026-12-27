@@ -92,8 +92,8 @@ function grafico(y0,tit,h,max,tac,lin,fo,fs,m,s,num){const x0=404,w=300,Y=v=>y0+
  if(num)[0,30,60,90,120,150,180,210,240].forEach(v=>{const x=x0+v/256*w;d.p(`M${x} ${y0+h}v5`,{s:'#111'});d.t(x,y0+h+18,v,{a:'middle',z:13})});
  ['TEMP','SUP','NAS','INF','TEMP'].forEach((t,i)=>d.t(x0+i*w/4,y0+h+(num?33:19),t,{a:'middle',z:13}))}
 const rn=a=>340+165*g(a,90,45)+165*g(a,270,45)+80*g(a,0,50),rs=a=>rn(a)*.24;
-grafico(505,'Neuro-retinal Rim Thickness',98,800,[0,400,800],0,a=>(300+70*g(a,90,40)+40*g(a,0,40))*(1-.82*g(a,250,24))-20*g(a,180,30),a=>rn(a)*.9+14*Math.sin(a*.07),rn,rs);
-grafico(690,'RNFL Thickness',98,220,[0,100,200],0,od,os,norma,sd,true);
+grafico(505,'Neuro-retinal Rim Thickness',66,800,[0,400,800],0,a=>(300+70*g(a,90,40)+40*g(a,0,40))*(1-.82*g(a,250,24))-20*g(a,180,30),a=>rn(a)*.9+14*Math.sin(a*.07),rn,rs);
+grafico(652,'RNFL Thickness',136,200,[0,100,200],0,od,os,norma,sd,true);
 // quadranti e ore, con il naso verso il centro del foglio… OD: naso a destra; OS: naso a sinistra
 d.t(550,850,'Distribution of Normals',{a:'middle',z:14});[[N,'NA'],['#fff','95%'],[V,'5%'],[G,'1%'],[R,'']].forEach(([c,t],i)=>{d.r(484+i*28,858,28,20,{f:c,s:'#111',w:.8});if(i===0)d.t(498,893,'NA',{a:'middle',z:13});else if(t)d.t(484+(i+1)*28,893,t,{a:'middle',z:13})});
 const spicchio=(x,y,r,a0,a1,f)=>d.p(`M${x} ${y}L${x+r*Math.cos(rad(a0))} ${y-r*Math.sin(rad(a0))}A${r} ${r} 0 0 0 ${x+r*Math.cos(rad(a1))} ${y-r*Math.sin(rad(a1))}Z`,{f,s:'#111',w:1.1});

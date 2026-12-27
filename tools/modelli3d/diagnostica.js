@@ -2,7 +2,7 @@
 // Scelte di Corrado (27/12/2026): lente gonioscopica Volk G-4, pachimetro ottico, e lo stesso caso in disco, OCT e campo:
 // occhio destro, danno in basso e temporale (ore 7) → fibre ridotte nello stesso punto → difetto arcuato superiore. Misure in mm;
 // nel fondo oculare x = nasale (+), y = alto, z = verso chi guarda, come lo vede l'esaminatore. Gli spessori sono accentuati.
-import { Group, Mesh, MeshPhysicalMaterial, MeshStandardMaterial, MeshBasicMaterial, DoubleSide, TubeGeometry, CylinderGeometry, ConeGeometry, CircleGeometry, RingGeometry, SphereGeometry, TorusGeometry, PlaneGeometry, BoxGeometry, ExtrudeGeometry, Shape, Path, CanvasTexture, SRGBColorSpace, CatmullRomCurve3, Vector3, Matrix4, Float32BufferAttribute, InstancedMesh, Color } from 'three';
+import { Group, Mesh, MeshPhysicalMaterial, MeshStandardMaterial, MeshBasicMaterial, DoubleSide, TubeGeometry, CylinderGeometry, ConeGeometry, CircleGeometry, RingGeometry, SphereGeometry, TorusGeometry, PlaneGeometry, BoxGeometry, ExtrudeGeometry, Shape, Path, CanvasTexture, SRGBColorSpace, CatmullRomCurve3, Vector3, Euler, Matrix4, Float32BufferAttribute, InstancedMesh, Color } from 'three';
 import { suGlobo, nelPiano, rotazione, cassa, geo, rad } from './forme.js';
 import { TESSUTI } from './occhio.js';
 import { P, liscio, serie, pezzo, insieme, interpola, luceM, vetro, pupillaNera, alone, sulTaglio, tratto, TH, trabecolato, irideFitta, irideChiusa } from './laser.js';
@@ -60,13 +60,13 @@ function conoGoldmann(z0, giro, punta = 0.5) {
   g.push(pezzo(new ExtrudeGeometry(S, { depth: LS - 0.5, bevelEnabled: intero, bevelSize: 0.25, bevelThickness: 0.25, bevelSegments: 3, curveSegments: 48 }).translate(0, 0, z(ZS + 0.25)), nera()));
   if (intero) g.push(pezzo(new TorusGeometry(4.4, 0.18, 10, 72).translate(0, 0, z(ZS + LS)), nera()));
   g.push(pezzo(new CylinderGeometry(1.1, 1.1, 22, 28).translate(0, -19.5, z(ZS + 6)), metallo()));
-  // scala: tacche ogni 10°, più lunghe ogni 30°, e i riferimenti sul supporto
+  // scala solo sulla metà superiore, da 0 a 180°: tacche ogni 10°, più lunghe ogni 30°; lo 0 è a sinistra di chi guarda la punta
   const scritta = t => { const c = document.createElement('canvas'); c.width = 128; c.height = 64; const k = c.getContext('2d'); k.fillStyle = '#fff'; k.font = '700 52px Arial, sans-serif'; k.textAlign = 'center'; k.textBaseline = 'middle'; k.fillText(t, 64, 34); const x = new CanvasTexture(c); x.colorSpace = SRGBColorSpace; return new MeshBasicMaterial({ map: x, transparent: true, side: DoubleSide, depthWrite: false }); };
   for (const v of intero ? [1, -1] : [-1]) {
     const posa = (o, e, R, q) => { const n = V(v * Math.cos(rad(e)), Math.sin(rad(e)), 0), su = V(-v * Math.sin(rad(e)), Math.cos(rad(e)), 0), d = V(0, 0, -v); o.applyMatrix4(new Matrix4().makeBasis(d, su, n).setPosition(n.clone().multiplyScalar(R).setZ(z(q)))); g.push(o); };
-    for (let e = -60; e <= 80; e += 10) { const L = e % 30 ? 0.9 : 1.5; posa(pezzo(new BoxGeometry(L, 0.16, 0.04), bianco(), 5), e, 5.06 - 0.055 * L, ZS - 0.15 - L / 2); }
-    for (const [e, t] of [[0, '0'], [60, '60'], [30, '30']]) posa(pezzo(new PlaneGeometry(2.6, 1.3), scritta(t), 6), e, 4.98, ZS - 2.7);
-    posa(pezzo(new BoxGeometry(1.4, 0.18, 0.04), bianco(), 5), 0, Q + 0.27, ZS + 1.3); posa(pezzo(new PlaneGeometry(3, 1.5), scritta('0'), 6), 0, Q + 0.29, ZS + 3);
+    for (let e = 0; e <= (v < 0 ? 90 : 80); e += 10) { const L = e % 30 ? 0.9 : 1.5; posa(pezzo(new BoxGeometry(L, 0.16, 0.04), bianco(), 5), e, 5.06 - 0.055 * L, ZS - 0.15 - L / 2); }
+    for (const [e, t] of v < 0 ? [[2, '0'], [30, '30'], [60, '60']] : [[2, '180'], [30, '150'], [60, '120']]) posa(pezzo(new PlaneGeometry(2.6, 1.3), scritta(t), 6), e, 4.98, ZS - 2.7);
+    posa(pezzo(new BoxGeometry(1.4, 0.18, 0.04), bianco(), 5), 0, Q + 0.27, ZS + 1.3); if (v < 0) posa(pezzo(new PlaneGeometry(3, 1.5), scritta('0'), 6), 0, Q + 0.29, ZS + 3);
     const vite = pezzo(new CylinderGeometry(0.75, 0.75, 0.6, 24).rotateZ(Math.PI / 2).translate(v * (Q + 0.35), -3.9, z(ZS + 8.4)), metallo()); g.push(vite);
   }
   return g;
@@ -230,6 +230,7 @@ const DA = 0.88, DB = 0.97, DANNO = 250;                                      //
 const fondi = {
   sano: { c: [0.30, 0.37, 0.42, 0.52], d: 0.36, ripido: 0, tacca: 0, perdita: () => 0 },
   iniziale: { c: [0.52, 0.45, 0.46, 0.58], d: 0.52, ripido: 0.5, tacca: 0.36, perdita: a => 0.72 * gauss(a, DANNO, 13) },
+  intermedio: { c: [0.76, 0.58, 0.54, 0.70], d: 0.62, ripido: 0.8, tacca: 0.2, perdita: a => 0.1 + 0.62 * gauss(a, DANNO, 25) },      // lo stadio dei referti
   avanzato: { c: [0.90, 0.80, 0.70, 0.88], d: 0.74, ripido: 1, tacca: 0.09, perdita: a => Math.min(0.92, 0.42 + 0.5 * gauss(a, DANNO, 34) + 0.18 * gauss(a, 105, 26)) },
 };
 const giro = (x, y) => (Math.atan2(y, x) * 180 / Math.PI + 360) % 360;
@@ -336,27 +337,49 @@ export function disco() {
 export function oct(_, occhio, prof) {
   const LUCE = 0xff6b5a, RC = 1.73, ALT = 5.2;                               // cerchio di scansione di 3,46 mm; altezze del nastro ingrandite
   // ── La scansione: metà superiore dell'occhio tolta, fascio dalla pupilla al nervo ──
-  const o = occhio([0, 180], true), nervo = o.getObjectByName('nervo'); nervo.position.x = 2.8;                    // occhio destro: nervo dal lato del naso
-  const RR = 10.86, asse = V(2.55, 0, -Math.sqrt(RR * RR - 2.55 ** 2)), retina = pezzo(rotazione([...serie(1.15, Math.PI, 60).map(t => P(RR, t)), ...serie(Math.PI, 1.15, 60).map(t => P(RR - 0.28, t))].map(([u, z]) => [Math.max(0, u), z]), 180, 360, 96), opaco(0xe39a55));
-  const verso = asse.clone().normalize().negate(), posa = new Matrix4().makeBasis(V(0, 1, 0).cross(verso).normalize(), V(0, 1, 0), verso).setPosition(asse.clone().multiplyScalar((RR - 0.33) / RR));
-  const papilla = pezzo(new CircleGeometry(0.95, 48, Math.PI, Math.PI), new MeshBasicMaterial({ color: 0xffe9c4, side: DoubleSide }), 3); papilla.applyMatrix4(posa);
-  const cerchio = pezzo(new TorusGeometry(RC, 0.07, 10, 90), new MeshBasicMaterial({ color: LUCE }), 4); cerchio.applyMatrix4(posa);
-  const punta = a => V(RC * Math.cos(a), RC * Math.sin(a), 0).applyMatrix4(posa), ingresso = V(-0.4, 0, 27), nodo = V(0.15, 0, 9.2);
-  const fascio = [tratto(ingresso, nodo, 0.3, 0.3, luceM(LUCE, 0.75)), tratto(V(0, 0, 0), V(0, 1, 0), 0.16, 0.24, luceM(LUCE, 0.7))], lume = alone(0.75, 0xffd0c0, 1, new Matrix4());
+  // il taglio passa due millimetri sopra il nervo, così il cerchio e le linee della macula restano interi sulla retina
+  const YN = -2.3, XM0 = -1.95, o = occhio([0, 180], true), nervo = o.getObjectByName('nervo'); nervo.position.set(2.8, YN, -13.8);      // occhio destro: nervo dal lato del naso
+  const RR = 10.86, RL = RR - 0.33, sulla = (x, y) => V(x, y, -Math.sqrt(RL * RL - x * x - y * y)), retina = pezzo(rotazione([...serie(1.15, Math.PI, 60).map(t => P(RR, t)), ...serie(Math.PI, 1.15, 60).map(t => P(RR - 0.28, t))].map(([u, z]) => [Math.max(0, u), z]), 180, 360, 96), opaco(0xe39a55));
+  const suRetina = (x, y, m) => { const c = sulla(x, y), n = c.clone().normalize().negate(), X = V(0, 1, 0).cross(n).normalize(); m.applyMatrix4(new Matrix4().makeBasis(X, V().crossVectors(n, X), n).setPosition(c)); return m; };
+  const papilla = suRetina(2.6, YN, pezzo(new CircleGeometry(0.92, 48), new MeshBasicMaterial({ color: 0xffe9c4, side: DoubleSide }), 3)), macchia = suRetina(XM0, YN - 0.25, alone(1.3, 0x7a2f14, 0.75, new Matrix4()));
+  const VERDE = 0x8dff9a, punta = a => sulla(2.6 + RC * Math.cos(a), YN + RC * Math.sin(a)), riga = k => sulla(XM0 + 2.5 * k, YN - 0.25);
+  const filo = (p, chiuso, r, m) => pezzo(new TubeGeometry(new CatmullRomCurve3(p, chiuso), 120, r, 8, chiuso), m, 4);
+  const cerchio = filo(serie(0, 2 * Math.PI * 59 / 60, 59).map(punta), true, 0.085, new MeshBasicMaterial({ color: LUCE }));
+  const linee = [-1.8, -1.2, -0.6, 0, 0.6, 1.2, 1.8].map(d => filo(serie(-1, 1, 30).map(k => sulla(XM0 + 2.5 * k, YN - 0.25 + d)), false, d ? 0.045 : 0.11, new MeshBasicMaterial({ color: VERDE, transparent: true, opacity: d ? 0.75 : 1 })));
+  const ingresso = V(-0.4, 0, 27), nodo = V(0.15, 0, 9.2);
+  const fascio = [tratto(ingresso, nodo, 0.3, 0.3, luceM(LUCE, 0.75)), tratto(V(0, 0, 0), V(0, 1, 0), 0.16, 0.24, luceM(LUCE, 0.7))], lume = alone(0.75, 0xffffff, 1, new Matrix4());
   const versoY = V(0, 1, 0), punta2 = V();
-  const mira = a => { const q = punta(a), d = punta2.subVectors(q, nodo), L = d.length(), t = fascio[1]; t.scale.set(1, L, 1); t.quaternion.setFromUnitVectors(versoY, d.normalize()); t.position.copy(nodo).addScaledVector(d, L / 2); lume.position.copy(q).addScaledVector(verso, 0.06); };
-  lume.quaternion.setFromRotationMatrix(posa); mira(Math.PI);
+  const mira = (q, colore) => { const d = punta2.subVectors(q, nodo), L = d.length(), t = fascio[1]; fascio.forEach(f => f.material.color.set(colore)); t.scale.set(1, L, 1); t.quaternion.setFromUnitVectors(versoY, d.normalize()); t.position.copy(nodo).addScaledVector(d, L / 2); lume.position.copy(q).addScaledVector(d, -0.1); lume.quaternion.setFromUnitVectors(V(0, 0, 1), V().copy(q).normalize().negate()); };
+  mira(riga(-0.55), VERDE);
   const pezzoStrumento = insieme(pezzo(rotazione([[0, 27], [3.6, 27], [3.6, 27.5], [5.4, 29.4], [5.4, 35], [0, 35]], 0, 360, 72), nero()), pezzo(new TorusGeometry(3.7, 0.16, 12, 80).translate(0, 0, 27.1), metallo()), pezzo(new CircleGeometry(3.4, 64).translate(0, 0, 26.98), new MeshBasicMaterial({ color: 0x4a2a33, side: DoubleSide })));
-  const scansione = insieme(o, retina, papilla, cerchio, fascio, lume, pezzoStrumento);
+  const scansione = insieme(o, retina, papilla, macchia, cerchio, linee, fascio, lume, pezzoStrumento);
   // ── Il cerchio srotolato in altezza: spessore delle fibre tutto intorno al nervo ──
-  const R = 2.7, sano = fondo('sano'), malato = fondo('iniziale'), avanti = fondo('avanzato');
+  const R = 2.7, sano = fondo('sano'), malato = fondo('iniziale'), avanti = fondo('intermedio');
   const spess = f => a => f.spess(a, RC / 0.92) * ALT + 0.06, base = 0.3;
   const nastro = f => { const s = spess(f), pos = [], idx = [], n = 360, col = [], A = new Color(0xf6c558), B = new Color(0xc9502f), c = new Color(); for (let i = 0; i <= n; i++) { const a = i / n * 360, x = RC * Math.cos(rad(a)), y = RC * Math.sin(rad(a)), k = Math.min(1, f.s.perdita(a) * 1.35); pos.push(x, y, base, x, y, base + s(a)); c.copy(A).lerp(B, k); col.push(c.r, c.g, c.b, c.r, c.g, c.b); if (i) { const j = i * 2; idx.push(j - 2, j - 1, j, j, j - 1, j + 1); } }
     const g = geo(pos, null, idx); g.setAttribute('color', new Float32BufferAttribute(col, 3)); return pezzo(g, new MeshBasicMaterial({ vertexColors: true, transparent: true, opacity: 0.7, side: DoubleSide, depthWrite: true }), 4); };
   const cresta = (f, colore, r = 0.022) => pezzo(new TubeGeometry(new CatmullRomCurve3(serie(0, 354, 59).map(a => V(RC * Math.cos(rad(a)), RC * Math.sin(rad(a)), base + spess(f)(a))), true), 360, r, 8, true), new MeshBasicMaterial({ color: colore }), 5);
   const orma = f => pezzo(new TubeGeometry(new CatmullRomCurve3(serie(0, 354, 59).map(a => { const q = sulFondo(f, RC, a, 0.015); return q; }), true), 360, 0.02, 8, true), new MeshBasicMaterial({ color: LUCE }), 4);
   const banco = (f, extra) => disteso(insieme(disegno(f, R), orma(f), nastro(f), cresta(f, 0xfff0c0), extra));
-  const inAlto = (a, k, f, r = RC) => V(r * Math.cos(rad(a)), base + spess(f)(a) * k, -r * Math.sin(rad(a)));
+  // ── Il cerchio srotolato, come nel referto: tempia, alto, naso, basso, tempia. Le due gobbe si vedono qui ──
+  const XB = -3.35, LP = 6.2, HP = 11.5, MP = new Matrix4().makeRotationFromEuler(new Euler(-0.42, 0, 0)).setPosition(3.35, -0.75, 1.1);
+  const srot = (u, h, z = 0) => V((u - 0.5) * LP, h, z).applyMatrix4(MP), ang = u => 180 - 360 * u, hp = f => u => f.spess(ang(u), RC / 0.92) * HP;
+  const profilo = (f, prima) => {
+    const h = hp(f), pos = [], idx = [], col = [], A = new Color(0xf6c558), B = new Color(0xc9502f), c = new Color(), n = 240;
+    for (let i = 0; i <= n; i++) { const u = i / n; for (const y of [0, h(u)]) { const p = srot(u, y); pos.push(p.x, p.y, p.z); c.copy(A).lerp(B, Math.min(1, f.s.perdita(ang(u)) * 1.35)); col.push(c.r, c.g, c.b); } if (i) { const j = i * 2; idx.push(j - 2, j, j - 1, j, j + 1, j - 1); } }
+    const g = geo(pos, null, idx); g.setAttribute('color', new Float32BufferAttribute(col, 3));
+    const linea = (q, colore, r, z) => pezzo(new TubeGeometry(new CatmullRomCurve3(serie(0, 1, 90).map(u => srot(u, q(u), z))), 240, r, 8), new MeshBasicMaterial({ color: colore }), 5);
+    return [pezzo(g, new MeshBasicMaterial({ vertexColors: true, side: DoubleSide }), 3), linea(h, 0xfff0c0, 0.035, 0.02), linea(() => 0, 0xdfe7f2, 0.02, 0.02), prima && linea(hp(prima), 0xbfe6ff, 0.035, 0.03),
+      [0, 0.25, 0.5, 0.75, 1].map(u => tratto(srot(u, -0.14, 0.02), srot(u, 0.02, 0.02), 0.02, 0.02, new MeshBasicMaterial({ color: 0xdfe7f2 }), 5))];
+  };
+  // un punto percorre insieme il cerchio e il profilo srotolato
+  const doppio = (f, prima, extra) => {
+    const b = banco(f, extra); b.position.x = XB; const pallini = [0, 1].map(() => pezzo(new SphereGeometry(0.1, 20, 14), new MeshBasicMaterial({ color: 0xffffff }), 8));
+    const muovi = t => { const u = t > 3.001 ? ((t - 3) / 9 + 0.2) % 1 : 0.2, a = rad(ang(u)); pallini[0].position.set(XB + RC * Math.cos(a), base + spess(f)(ang(u)), -RC * Math.sin(a)); pallini[1].position.copy(srot(u, hp(f)(u), 0.06)); }; muovi(0);
+    return [insieme(b, profilo(f, prima), pallini), muovi];
+  };
+  const [gCerchio, muoviC] = doppio(sano), [gTempo, muoviT] = doppio(avanti, sano, cresta(sano, 0xbfe6ff, 0.026));
+  const lettere = ['T', 'S', 'N', 'I', 'T'].map((l, i) => [l, srot(i / 4, -0.42)]);
   // ── La macula in sezione: cellule ganglionari, meno in basso ──
   const RM = 2.6, fossa = r => 1 - Math.exp(-((r / 0.42) ** 2)), anello = r => Math.exp(-(((r - 1.0) / 0.62) ** 2));
   const perdM = (x, y, k) => k * liscio((-y + 0.05) / 0.45) * (0.72 * Math.exp(-(((Math.hypot(x, y) - 1.15) / 0.75) ** 2)));
@@ -375,17 +398,18 @@ export function oct(_, occhio, prof) {
     tutto.applyMatrix4(new Matrix4().makeBasis(V(0, 0, -1), V(-1, 0, 0), V(0, 1, 0))); const s = insieme(tutto); s.position.x = x0; return s;
   }
   const XM = 2.95, mac = insieme(macula(0, -XM), macula(1, XM));
-  const vista = { dentro: true, largo: 9.0, basso: 6.3, giro: -14, alto: 40, punto: [0, 0.2, 0] };
-  const giroLuce = t => mira(t > 3.001 ? Math.PI + (t - 3) * 1.6 : Math.PI);
+  const vista = { dentro: true, largo: 13.7, basso: 6.4, giro: 0, alto: 36, punto: [0.2, 0.1, 0] };
+  // prima un giro attorno al nervo, poi due passaggi sulla macula
+  const giroLuce = t => { const c = t > 3.001 ? (t - 3) % 9 : 5; if (c < 4.5) mira(punta(Math.PI + c / 4.5 * 2 * Math.PI), LUCE); else mira(riga(-Math.cos((c - 4.5) / 4.5 * 2 * Math.PI)), VERDE); };
   return {
-    gruppi: { scansione, cerchio: banco(sano), tempo: banco(avanti, cresta(sano, 0xbfe6ff, 0.026)), macula: mac },
+    gruppi: { scansione, cerchio: gCerchio, tempo: gTempo, macula: mac },
     viste: {
-      scansione: { gruppo: 'scansione', dentro: true, largo: 50, basso: 28, giro: 62, alto: 38, punto: [0, 0, 9], anima: giroLuce, etichette: [
-        ['Strumento', V(3, 3.5, 31), [-0.02, -0.12]], ['Fascio di luce', V(0, 0, 19), [0.04, 0.12]], ['Retina', V(-8.2, 0, -6.9), [0.03, -0.11]], ['Nervo ottico', V(2.8, 0.6, -15), [0.02, 0.13]]] },
-      cerchio: { ...vista, gruppo: 'cerchio', etichette: [
-        ['Fibre più spesse in alto', inAlto(108, 1, sano), [-0.16, -0.08]], ['Fibre più spesse in basso', inAlto(252, 1, sano), [-0.24, 0.11]], ['Linea di scansione', V(RC * Math.cos(rad(330)), 0.08, -RC * Math.sin(rad(330))), [0.2, 0.09]], ['Nervo ottico', V(0.7, 0.15, -0.2), [0.26, -0.13]]] },
-      tempo: { ...vista, gruppo: 'tempo', etichette: [
-        ['Spessore di partenza', inAlto(262, 1, sano), [0.32, -0.03]], ['Spessore rimasto', inAlto(246, 0.7, avanti), [-0.24, 0.07]]] },
+      scansione: { gruppo: 'scansione', dentro: true, largo: 32, basso: 22, giro: 34, alto: 46, punto: [0, -1.5, 0.5], anima: giroLuce, etichette: [
+        ['Fascio di luce', V(-0.2, 0, 15), [0.12, 0.1]], ['Linee sulla macula', riga(-0.9), [-0.24, -0.1]], ['Cerchio attorno al nervo', punta(0.4), [0.12, -0.14]]] },
+      cerchio: { ...vista, gruppo: 'cerchio', anima: muoviC, etichette: [
+        ['Linea di scansione', V(XB + RC * Math.cos(rad(215)), 0.08, -RC * Math.sin(rad(215))), [-0.05, 0.2]], ['Gobba superiore', srot(0.2, hp(sano)(0.2)), [-0.02, -0.12]], ['Gobba inferiore', srot(0.8, hp(sano)(0.8)), [0.02, -0.24]], ...lettere] },
+      tempo: { ...vista, gruppo: 'tempo', anima: muoviT, etichette: [
+        ['Spessore di partenza', srot(0.76, hp(sano)(0.76)), [0.0, -0.14]], ['Spessore rimasto', srot(0.805, hp(avanti)(0.805) * 0.6), [-0.12, 0.27]], ...lettere] },
       macula: { gruppo: 'macula', dentro: true, largo: 12.6, basso: 5.4, giro: 0, alto: 24, punto: [0, 0.1, 0], etichette: [
         ['Sana', V(-XM, 1.75, -1.4)], ['Con glaucoma', V(XM, 1.75, -1.4)], ['alto', V(XM - 2.1, -0.95, 0)], ['basso', V(XM + 2.1, -0.95, 0)], ['alto', V(-XM - 2.1, -0.95, 0)], ['basso', V(-XM + 2.1, -0.95, 0)], ['Cellule ganglionari', V(-XM + 1.0, 0.9, 0.02), [0.05, 0.25]], ['Strato assottigliato', V(XM + 1.1, 0.78, 0.02), [-0.04, 0.19]], ['Centro della macula', V(-XM, 0.48, 0), [-0.06, 0.18]]] },
     },
