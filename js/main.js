@@ -45,16 +45,21 @@ function initMobileMenu() {
 // ── Scroll reveal ──────────────────────────────────────────
 function initReveal() {
   const els = document.querySelectorAll('.reveal');
-  if (!els.length) return;
+  if (!els.length || !('IntersectionObserver' in window)) return;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const io = new IntersectionObserver(entries => {
     entries.forEach(e => {
       if (e.isIntersecting) {
-        e.target.classList.add('visible');
+        e.target.classList.remove('attesa');
         io.unobserve(e.target);
       }
     });
   }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
   els.forEach((el, i) => {
+    // Quello che è già sullo schermo resta fermo; le schede chiuse hanno altezza 0.
+    const r = el.getBoundingClientRect();
+    if (r.height && r.top < window.innerHeight) return;
+    el.classList.add('attesa');
     el.style.transitionDelay = (i % 4) * 0.08 + 's';
     io.observe(el);
   });
@@ -67,6 +72,11 @@ function initCookies() {
   if (localStorage.getItem('cookies-ok')) {
     banner.classList.add('hidden');
     return;
+  }
+  const posto = document.getElementById('avviso-cookie');
+  if (posto) {
+    banner.classList.add('in-pagina');
+    posto.append(banner);
   }
   document.getElementById('cookie-accept')?.addEventListener('click', () => {
     localStorage.setItem('cookies-ok', '1');
