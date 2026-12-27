@@ -234,7 +234,7 @@ small{font-size:.875rem;}
 
 /* ── Section header ── */
 .section-header{margin-bottom:clamp(1.5rem,4vw,3rem);}
-h2 + p,h2 + .lead{margin-top:.9rem;}
+h2:not(.t4) + p,h2:not(.t4) + .lead{margin-top:.9rem;}
 .section-header.centered{text-align:center;}
 .section-header.centered .gold-line{margin:1.5rem auto;}
 
