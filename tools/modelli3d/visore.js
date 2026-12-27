@@ -5,8 +5,9 @@ import { decodifica, rad } from './forme.js';
 import { creaOcchio, angoloFine } from './occhio.js';
 import { DISPOSITIVI } from './dispositivi.js';
 import { trabeculectomia } from './trabeculectomia.js';
+import { slt, iridotomia, ciclo } from './laser.js';
 
-const SCENE = { ...DISPOSITIVI, trabeculectomia };
+const SCENE = { ...DISPOSITIVI, trabeculectomia, slt, iridotomia, ciclo };
 
 const scarica = nome => fetch(new URL(`../assets/3d/${nome}.json`, import.meta.url)).then(r => { if (!r.ok) throw new Error(nome); return r.json(); });
 let profili;
@@ -94,7 +95,7 @@ export async function avvia(radice) {
     vista = quale; zoomA = 1; giraFino = 0;
     for (const c of ['largo', 'basso', 'giro', 'alto']) meta[c] = v[c];
     meta.punto.set(...v.punto);
-    const nellOcchio = v.gruppo === 'occhio' || v.gruppo === 'punta', campo = !nellOcchio && !(nome in DISPOSITIVI);                                  // i tessuti opachi vogliono più luce del metallo e del silicone
+    const nellOcchio = v.dentro || v.gruppo === 'occhio' || v.gruppo === 'punta', campo = !nellOcchio && !(nome in DISPOSITIVI);                                  // i tessuti opachi vogliono più luce del metallo e del silicone
     scena.environmentIntensity = nellOcchio ? 0.6 : campo ? 0.34 : 0.38; luce.intensity = nellOcchio ? 1.75 : campo ? 1.35 : 1.5;
     if (!stessoPezzo) {                                                        // cambia scala di molto: si riparte già vicini
       Object.assign(ora, { largo: v.largo * 1.35, basso: v.basso * 1.35, giro: v.giro - 14, alto: v.alto });
@@ -121,6 +122,7 @@ export async function avvia(radice) {
     luce.target.position.copy(ora.punto);
     luce.position.set(-0.55, 0.9, 0.9).applyQuaternion(camera.quaternion).multiplyScalar(d).add(ora.punto);
     viste[vista].correnti.forEach(c => c.muovi(tempo));
+    viste[vista].anima?.(tempo);                                               // impulsi del laser
     renderer.render(scena, camera);
     for (const s of viste[vista].scritte) {
       p.copy(s.a).project(camera);
@@ -144,7 +146,7 @@ export async function avvia(radice) {
     resto = Math.max(resto, ora.punto.distanceTo(meta.punto) / meta.largo * 100, Math.abs(zoomA - zoom) * 10);
     ora.punto.lerp(meta.punto, k);
     zoom += (zoomA - zoom) * k;
-    const scorre = viste[vista].correnti.length > 0 && !fermo;
+    const scorre = (viste[vista].correnti.length > 0 || !!viste[vista].anima) && !fermo;
     if (scorre) tempo += dt;
     disegna();
     if (inVista && (resto > 0.02 || scorre || giraFino > 0)) requestAnimationFrame(passo); else attivo = false;

@@ -234,6 +234,15 @@ piatto PAUL (blocco anteriore rifatto il 25/12 sulle foto di Corrado e sulla bro
 per controllare il flusso sta dentro il blocco, come indicato da Corrado: misure stimate dalle foto),
 profilo di collo e testa dell'iStent (letto dal disegno del foglio Glaukos).
 
+### Laser in 3D — su `revisione`, da approvare (27/12/2026)
+
+SLT, iridotomia YAG e ciclofotocoagulazione, quattro viste ciascuna, nelle tre pagine di `laser/` fra «Come si svolge» e
+«Dopo il trattamento». Scene in codice (`tools/modelli3d/laser.js`), stessa anatomia dei modelli di chirurgia. Scelte di Corrado:
+SLT 360° con circa 100 spot, iridotomia superiore (ore 11), ciclo solo onda continua (40 punti, 10 per quadrante, libere ore 3 e 9),
+lente a contatto in una vista dedicata. **Da controllare**: forma delle due lenti e della G-Probe, misura del foro (0,5 mm),
+curvatura dell'iride nell'angolo chiuso, testi sotto i modelli.
+Alla validazione: aggiornare `lastReviewed` e «Ultima revisione» nelle tre pagine, poi `main`.
+
 ### Revisione grafica — a blocchi su `revisione`, entro fine 2026
 
 Analisi con impeccable del 25/12/2026. Corrado vuole affrontare tutti i punti per gradi; niente su `main` senza il suo via.
