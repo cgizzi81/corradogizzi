@@ -4,8 +4,12 @@
 // Cosa cancella:
 //   1. gli invii dei moduli conservati da Netlify, spam compreso;
 //   2. nella casella info@, le sole e-mail AUTOMATICHE nate dai moduli: le
-//      notifiche di Netlify e le copie dei preventivi. Le e-mail scritte da
+//      notifiche di Netlify, le copie dei preventivi e le notifiche delle
+//      prenotazioni di Calendly (non le sue ricevute). Le e-mail scritte da
 //      persone non si toccano: il resoconto dice quante sono, si guardano a mano.
+//
+// Dentro Calendly non può arrivare: la cancellazione via API è riservata al
+// piano Enterprise. Il resoconto ricorda i passi da fare a mano.
 //
 // Senza PULIZIA_ATTIVA=1 conta e basta. A ogni giro arriva comunque un'e-mail
 // di resoconto, con soli numeri: se un mese non arriva, qualcosa si è rotto.
@@ -22,6 +26,7 @@ const nodemailer = require('nodemailer');
 const MESI = 12;
 const API = 'https://api.netlify.com/api/v1';
 const MITTENTE_NETLIFY = 'formresponses@netlify.com';
+const MITTENTE_CALENDLY = 'notifications@calendly.com';
 const OGGETTO_PREVENTIVO = 'Preventivo indicativo — Dott. Corrado Gizzi';
 
 function limite(oggi = new Date()) {
@@ -65,7 +70,7 @@ async function pulisciModuli({ token, sito, prima, attiva, fine, chiama = fetch 
 // ricerca troppo larga si cancellerebbe posta vera.
 function automatica(busta, casella) {
   const da = (busta?.from?.[0]?.address || '').toLowerCase();
-  if (da === MITTENTE_NETLIFY) return true;
+  if (da === MITTENTE_NETLIFY || da === MITTENTE_CALENDLY) return true;
   return da === casella.toLowerCase() && busta?.subject === OGGETTO_PREVENTIVO;
 }
 
@@ -106,10 +111,12 @@ function resoconto({ attiva, prima, moduli, posta }) {
     moduli.errore ? `Moduli Netlify: ERRORE, ${moduli.errore}`
       : `Moduli Netlify: ${moduli.totale} conservati, ${moduli.vecchi} oltre il limite, ${moduli.cancellati} cancellati.`,
     posta.errore ? `Casella info@: ERRORE, ${posta.errore}`
-      : `Casella info@: ${posta.automatiche} e-mail automatiche dei moduli, ${posta.vecchie} oltre il limite, ${posta.cancellate} cancellate.`,
+      : `Casella info@: ${posta.automatiche} e-mail automatiche (moduli e Calendly), ${posta.vecchie} oltre il limite, ${posta.cancellate} cancellate.`,
   ];
   if (posta.daGuardare) righe.push(`Altre e-mail oltre il limite, da guardare a mano: ${posta.daGuardare}.`);
-  righe.push('', 'Da fare a mano: Calendly, dove questa pulizia non arriva.');
+  righe.push('', 'Da fare a mano su Calendly, in tutti e due gli account (Bologna e Faenza):',
+    'Settings > Security > Data > Delete information within a period of time,',
+    `dalla data più vecchia fino al ${new Date(prima.getTime() - 864e5).toISOString().slice(0, 10)}, poi Apply, Delete, Yes.`);
   return righe.join('\n');
 }
 
