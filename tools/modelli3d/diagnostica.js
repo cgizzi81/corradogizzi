@@ -2,7 +2,7 @@
 // Scelte di Corrado (27/12/2026): lente gonioscopica Volk G-4, pachimetro ottico, e lo stesso caso in disco, OCT e campo:
 // occhio destro, danno in basso e temporale (ore 7) → fibre ridotte nello stesso punto → difetto arcuato superiore. Misure in mm;
 // nel fondo oculare x = nasale (+), y = alto, z = verso chi guarda, come lo vede l'esaminatore. Gli spessori sono accentuati.
-import { Group, Mesh, MeshPhysicalMaterial, MeshStandardMaterial, MeshBasicMaterial, DoubleSide, TubeGeometry, CylinderGeometry, ConeGeometry, CircleGeometry, RingGeometry, SphereGeometry, TorusGeometry, CatmullRomCurve3, Vector3, Matrix4, Float32BufferAttribute, InstancedMesh, Color } from 'three';
+import { Group, Mesh, MeshPhysicalMaterial, MeshStandardMaterial, MeshBasicMaterial, DoubleSide, TubeGeometry, CylinderGeometry, ConeGeometry, CircleGeometry, RingGeometry, SphereGeometry, TorusGeometry, PlaneGeometry, BoxGeometry, ExtrudeGeometry, Shape, Path, CanvasTexture, SRGBColorSpace, CatmullRomCurve3, Vector3, Matrix4, Float32BufferAttribute, InstancedMesh, Color } from 'three';
 import { suGlobo, nelPiano, rotazione, cassa, geo, rad } from './forme.js';
 import { TESSUTI } from './occhio.js';
 import { P, liscio, serie, pezzo, insieme, interpola, luceM, vetro, pupillaNera, alone, sulTaglio, tratto, TH, trabecolato, irideFitta, irideChiusa } from './laser.js';
@@ -14,6 +14,8 @@ const V = (...p) => new Vector3(...p);
 const F = 90, taglio = q => nelPiano(q, F);
 // altezza della faccia davanti della cornea a distanza u dall'asse
 const cornea = prof => { const f = prof.cornea.slice(0, 14); return u => { u = Math.abs(u); for (let i = 1; i < f.length; i++) if (u <= f[i][0]) return mix(f[i - 1][1], f[i][1], (u - f[i - 1][0]) / (f[i][0] - f[i - 1][0])); return f.at(-1)[1]; }; };
+// curva morbida per i punti dati (Hermite con pendenze medie)
+const interpolaDolce = (t, x) => { const m = t.map((_, i) => { const a = t[Math.max(0, i - 1)], b = t[Math.min(t.length - 1, i + 1)]; return (b[1] - a[1]) / (b[0] - a[0]); }); let i = 1; while (i < t.length - 1 && x > t[i][0]) i++; const [a, p] = t[i - 1], [b, q] = t[i], h = b - a, k = Math.min(1, Math.max(0, (x - a) / h)); return p * (1 + 2 * k) * (1 - k) ** 2 + q * k * k * (3 - 2 * k) + h * m[i - 1] * k * (1 - k) ** 2 - h * m[i] * k * k * (1 - k); };
 const infittisci = (p, passo) => p.flatMap((a, i) => { const b = p[(i + 1) % p.length], k = Math.max(1, Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / passo)); return Array.from({ length: k }, (_, j) => [mix(a[0], b[0], j / k), mix(a[1], b[1], j / k)]); });
 const freccia = (a, b, r, m) => { const d = V().subVectors(b, a), L = d.length(), g = new Group(), p = Math.min(r * 3.2, L * 0.5); d.normalize();
   g.add(pezzo(new CylinderGeometry(r, r, L - p, 20).translate(0, (L - p) / 2, 0), m, 9), pezzo(new ConeGeometry(r * 2.3, p, 24).translate(0, L - p / 2, 0), m, 9));
@@ -35,36 +37,70 @@ const nero = () => opaco(0x242b35, { roughness: 0.55 });
 // ═══ Tonometria di Goldmann ═══
 const RA = 1.53;                                                             // appianamento di 3,06 mm di diametro
 const appiana = (p, zf, u0) => infittisci(p, 0.12).map(([u, z], i, t) => [u, u < u0 ? z - Math.max(0, zf(u) - zf(u0)) : z]);
-function conoGoldmann(z0, giro) {
-  const p = [[0, z0], [3.5, z0], [3.55, z0 + 0.5], [4.1, z0 + 8.5], [4.1, z0 + 9.5], [0, z0 + 9.5]], anello = [[4.12, z0 + 7.6], [4.75, z0 + 7.6], [4.75, z0 + 9.7], [4.12, z0 + 9.7]];
-  return [lente(p, giro, 0.34), pezzo(rotazione(anello, ...giro, 72), metallo())];
+// Testina del tonometro AT 900 (dalle foto Haag-Streit): prisma di plastica satinata con la punta chiara e la faccia trasparente di 7 mm,
+// i due prismi all'interno con la linea che li separa, scala in gradi, supporto nero e asta d'acciaio
+const ZS = 14.2, LS = 11;                                                     // dal contatto al supporto; profondità del supporto
+function conoGoldmann(z0, giro, punta = 0.5) {
+  const intero = giro[1] - giro[0] > 359, z = q => z0 + q, satin = (color, opacity) => new MeshPhysicalMaterial({ color, opacity, roughness: 0.6, clearcoat: 0.25, clearcoatRoughness: 0.35, transparent: opacity < 1, depthWrite: opacity === 1, side: DoubleSide });
+  const g = [
+    pezzo(rotazione([[3.5, z(0)], [3.62, z(0.18)], [3.86, z(4)], [3.5, z(4)], [3.3, z(0.18)]], ...giro, 96, 'guscio'), satin(0xf4f8fb, punta), 4),       // punta chiara
+    pezzo(rotazione([[3.86, z(4)], [3.93, z(4.12)], [5.05, z(ZS)], [4.6, z(ZS)], [3.5, z(4.12)]], ...giro, 96, 'guscio'), satin(0x8494a4, intero ? 1 : 0.62), 3),    // corpo grigio
+    pezzo(rotazione([[0, z(0)], [3.5, z(0)], [3.5, z(0.03)], [0, z(0.03)]], ...giro, 96, 'guscio'), vetro({ opacity: 0.16 }), 5)];
+  for (const [a, b, c] of [[0, 180, 0x55626f], [180, 360, 0x2c3641]]) {                                            // i due prismi
+    const [i, f] = intero ? [a, b] : a ? [180, 270] : [90, 180];
+    g.push(pezzo(rotazione([[0, z(4.6)], [3.0, z(4.6)], [3.0, z(4.7)], [0, z(4.7)]], i, f, 48), new MeshPhysicalMaterial({ color: c, roughness: 0.12, clearcoat: 1, transparent: true, opacity: intero ? 0.6 : 0.35, side: DoubleSide }), 2));
+  }
+  g.push(pezzo(new BoxGeometry(intero ? 6 : 3, 0.07, 0.05).translate(intero ? 0 : -1.5, 0, z(4.56)), new MeshBasicMaterial({ color: 0xe3edf5 }), 3));
+  if (!intero) g.push([90, 270].map(k => pezzo(rotazione([[0, z(0)], [3.5, z(0)], [3.62, z(0.18)], [3.86, z(4)], [5.05, z(ZS)], [0, z(ZS)]], k, k, 1, 'facce'), vetro({ opacity: 0.26 }), 4)));
+  // supporto: arrotondato in alto, smussato in basso, forato per guardarci attraverso
+  const Q = 6.1, S = new Shape();
+  if (intero) { S.moveTo(-Q, 0); S.absarc(0, 0, Q, Math.PI, 0, true); S.lineTo(Q, -5.2); S.lineTo(3.4, -8.6); S.lineTo(-3.4, -8.6); S.lineTo(-Q, -5.2); S.closePath(); const h = new Path(); h.absarc(0, 0, 4.3, 0, 2 * Math.PI, true); S.holes.push(h); }
+  else { S.moveTo(0, 4.3); S.lineTo(0, Q); S.absarc(0, 0, Q, Math.PI / 2, Math.PI, false); S.lineTo(-Q, -5.2); S.lineTo(-3.4, -8.6); S.lineTo(0, -8.6); S.lineTo(0, -4.3); S.absarc(0, 0, 4.3, 1.5 * Math.PI, Math.PI / 2, true); }
+  const nera = () => new MeshStandardMaterial({ color: 0x181c22, metalness: 0.35, roughness: 0.5, side: DoubleSide }), bianco = () => new MeshBasicMaterial({ color: 0xf1f4f6, side: DoubleSide });
+  g.push(pezzo(new ExtrudeGeometry(S, { depth: LS - 0.5, bevelEnabled: intero, bevelSize: 0.25, bevelThickness: 0.25, bevelSegments: 3, curveSegments: 48 }).translate(0, 0, z(ZS + 0.25)), nera()));
+  if (intero) g.push(pezzo(new TorusGeometry(4.4, 0.18, 10, 72).translate(0, 0, z(ZS + LS)), nera()));
+  g.push(pezzo(new CylinderGeometry(1.1, 1.1, 22, 28).translate(0, -19.5, z(ZS + 6)), metallo()));
+  // scala: tacche ogni 10°, più lunghe ogni 30°, e i riferimenti sul supporto
+  const scritta = t => { const c = document.createElement('canvas'); c.width = 128; c.height = 64; const k = c.getContext('2d'); k.fillStyle = '#fff'; k.font = '700 52px Arial, sans-serif'; k.textAlign = 'center'; k.textBaseline = 'middle'; k.fillText(t, 64, 34); const x = new CanvasTexture(c); x.colorSpace = SRGBColorSpace; return new MeshBasicMaterial({ map: x, transparent: true, side: DoubleSide, depthWrite: false }); };
+  for (const v of intero ? [1, -1] : [-1]) {
+    const posa = (o, e, R, q) => { const n = V(v * Math.cos(rad(e)), Math.sin(rad(e)), 0), su = V(-v * Math.sin(rad(e)), Math.cos(rad(e)), 0), d = V(0, 0, -v); o.applyMatrix4(new Matrix4().makeBasis(d, su, n).setPosition(n.clone().multiplyScalar(R).setZ(z(q)))); g.push(o); };
+    for (let e = -60; e <= 80; e += 10) { const L = e % 30 ? 0.9 : 1.5; posa(pezzo(new BoxGeometry(L, 0.16, 0.04), bianco(), 5), e, 5.06 - 0.055 * L, ZS - 0.15 - L / 2); }
+    for (const [e, t] of [[0, '0'], [60, '60'], [30, '30']]) posa(pezzo(new PlaneGeometry(2.6, 1.3), scritta(t), 6), e, 4.98, ZS - 2.7);
+    posa(pezzo(new BoxGeometry(1.4, 0.18, 0.04), bianco(), 5), 0, Q + 0.27, ZS + 1.3); posa(pezzo(new PlaneGeometry(3, 1.5), scritta('0'), 6), 0, Q + 0.29, ZS + 3);
+    const vite = pezzo(new CylinderGeometry(0.75, 0.75, 0.6, 24).rotateZ(Math.PI / 2).translate(v * (Q + 0.35), -3.9, z(ZS + 8.4)), metallo()); g.push(vite);
+  }
+  return g;
 }
 export function tonometria(_, occhio, prof) {
   const zc = cornea(prof), zf = zc(RA), VERDE = 0xb6ff3c, BLU = 0x3f6bff;
   const piatta = appiana(prof.cornea, zc, RA);
-  const menisco = (giro, op) => pezzo(rotazione([[RA, zf], [RA + 0.42, zf], [RA + 0.42, zc(RA + 0.42)], [RA + 0.2, zc(RA + 0.2)]], ...giro, 72), new MeshBasicMaterial({ color: VERDE, transparent: true, opacity: op, side: DoubleSide }), 6);
+  const menisco = (giro, op) => pezzo(rotazione([[RA, zf], [RA + 0.5, zf], [RA + 0.5, zc(RA + 0.5)], [RA + 0.25, zc(RA + 0.25)]], ...giro, 72), new MeshBasicMaterial({ color: VERDE, transparent: true, opacity: op, side: DoubleSide }), 6);
   const intero = [0, 360], mezzo = [90, 270];
-  const braccio = pezzo(new CylinderGeometry(0.75, 0.75, 17, 24).translate(0, -13.1, zf + 8.65), metallo());
-  const lampada = V(-17, 5, 27), luce = [tratto(lampada, V(0, 0, zf + 0.2), 1.9, 2.6, luceM(BLU, 0.3)), alone(4.2, BLU, 0.75, new Matrix4().makeTranslation(0, 0, zf + 0.25))];
-  const esame = insieme(pupillaNera(conCornea(occhio(null, true), piatta, intero)), conoGoldmann(zf, intero), braccio, menisco(intero, 0.95), luce);
+  const lampada = V(-24, 5, 24), luce = [tratto(lampada, V(0, 0, zf + 0.2), 1.9, 2.6, luceM(BLU, 0.3)), alone(4.2, BLU, 0.75, new Matrix4().makeTranslation(0, 0, zf + 0.25))];
+  const esame = insieme(pupillaNera(conCornea(occhio(null, true), piatta, intero)), conoGoldmann(zf, intero, 0.55), menisco(intero, 0.95), luce);
+  const cono = insieme(conoGoldmann(zf, intero, 0.9));
   const dentro = new MeshBasicMaterial({ color: 0x63c8ff }), fuori = new MeshBasicMaterial({ color: 0xffc85a });
   const app = insieme(conCornea(occhio([-90, 90], true), piatta, mezzo), conoGoldmann(zf, mezzo), menisco(mezzo, 1),
     [-1, 0, 1].map(k => freccia(taglio([k * 1.0, 10.5]).setX(0.1), taglio([k * 1.0, 12.1]).setX(0.1), 0.055, dentro)), [-1, 0, 1].map(k => freccia(taglio([k * 1.0, 15.9]).setX(0.1), taglio([k * 1.0, 13.55]).setX(0.1), 0.055, fuori)));
   // ── Quello che vede il medico: il biprisma sposta le due metà del cerchio di 3,06 mm, e i bordi interni si toccano quando il cerchio ha quel diametro ──
   const K = 1.45, arco = su => { const o = pezzo(new RingGeometry(RA * K, RA * K + 0.42, 72, 1, su ? 0 : Math.PI, Math.PI), new MeshBasicMaterial({ color: VERDE, side: DoubleSide }), 3); o.position.set((su ? -1 : 1) * RA * K, su ? 0.02 : -0.02, 0.05); return o; };
-  const archi = [arco(true), arco(false)], campoBlu = pezzo(new CircleGeometry(6.4, 96), new MeshBasicMaterial({ color: 0x17308f }), 1);
-  const bordo = pezzo(new TorusGeometry(6.4, 0.14, 12, 120), nero(), 2);
-  const semi = insieme(campoBlu, alone(6.2, 0x4f74ff, 0.8, new Matrix4().makeTranslation(0, 0, 0.02)), bordo, archi);
+  // il campo è la faccia del prisma: i semicerchi arrivano quasi al suo margine, la linea è il confine fra i due prismi
+  const RP = 5.75, archi = [arco(true), arco(false)], campoBlu = pezzo(new CircleGeometry(RP, 96), new MeshBasicMaterial({ color: 0x17308f }), 1);
+  const bordo = [pezzo(new RingGeometry(RP, RP + 0.75, 120), opaco(0x9fb2c6, { roughness: 0.4 }), 2), pezzo(new TorusGeometry(RP + 0.8, 0.16, 12, 120), nero(), 2)];
+  const riga = pezzo(new PlaneGeometry(2 * RP, 0.035).translate(0, 0, 0.04), new MeshBasicMaterial({ color: 0x8fb0ff, transparent: true, opacity: 0.45 }), 2);
+  const semi = insieme(campoBlu, alone(RP - 0.1, 0x4f74ff, 0.8, new Matrix4().makeTranslation(0, 0, 0.02)), riga, bordo, archi);
   const cime = [1, -1].map(v => V(-v * RA * K, v * (RA * K + 0.2), 0.1));                // le etichette seguono i semicerchi
   const animaArchi = t => { const c = t > 3.001 ? (t - 3) % 7 : 5, d = c < 3.5 ? mix(0.72, 1.14, liscio(c / 2.4)) - 0.14 * liscio((c - 2.4) / 1.1) : 1; archi.forEach((a, i) => { a.scale.set(d, d, 1); cime[i].y = (i ? -1 : 1) * (RA * K + 0.2) * d; }); };
   return {
-    gruppi: { esame, appiana: app, semicerchi: semi },
+    gruppi: { esame, cono, appiana: app, semicerchi: semi },
     viste: {
-      esame: { gruppo: 'esame', largo: 39, basso: 27, giro: 60, alto: 12, punto: [0, -0.8, 11.5], etichette: [
-        ['Cono del tonometro', V(2.6, 2.7, zf + 4), [0.06, -0.13]], ['Luce blu', V(-12, 3.6, 23), [-0.03, -0.11]], ['Cornea', V(3.4, -3.6, 11.4), [0.13, 0.09]], ['Braccio dello strumento', V(0, -9.5, zf + 8.65), [-0.18, 0.02]]] },
+      esame: { gruppo: 'esame', largo: 52, basso: 34, giro: 62, alto: 13, punto: [0, -2, 15.5], etichette: [
+        ['Cono', V(3.6, 2.4, zf + 7), [0.02, -0.2]], ['Luce blu', V(-21, 4.6, 22.4), [-0.02, -0.1]], ['Cornea', V(3.4, -3.6, 11.4), [0.1, 0.16]], ['Supporto', V(6.2, -3, zf + ZS + 5), [-0.12, 0.08]], ['Cerchio di fluoresceina', V(1.4, -1.2, zf), [-0.03, 0.27]]] },
+      cono: { gruppo: 'cono', largo: 34, basso: 25, giro: 209, alto: 11, punto: [0, -2.4, zf + 12], etichette: [
+        ['Faccia che tocca la cornea', V(-0.6, 2.9, zf), [-0.06, -0.2]], ['Linea fra i due prismi', V(0.9, 0, zf + 4.5), [-0.1, 0.27]], ['Scala in gradi', V(-5 * Math.cos(rad(40)), 5 * Math.sin(rad(40)), zf + ZS - 1), [0.02, -0.17]], ['Supporto', V(-6.2, -3.4, zf + ZS + 5), [0.17, 0.05]], ['Asta', V(-0.8, -12, zf + ZS + 6), [0.15, 0.03]]] },
       appiana: { gruppo: 'appiana', dentro: true, largo: 16, basso: 10.4, giro: 76, alto: 9, punto: [0, 0, 13.1], quote: [[[0.06, -RA, zf + 3.4], [0.06, RA, zf + 3.4], [0, 0, 0.2]]], guide: [-RA, RA].map(y => [[0.06, y, zf + 0.3], [0.06, y, zf + 3.4]]), etichette: [
-        ['3,06 mm', V(0.06, RA, zf + 3.4), [-0.05, -0.1]], ['Forza del tonometro', V(0.1, -1.0, 15.2), [-0.12, 0.1]], ['Pressione dell\u2019occhio', V(0.1, -1.0, 10.8), [0.1, 0.13]], ['Fluoresceina', taglio([RA + 0.3, zf - 0.05]), [-0.02, -0.13]], ['Cornea', taglio([-3.6, 11.98]), [-0.1, 0.05]]] },
-      semicerchi: { gruppo: 'semicerchi', largo: 19, basso: 14, giro: 0, alto: 0, punto: [0, 0, 0], anima: animaArchi, etichette: [
+        ['3,06 mm', V(0.06, RA, zf + 3.4), [-0.05, -0.1]], ['Forza del tonometro', V(0.1, -1.0, 15.2), [-0.12, 0.1]], ['Pressione dell\u2019occhio', V(0.1, -1.0, 10.8), [0.1, 0.13]], ['Fluoresceina al margine del contatto', taglio([RA + 0.3, zf - 0.05]), [0.06, -0.13]], ['Cornea', taglio([-3.6, 11.98]), [-0.1, 0.05]]] },
+      semicerchi: { gruppo: 'semicerchi', largo: 19, basso: 14.2, giro: 0, alto: 0, punto: [0, 0, 0], anima: animaArchi, etichette: [
         ['Bordi interni', V(0, 0, 0.1), [0.27, 0.15]], ['Semicerchio superiore', cime[0], [-0.24, -0.05]], ['Semicerchio inferiore', cime[1], [-0.33, 0.06]]] },
     },
   };
@@ -140,16 +176,28 @@ export function gonioscopia(_, occhio, prof) {
   const interaV = insieme(pupillaNera(occhio(null, true)), corpoLente(true));
   const lenteV = insieme(occhio([-90, 90], true), trabecolato(90, 270), corpoLente(), linea(bersaglio, SP, 0.16), linea(SP, [SP[0], 27], 0.16), alone(0.7, LUCE, 0.95, sulTaglio(bersaglio, F, 0.05)), alone(0.6, LUCE, 0.8, sulTaglio(SP, F, 0.25)));
   // ── L'angolo da vicino: linea di Schwalbe, trabecolato, sperone sclerale, banda ciliare ──
-  const fitto = irideFitta(prof), chiusa = irideChiusa(fitto), rett = (R1, R2, a, b) => [P(R1, a), P(R2, a), P(R2, b), P(R1, b)];
+  // angolo chiuso: l'iride si incurva in avanti e la sua periferia aderisce alla parete, dalla linea di Schwalbe allo sperone
+  const AVANTI = [[2.1, 9.33], [2.9, 9.72], [3.7, 10.08], [4.4, 10.24], [4.9, 10.2], [5.25, 10.05], [5.5, 9.87]], PARETE = [[5.5, 9.87], [5.6, 9.755], [5.69, 9.65], [5.72, 9.618], [6.06, 9.405], [6.085, 9.35], [6.17, 9.44]];
+  const lineare = (t, x) => { for (let i = 1; i < t.length; i++) if (x <= t[i][0]) return mix(t[i - 1][1], t[i][1], (x - t[i - 1][0]) / (t[i][0] - t[i - 1][0])); return t.at(-1)[1]; }, fronte = u => u < 5.5 ? interpolaDolce(AVANTI, u) : lineare(PARETE, u);
+  const fitto = irideFitta(prof), piega = irideChiusa(fitto), radice = fitto.findIndex(([u]) => u > 6.12), chiusa = fitto.map(([u, z], i) => i < radice ? [u, u < 2.11 ? z : fronte(u)] : piega[i]), rett = (R1, R2, a, b) => [P(R1, a), P(R2, a), P(R2, b), P(R1, b)];
   const fetta = (p, g, m) => { const o = pezzo(rotazione(p, g, g, 1, 'facce'), m); o.position.x = 0.004; return o; };
   const strutture = () => [
     pezzo(rotazione(rett(11.17, 11.302, 0.5285, 0.5355), ...mezzo, 140), opaco(0xfbf6ea)), pezzo(rotazione(rett(11.2, 11.302, 0.5365, 0.573), ...mezzo, 140), opaco(0xc98f3e, { roughness: 0.8 })),
     pezzo(rotazione(rett(11.16, 11.302, 0.574, 0.581), ...mezzo, 140), opaco(0xfffaf0)), pezzo(rotazione([[5.90, 9.10], [6.045, 9.185], [6.115, 9.33], [6.10, 9.35], [6.02, 9.20], [5.885, 9.115]], ...mezzo, 140), opaco(0x4f3a34))];
   const scena = (iride, bande) => { const o = occhio([-90, 90], true), m = TESSUTI.uvea(); o.remove(o.getObjectByName('uvea')); o.add(pezzo(rotazione(iride, ...mezzo, 140, 'guscio'), m), fetta(iride, 90, m), fetta(iride, 270, m)); return insieme(o, bande); };
-  const aperto = scena(fitto, strutture()), chiuso = scena(chiusa, strutture());
+  const aperto = scena(fitto, strutture());
   // ── Gonioscopia dinamica: la lente preme al centro, il liquido spinge indietro l'iride e l'angolo si apre ──
-  const AF = 0.75, incava = p => p.map(([u, z]) => [u, z - AF * (1 - liscio(u / 4.7))]), riaperta = irideChiusa(fitto, 0.12), parti = [];
-  const morfo = (a, b, giro, seg, quali, m, ordine) => { const [A, B] = [a, b].map(p => rotazione(p, ...giro, seg, quali)), o = pezzo(A.clone(), m, ordine); parti.push(k => { for (const n of ['position', 'normal']) { const x = A.attributes[n].array, y = B.attributes[n].array, d = o.geometry.attributes[n]; for (let i = 0; i < x.length; i++) d.array[i] = x[i] + (y[i] - x[i]) * k; d.needsUpdate = true; } }); return o; };
+  const AF = 0.75, incava = p => p.map(([u, z]) => [u, z - AF * (1 - liscio(u / 4.7))]), riaperta = irideChiusa(fitto, 0.12), parti = [], partiC = [];
+  const morfo = (a, b, giro, seg, quali, m, ordine, elenco = parti) => { const [A, B] = [a, b].map(p => rotazione(p, ...giro, seg, quali)), o = pezzo(A.clone(), m, ordine); elenco.push(k => { for (const n of ['position', 'normal']) { const x = A.attributes[n].array, y = B.attributes[n].array, d = o.geometry.attributes[n]; for (let i = 0; i < x.length; i++) d.array[i] = x[i] + (y[i] - x[i]) * k; d.needsUpdate = true; } }); return o; };
+  const freccia2 = new MeshBasicMaterial({ color: 0x63c8ff, transparent: true }), iriC = morfo(fitto, chiusa, mezzo, 140, 'guscio', TESSUTI.uvea(), 0, partiC);
+  // la faccia del taglio si ridisegna a ogni passo: il profilo cambia forma e i triangoli di partenza uscirebbero dai bordi
+  const facciaC = g => { const o = pezzo(rotazione(chiusa, g, g, 1, 'facce'), TESSUTI.uvea()); o.position.x = 0.004; partiC.push(k => { o.geometry.dispose(); o.geometry = rotazione(fitto.map(([u, z], i) => [mix(u, chiusa[i][0], k), mix(z, chiusa[i][1], k)]), g, g, 1, 'facce'); }); return o; };
+  const oC = occhio([-90, 90], true); oC.remove(oC.getObjectByName('uvea'));
+  const contatto = pezzo(rotazione([P(11.165, 0.531), P(11.2, 0.531), P(11.2, 0.574), P(11.165, 0.574)], 90, 90, 1, 'facce'), new MeshBasicMaterial({ color: 0xff5a3c, side: DoubleSide, transparent: true }), 3); contatto.position.x = 0.012;
+  const spinge = insieme([4.75, 5.3].map((u, i) => freccia(taglio([u, 8.62 + 0.03 * i]).setX(0.03), taglio([u + 0.04, 9.12 + 0.03 * i]).setX(0.03), 0.028, freccia2)));
+  const chiuso = insieme(oC, iriC, facciaC(90), facciaC(270), strutture(), contatto, spinge);
+  let primaC = -1;
+  const animaC = t => { const c = (t - 3) % 8, k = t > 3.001 ? 1 - liscio(c / 1) * (1 - liscio((c - 2) / 2)) : 1; if (Math.abs(k - primaC) < 1e-4) return; primaC = k; partiC.forEach(f => f(k)); contatto.material.opacity = liscio((k - 0.93) / 0.07); };
   const cor = infittisci(prof.cornea, 0.2), dinO = occhio([-90, 90], true); conCornea(dinO, cor, mezzo); dinO.remove(...dinO.children.slice(-2), dinO.getObjectByName('uvea'));
   dinO.add(morfo(cor, incava(cor), mezzo, 60, 'guscio', TESSUTI.cornea(), 5), morfo(cor, incava(cor), mezzo, 1, 'facce', opaco(0x8fcbd2, { roughness: 0.35 })), morfo(fitto.map((_, i) => chiusa[i]), riaperta, mezzo, 72, 'tutto', TESSUTI.uvea()));
   const lenteD = insieme(corpoLente()), spinta = insieme([-1.6, 1.6].map(y => freccia(V(0.2, y * 5.6, 27.4), V(0.2, y * 5.6, 24.2), 0.17, new MeshBasicMaterial({ color: 0xffc85a }))));
@@ -169,8 +217,8 @@ export function gonioscopia(_, occhio, prof) {
         ['Verso il medico', taglio([SP[0], 25.6]), [0.0, 0.12]], ['Specchio', taglio([-7.0, 17.7]), [0.14, 0.09]], ['Lente a quattro specchi', taglio([6.4, 17.2]), [-0.02, -0.14]], ['Angolo', taglio(bersaglio), [0.13, -0.06]]] },
       aperto: { ...vicino, gruppo: 'aperto', etichette: [
         ['Linea di Schwalbe', taglio(P(11.2, 0.532)), [-0.27, 0.04]], ['Trabecolato', taglio(P(11.24, 0.555)), [-0.27, -0.09]], ['Sperone sclerale', taglio(P(11.22, 0.5775)), [0.13, -0.1]], ['Banda ciliare', taglio([6.0, 9.22]), [0.2, -0.04]], ['Iride', taglio([5.2, 9.05]), [0.15, 0.04]], ['Cornea', taglio(P(11.6, 0.47)), [-0.12, 0.05]]] },
-      chiuso: { ...vicino, gruppo: 'chiuso', etichette: [
-        ['Trabecolato coperto', taglio(P(11.24, 0.555)), [-0.25, -0.09]], ['Iride contro la parete', taglio([5.45, 9.62]), [0.22, 0.07]], ['Cornea', taglio(P(11.6, 0.47)), [-0.12, 0.05]]] },
+      chiuso: { ...vicino, gruppo: 'chiuso', anima: animaC, etichette: [
+        ['Contatto iridotrabecolare', taglio(P(11.18, 0.552)), [-0.27, -0.12]], ['L\u2019iride si sposta in avanti', taglio([5.05, 9.6]), [0.3, 0.005]], ['Cornea', taglio(P(11.6, 0.47)), [-0.12, 0.05]]] },
       dinamica: { gruppo: 'dinamica', dentro: true, largo: 31, basso: 24, giro: 74, alto: 9, punto: [0, 0, 16.4], anima: animaD, etichette: [
         ['Leggera pressione', V(0.2, 8.96, 26), [-0.1, 0.1]], ['La cornea si incurva', taglio([0, zc(0) - AF - 0.3]), [-0.15, 0.17]], ['L\u2019angolo si apre', taglio([5.75, 9.4]), [0.12, -0.12]], ['Iride', taglio([-3.6, 9.3]), [0.12, 0.13]]] },
     },

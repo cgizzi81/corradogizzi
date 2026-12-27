@@ -535,7 +535,7 @@ footer :focus-visible,
 /* Foglio del referto al posto del modello, con i numeri che rimandano alla spiegazione */
 .modello3d-foglio{display:none;margin:0;}
 .modello3d--foglio .modello3d-palco,.modello3d--foglio [aria-label="Ingrandimento"]{display:none;}
-.modello3d--foglio .modello3d-foglio{display:block;}
+.modello3d--foglio .modello3d-foglio:not([hidden]){display:block;}
 .modello3d-carta{position:relative;max-width:820px;margin:0 auto;border:1px solid var(--gray-200);border-radius:var(--radius);box-shadow:var(--shadow-md);overflow:hidden;background:#fff;}
 .modello3d-carta img{display:block;width:100%;height:auto;}
 .modello3d-segno{position:absolute;transform:translate(-50%,-50%);}

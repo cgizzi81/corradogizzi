@@ -1,14 +1,14 @@
 <!DOCTYPE html>
-<!-- Referti di esempio per OCT e campo visivo: layout ispirati a Cirrus (RNFL e ONH) e Humphrey (24-2 SITA Fast), dati inventati, senza marchi.
+<!-- Referti di esempio per OCT e campo visivo: layout ispirati a Cirrus (RNFL e ONH, cellule ganglionari) e Humphrey (24-2 SITA Fast), dati inventati, senza marchi.
      Stesso caso dei modelli 3D: occhio destro, danno in basso e temporale → difetto arcuato superiore.
-     Si apre in un browser; assets/3d/referto-*.webp sono gli scatti di #oct e #campo. -->
+     Si apre in un browser; assets/3d/referto-*.webp sono gli scatti di #oct, #gca (referto-ganglionari) e #campo. -->
 <html lang="it"><meta charset="utf-8"><title>Referti di esempio</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#fff;font-family:"Liberation Sans",Arial,sans-serif;color:#111}
 .foglio{position:relative;width:1000px;background:#fff;overflow:hidden}
 .foglio svg{position:absolute;left:0;top:0;width:100%;height:100%}.foglio canvas{position:absolute}
 </style>
-<div class="foglio" id="oct" style="height:1290px"></div><div class="foglio" id="campo" style="height:1330px"></div>
+<div class="foglio" id="oct" style="height:1290px"></div><div class="foglio" id="gca" style="height:1165px"></div><div class="foglio" id="campo" style="height:1330px"></div>
 <script>
 const NS='http://www.w3.org/2000/svg';
 const rad=g=>g*Math.PI/180, mix=(a,b,k)=>a+(b-a)*k, stretto=(x,a,b)=>Math.max(a,Math.min(b,x)), liscio=x=>{x=stretto(x,0,1);return x*x*(3-2*x)};
@@ -26,9 +26,9 @@ const esempio=(d,y)=>{d.r(772,y,200,46,{s:'#8a8a8a',w:1.5});d.t(872,y+20,'ESEMPI
 // ═════════ OCT ═════════  a in gradi: 0 = destra di chi guarda, 90 = alto. OD: destra = naso; OS è speculare
 (()=>{
 const d=foglio('oct'),V='#7ac943',G='#f4ea2a',R='#ee4056',N='#cfcfcf',BLU='#26307a';
-const norma=a=>56+72*g(a,112,24)+80*g(a,250,23)+30*g(a,62,20)+28*g(a,296,20)+14*g(a,0,34);       // spessore medio in µm lungo il cerchio, occhio destro
-const perdita=a=>0.66*g(a,249,15)+0.06;
-const od=a=>norma(a)*(1-perdita(a))+2.5*Math.sin(a*.11)+2*Math.sin(a*.29+1), os=a=>norma(a)*(1.03+.03*Math.sin(a*.05+2))+3*Math.sin(a*.13+2)+2*Math.sin(a*.31);    // os già ribaltato: stessa convenzione (180 = tempia)
+const norma=a=>55+86*g(a,98,31)+93*g(a,262,31)+8*g(a,0,30);       // spessore medio in µm lungo il cerchio, occhio destro
+const perdita=a=>0.56*g(a,247,22)+0.05;
+const od=a=>norma(a)*(1-perdita(a))+2.5*Math.sin(a*.11)+2*Math.sin(a*.29+1), os=a=>norma(a)*1.02+2*Math.sin(a*.13+2)+1.5*Math.sin(a*.31);    // os già ribaltato: stessa convenzione (180 = tempia)
 const sd=a=>norma(a)*.155+3, z=(v,a)=>(v-norma(a))/sd(a), classe=(v,a)=>z(v,a)<-2.33?R:z(v,a)<-1.645?G:V;
 // intestazione
 [['Name:','Paziente di esempio'],['ID:','—'],['DOB:','—'],['Gender:','—']].forEach(([a,b],i)=>{d.t(28,40+i*24,a);d.t(110,40+i*24,b)});
@@ -73,7 +73,7 @@ for(const[n,X,sx,f,seme]of tipo){
   const rn=x=>{const p=pos(x);return .36+.012*p*p*.8},rpe=x=>{const p=pos(x);return Math.abs(p)<rr*1.02?null:.53+.012*p*p*.8};return[ilm,rn,rpe]};
  T(700,'Extracted Horizontal Tomogram',...taglio('o'));T(868,'Extracted Vertical Tomogram',...taglio('v'));
  const ang=x=>sx>0?180-360*x:180-360*x,onda=x=>.40+.05*Math.sin(x*6.28+.6);
- T(1036,'RNFL Circular Tomogram',x=>onda(x)-f(ang(x))/560,x=>onda(x),x=>onda(x)+.2,true);
+ T(1036,'RNFL Circular Tomogram',x=>onda(x)-f(ang(x))/470,x=>onda(x),x=>onda(x)+.2,true);
 }
 // tabella
 const X0=336,Y0=205,W=[172,88,88],righe=[['Average RNFL Thickness'],['RNFL Symmetry'],['Rim Area'],['Disc Area'],['Average C/D Ratio'],['Vertical C/D Ratio'],['Cup Volume']];
@@ -103,7 +103,63 @@ for(const[f,cx,sx]of[[od,432,1],[os,668,-1]]){const y1=945,y2=1112,r=50;
  for(let h=0;h<12;h++){const b=90-30*h,a=sx>0?b:180-b,[v,c]=cl(f,a,15);spicchio(cx,y2,r,b-15,b+15,c);d.t(cx+68*Math.cos(rad(b)),y2-66*Math.sin(rad(b))+5,v,{a:'middle',z:14.5})}}
 d.t(550,942,'RNFL',{a:'middle',b:1,z:14});d.t(550,961,'Quadrants',{a:'middle',b:1,z:14});d.t(550,1103,'RNFL',{a:'middle',b:1,z:14});d.t(550,1121,'Clock',{a:'middle',b:1,z:14});d.t(550,1139,'Hours',{a:'middle',b:1,z:14});
 d.p('M28 1215H972',{s:'#999'});d.t(28,1240,'Esempio illustrativo con dati inventati: non è il referto di una persona reale. Il layout si ispira a quello di uno strumento in commercio.',{z:14,c:'#555'});
-d.fine();document.title+=` | RNFL ${mo}/${ms} sim ${cor}`;
+d.fine();
+// ── Cellule ganglionari (GCL + IPL), cubo maculare. x in mm, positivo verso il naso; y verso l'alto ──
+{
+const d=foglio('gca'),RO=195;
+[['Name:','Paziente di esempio'],['ID:','—'],['DOB:','—'],['Gender:','—']].forEach(([a,b],i)=>{d.t(28,40+i*24,a);d.t(110,40+i*24,b)});
+d.t(530,40,'OD',{b:1});d.t(630,40,'OS',{b:1});[['Exam Date:','—','—'],['Exam Time:','—','—'],['Signal Strength:','8/10','8/10']].forEach(([a,b,c],i)=>{d.t(385,64+i*24,a);d.t(530,64+i*24,b);d.t(630,64+i*24,c)});esempio(d,26);
+d.p('M28 132H972M28 172H972',{s:'#111',w:2});d.t(30,160,'Ganglion Cell OU Analysis: Macular Cube 512x128',{z:23,b:1});d.t(790,160,'OD',{z:22,b:1});d.c(848,152,11,{f:BLU});d.p('M872 132V172',{s:'#111',w:2});d.c(896,152,11,{f:BLU});d.t(918,160,'OS',{z:22,b:1});
+const nor=(x,y)=>{const r=Math.hypot(x/1.12,y);return (.94+.012*Math.sin(3*Math.atan2(y,x)+1))*(8+100*(1-Math.exp(-((r/.52)**2.4)))*(.36+.58*Math.exp(-(((Math.max(r,.95)-.95)/1.25)**2))))};
+// perdita nella metà inferiore, verso la tempia, che si ferma sulla linea orizzontale
+const giro=(x,y)=>(Math.atan2(y,x)*180/Math.PI+360)%360,persa=(x,y)=>.45*liscio(-y/.22+.1)*g(giro(x,y),222,40)*liscio((Math.hypot(x,y)-.35)/.5);
+const occhi={od:(x,y)=>nor(x,y)*(.985-persa(x,y)),os:(x,y)=>nor(x,y)*1.01};
+const inAnello=(x,y)=>(x/2.4)**2+(y/2)**2<1&&(x/.6)**2+(y/.5)**2>1;
+const med=(f,a0)=>{let s=0,n=0;for(let i=0;i<120;i++)for(let j=0;j<120;j++){const x=(i/119-.5)*5,y=(j/119-.5)*5;if(!inAnello(x,y))continue;if(a0!=null&&Math.abs(((giro(x,y)-a0)%360+540)%360-180)>30)continue;s+=f(x,y);n++}return s/n};
+const minimo=f=>{let m=999;for(let a=0;a<360;a++){let s=0,w=0;for(let i=0;i<20;i++){const k=mix(.25,1,(i+.5)/20);w+=k;s+=k*f(2.4*k*Math.cos(rad(a)),2*k*Math.sin(rad(a)))}m=Math.min(m,s/w)}return m};
+const cl=(v,m)=>v<m-2.33*6?R:v<m-1.645*6?G:V,col2=v=>col(v*350/225);
+const dati=[];
+for(const[n,X,sx,XD,XS,seme]of[['od',28,1,28,342,11],['os',628,-1,772,658,17]]){
+ const f=occhi[n],ru=ruv(seme,34),ru2=ruv(seme+9,70),W=344,H=286,Y=212,mm=286/7.6,cx=X+W/2-sx*22,cy=Y+H/2,N=n.toUpperCase();
+ // fondo in grigio con vasi e disco
+ d.t(X+W/2,Y-10,N+' Thickness Map',{a:'middle',z:15});
+ const fondoG=(X,Y,W,H,cx,cy,mm,vel)=>{const pw=Math.round(W*1.6),ph=Math.round(H*1.6),k=d.tela(X,Y,W,H,pw,ph,(i,j)=>{const x=((i/pw)*W+X-cx)/mm*sx,y=(cy-(j/ph)*H-Y)/mm,q=Math.hypot((x-4.3)/.85,(y-.25)/.95);let v=118+30*ru(i/pw,j/ph)+34*ru2(i/pw,j/ph)-26*Math.exp(-(x*x+y*y)/.5)+20*Math.exp(-((x-4.3)**2+y*y)/5);if(q<1)v=mix(236,170,liscio((q-.35)/.65));return[v,v,v]});
+  k.setTransform(pw/W,0,0,ph/H,0,0);k.lineCap='round';k.lineJoin='round';
+  for(const[w,...p]of[[.2,[4.3,.4],[3.5,1.9],[1.6,2.75],[-.6,2.7],[-3.2,1.7]],[.2,[4.3,.1],[3.5,-1.6],[1.6,-2.6],[-.6,-2.6],[-3.2,-1.7]],[.12,[4.2,.5],[3.1,2.4],[1.2,3.5],[-1.5,3.8]],[.12,[4.2,0],[3.1,-2.2],[1.2,-3.3],[-1.5,-3.8]],[.07,[1.6,2.7],[.9,1.7],[.5,.95]],[.07,[1.4,-2.55],[.8,-1.6],[.4,-.95]],[.07,[-.6,2.7],[-1.1,1.6],[-1,.8]],[.07,[-.6,-2.6],[-1.2,-1.6],[-1,-.7]],[.08,[4.3,.3],[3,.75],[1.7,.6]]]){k.strokeStyle=`rgba(38,38,38,${vel})`;k.lineWidth=w*mm;k.beginPath();const q=p.map(([x,y])=>[cx-X+x*sx*mm,cy-Y-y*mm]);k.moveTo(...q[0]);for(let i=1;i<q.length-1;i++)k.quadraticCurveTo(...q[i],(q[i][0]+q[i+1][0])/2,(q[i][1]+q[i+1][1])/2);k.lineTo(...q.at(-1));k.stroke()}return k};
+ fondoG(X,Y,W,H,cx,cy,mm,.72);
+ const L=6*mm;d.tela(cx-L/2,cy-L/2,L,L,170,170,(i,j)=>{const x=(i/169-.5)*6*sx,y=(.5-j/169)*6;return col2(f(x,y)*(1+.16*ru(i/170,j/170)+.12*ru2(i/170,j/170)))});
+ d.r(X,Y,W,H,{s:'#5bbccc',w:2});for(const k of[1,.25])d.c(cx,cy,2.4*k*mm,{ry:2*k*mm,s:'#7a1f7a',w:1.6});
+ d.t(X+W/2,Y+H+19,'Fovea: '+(n==='od'?'257, 64':'254, 65'),{a:'middle',z:14});
+ // deviazioni
+ const YD=560,LD=200,m2=LD/6.6,dx=XD+LD/2,dy=YD+LD/2;d.t(dx,YD-10,N+' Deviation Map',{a:'middle',z:15});
+ fondoG(XD,YD,LD,LD,dx,dy,m2,.4);
+ // solo i riquadri fuori dalla norma, sopra il fondo
+ const k=document.createElement('canvas');k.width=k.height=66;Object.assign(k.style,{left:XD+'px',top:YD+'px',width:LD+'px',height:LD+'px',imageRendering:'pixelated'});d.f.append(k);const kk=k.getContext('2d');
+ for(let i=0;i<66;i++)for(let j=0;j<66;j++){const x=((i+.5)/66-.5)*6.6*sx,y=(.5-(j+.5)/66)*6.6;if(!inAnello(x,y))continue;const z=(f(x,y)*(1+.1*ru(i/66,j/66))/nor(x,y)-1)/.085;if(z<-1.645){kk.fillStyle=z<-2.33?'rgba(240,92,108,.86)':'rgba(244,232,70,.88)';kk.fillRect(i,j,1,1)}}
+ d.r(XD,YD,LD,LD,{s:'#222'});for(const q of[1,.25])d.c(dx,dy,2.4*q*m2,{ry:2*q*m2,s:'#7a1f7a',w:1.5});
+ // settori
+ const sx0=XS,sy=640,rr=72;d.t(sx0,YD-10,N+' Sectors',{a:'middle',z:15});const val=[];
+ for(const a of[90,30,330,270,210,150]){const b=sx>0?a:180-a,v=med(f,a),m=med(nor,a);val.push(Math.round(v));d.p(`M${sx0} ${sy}L${sx0+rr*1.1*Math.cos(rad(b-30))} ${sy-rr*Math.sin(rad(b-30))}A${rr*1.1} ${rr} 0 0 0 ${sx0+rr*1.1*Math.cos(rad(b+30))} ${sy-rr*Math.sin(rad(b+30))}Z`,{f:cl(v,m),s:'#111',w:1.2});d.t(sx0+rr*.72*Math.cos(rad(b)),sy-rr*.66*Math.sin(rad(b))+5,Math.round(v),{a:'middle',z:16})}
+ d.c(sx0,sy,19,{ry:17,f:'#fff',s:'#111',w:1.2});
+ const me=med(f),mi=minimo(f);dati.push([me,mi]);document.title+=` | ${N} gca ${val} media ${me.toFixed(1)} min ${mi.toFixed(1)} norma ${med(nor).toFixed(1)}/${minimo(nor).toFixed(1)}`;
+ // scansione orizzontale attraverso la fovea
+ const YB=858,HB=230,WB=460,XB=n==='od'?28:512,s=caso(seme*31),r3=ruv(seme+3,60),pw=520,ph=230;d.t(XB+WB/2,YB-10,N+' Horizontal B-Scan',{a:'middle',z:15});
+ const um=1/780,pos=x=>(x-.5)*6*sx,rpe=x=>.62+.012*((x-.5)*2)**2+(n==='od'?.03:-.03)*(x-.5),gcl=x=>f(pos(x),0)*um,fib=x=>{const p=pos(x);return(p>0?6+30*liscio((p-.6)/2.4):5+7*liscio((-p-.6)/2.4))*um*liscio((Math.abs(p)-.25)/.6)},interni=x=>(208-0*x+52*(1-Math.exp(-((pos(x)/.75)**2))))*um;
+ const ipl=x=>rpe(x)-interni(x),gc0=x=>ipl(x)-gcl(x)*(1-Math.exp(-((pos(x)/.3)**2))),ilm=x=>gc0(x)-fib(x);
+ d.tela(XB,YB,WB,HB,pw,ph,(i,j)=>{const x=i/(pw-1),t=j/(ph-1),R0=rpe(x),a=ilm(x),b=gc0(x),c=ipl(x),rum=s()*30,mz=.62+.7*s();let v=14+rum*.8;if(t>a){if(t<b)v=168*mz+20;else if(t<c)v=mix(92,122,(t-b)/Math.max(.001,c-b))*mz;else if(t<R0-.012){const q=(t-c)/(R0-c);v=(q<.2?62:q<.34?118:q<.72?46:q<.77?120:q<.88?58:185)*mz}else if(t<R0+.02)v=215*(.8+.4*s());else v=mix(128,14,liscio((t-R0)/.26))*mz*(1+.7*r3(x,t))}v=stretto(v,0,238);return[v,v,v]});
+ const li=(q,s)=>{let p='M';for(let i=0;i<=230;i++)p+=(i?'L':'')+(XB+i/230*WB).toFixed(1)+' '+(YB+q(i/230)*HB).toFixed(1);d.p(p,{s,w:1.8})};li(gc0,'#c04fd0');li(ipl,'#f2e02a');
+ d.p(`M${XB+WB/2} ${YB}V${YB+HB-28}`,{s:'#c04fd0',w:1.4});d.t(XB+WB/2,YB+HB-9,n==='od'?'257':'254',{a:'middle',z:14,c:'#d77be4'});
+ d.r(XB+30,YB+HB-40,34,22,{s:'#fff',w:1.3});d.p(`M${XB+34} ${YB+HB-29}h24m-6 -5l6 5l-6 5`,{s:'#fff',w:1.4});d.t(XB+17,YB+HB-24,sx>0?'T':'N',{a:'middle',z:14,c:'#fff'});d.t(XB+78,YB+HB-24,sx>0?'N':'T',{a:'middle',z:14,c:'#fff'});
+}
+// scala dei colori, legenda e tabella
+d.tela(478,212,20,286,1,120,(i,j)=>col2(224*(1-j/119)));d.r(478,212,20,286,{s:'#222',w:.7});[[225,0],[150,1/3],[75,2/3],['0 µm',1]].forEach(([t,k])=>d.t(506,212+k*286+(k===1?0:k?5:12),t,{z:15}));
+d.t(500,552,'Distribution',{a:'middle',z:13});d.t(500,568,'of Normals',{a:'middle',z:13});[['#fff','95%'],[V,'5%'],[G,'1%'],[R,'']].forEach(([c,t],i)=>{d.r(478,578+i*22,26,22,{f:c,s:'#111',w:.8});if(t)d.t(509,605+i*22,t,{z:13})});
+const xt=290;d.r(xt,742,420,26,{s:'#111'});d.t(xt+300,760,'OD µm',{a:'middle',z:14.5,b:1});d.t(xt+380,760,'OS µm',{a:'middle',z:14.5,b:1});
+[['Average GCL + IPL Thickness',0,med(nor),1],['Minimum GCL + IPL Thickness',1,minimo(nor),1]].forEach(([t,k,m],i)=>{const y=768+i*26;d.r(xt,y,260,26,{s:'#111'});d.t(xt+250,y+18,t,{a:'end',z:14.5});dati.forEach((q,j)=>{d.r(xt+260+j*80,y,80,26,{f:cl(q[k],m),s:'#111'});d.t(xt+300+j*80,y+18,Math.round(q[k]),{a:'middle',z:15})})});d.p(`M${xt+260} 742v26M${xt+340} 742v26`,{s:'#111'});
+d.p('M28 1115H972',{s:'#999'});d.t(28,1140,'Esempio illustrativo con dati inventati: non è il referto di una persona reale. Il layout si ispira a quello di uno strumento in commercio.',{z:14,c:'#555'});
+d.fine();
+}
+document.title+=` | RNFL ${mo}/${ms} sim ${cor}`;
 })();
 
 // ═════════ Campo visivo ═════════  24-2, occhio destro: x > 0 = tempia

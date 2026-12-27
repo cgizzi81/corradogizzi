@@ -96,6 +96,7 @@ export async function avvia(radice) {
     radice.classList.toggle('modello3d--foglio', foglio);
     radice.querySelectorAll('[data-vista]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.vista === quale)));
     radice.querySelectorAll('[data-testo]').forEach(t => { t.hidden = t.dataset.testo !== quale; });
+    radice.querySelectorAll('[data-foglio]').forEach(f => { f.hidden = f.dataset.foglio !== quale; });
     if (foglio) return;
     const v = viste[quale], stessoPezzo = viste[vista].gruppo === v.gruppo;
     vista = quale; zoomA = 1; giraFino = 0;

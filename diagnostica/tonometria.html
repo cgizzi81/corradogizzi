@@ -280,12 +280,13 @@
     <div class="modello3d" id="modello-tonometria" data-modello="tonometria" data-titolo="Tonometria di Goldmann">
       <div class="modello3d-palco">
         <img src="../assets/3d/tonometria.webp" width="1160" height="560" loading="lazy" decoding="async"
-             alt="L'occhio visto di lato con il cono trasparente del tonometro appoggiato al centro della cornea, illuminato da una luce blu.">
+             alt="L'occhio visto di lato con la testina del tonometro, un cono grigio in un supporto nero, appoggiata al centro della cornea, illuminato da una luce blu.">
       </div>
       <div class="modello3d-comandi">
         <div class="modello3d-gruppo" role="group" aria-label="Che cosa guardare">
           <button type="button" data-vista="esame" aria-pressed="true">L'esame</button>
-          <button type="button" data-vista="appiana" aria-pressed="false">L'appianamento</button>
+          <button type="button" data-vista="cono" aria-pressed="false">Il cono</button>
+          <button type="button" data-vista="appiana" aria-pressed="false">L'applanazione</button>
           <button type="button" data-vista="semicerchi" aria-pressed="false">Quello che vede il medico</button>
         </div>
         <div class="modello3d-gruppo" role="group" aria-label="Ingrandimento">
@@ -294,8 +295,9 @@
         </div>
       </div>
       <div class="modello3d-testo" aria-live="polite">
-        <p data-testo="esame">Il cono trasparente del tonometro si appoggia al centro della cornea, resa insensibile dal collirio. La luce blu fa brillare il colorante giallo.</p>
-        <p data-testo="appiana" hidden>La cornea vista in sezione. Il tonometro spinge fino ad appiattirne un'area larga 3,06 millimetri: la forza che serve per arrivarci dà la misura della pressione.</p>
+        <p data-testo="esame">La punta del cono si appoggia al centro della cornea, resa insensibile dal collirio. La luce blu fa brillare il colorante giallo, che si raccoglie in un cerchio al margine del contatto.</p>
+        <p data-testo="cono" hidden>La testina del tonometro di Goldmann vista dalla parte che tocca l'occhio. Dentro il cono ci sono due prismi: sono loro a dividere in due metà il cerchio che vede il medico.</p>
+        <p data-testo="appiana" hidden>La cornea vista in sezione. Il tonometro la spinge fino ad appiattirne un'area larga 3,06 millimetri: la forza che serve per arrivarci dà la misura della pressione. Il colorante si raccoglie tutto intorno, dove il cono smette di toccare la cornea.</p>
         <p data-testo="semicerchi" hidden>Nel tonometro il bordo dell'area appiattita appare diviso in due semicerchi. Si regola la forza finché i bordi interni si toccano: in quel punto si legge la pressione.</p>
       </div>
     </div>
