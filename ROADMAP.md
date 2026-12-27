@@ -255,6 +255,12 @@ sul foglio e senza marchi. Sorgente `tools/modelli3d/referti.html`; immagini `as
 Alla validazione: aggiornare insieme `lastReviewed` e «Ultima revisione» nelle sei pagine (in tonometria e disco ottico oggi non coincidono:
 18 agosto nei dati, 14 in pagina), poi `main`.
 
+### Link rapidi e numeri — su `revisione`, da approvare (27/12/2026)
+
+Riquadri «Gli altri interventi / trattamenti / esami» prima del blocco autore nelle 13 pagine di chirurgia, laser e diagnostica (commenti `ALTRI`,
+classe `.altri`): chi aggiunge una pagina li aggiorna nelle sorelle. In home «1000+ interventi per glaucoma come primo operatore» al posto di 500+
+(scelta di Corrado; 977 dal 2019 al 26/11/2026, Moorfields escluso). I 500 del Moorfields restano in biografia. **Non pubblicare finché non lo dice lui.**
+
 ### Revisione grafica — a blocchi su `revisione`, entro fine 2026
 
 Analisi con impeccable del 25/12/2026. Corrado vuole affrontare tutti i punti per gradi; niente su `main` senza il suo via.
