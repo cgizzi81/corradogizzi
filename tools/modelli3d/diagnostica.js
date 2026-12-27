@@ -369,7 +369,7 @@ export function oct(_, occhio, prof) {
     for (let i = 0; i <= n; i++) { const u = i / n; for (const y of [0, h(u)]) { const p = srot(u, y); pos.push(p.x, p.y, p.z); c.copy(A).lerp(B, Math.min(1, f.s.perdita(ang(u)) * 1.35)); col.push(c.r, c.g, c.b); } if (i) { const j = i * 2; idx.push(j - 2, j, j - 1, j, j + 1, j - 1); } }
     const g = geo(pos, null, idx); g.setAttribute('color', new Float32BufferAttribute(col, 3));
     const linea = (q, colore, r, z) => pezzo(new TubeGeometry(new CatmullRomCurve3(serie(0, 1, 90).map(u => srot(u, q(u), z))), 240, r, 8), new MeshBasicMaterial({ color: colore }), 5);
-    return [pezzo(g, new MeshBasicMaterial({ vertexColors: true, side: DoubleSide }), 3), linea(h, 0xfff0c0, 0.035, 0.02), linea(() => 0, 0xdfe7f2, 0.02, 0.02), prima && linea(hp(prima), 0xbfe6ff, 0.035, 0.03),
+    return [pezzo(g, new MeshBasicMaterial({ vertexColors: true, side: DoubleSide }), 3), linea(h, 0xfff0c0, 0.035, 0.02), linea(() => 0, 0xdfe7f2, 0.02, 0.02), prima && linea(hp(prima), 0x1f9bff, 0.055, 0.03),
       [0, 0.25, 0.5, 0.75, 1].map(u => tratto(srot(u, -0.14, 0.02), srot(u, 0.02, 0.02), 0.02, 0.02, new MeshBasicMaterial({ color: 0xdfe7f2 }), 5))];
   };
   // un punto percorre insieme il cerchio e il profilo srotolato
@@ -378,7 +378,7 @@ export function oct(_, occhio, prof) {
     const muovi = t => { const u = t > 3.001 ? ((t - 3) / 9 + 0.2) % 1 : 0.2, a = rad(ang(u)); pallini[0].position.set(XB + RC * Math.cos(a), base + spess(f)(ang(u)), -RC * Math.sin(a)); pallini[1].position.copy(srot(u, hp(f)(u), 0.06)); }; muovi(0);
     return [insieme(b, profilo(f, prima), pallini), muovi];
   };
-  const [gCerchio, muoviC] = doppio(sano), [gTempo, muoviT] = doppio(avanti, sano, cresta(sano, 0xbfe6ff, 0.026));
+  const [gCerchio, muoviC] = doppio(sano), [gTempo, muoviT] = doppio(avanti, sano, cresta(sano, 0x1f9bff, 0.045));
   const lettere = ['T', 'S', 'N', 'I', 'T'].map((l, i) => [l, srot(i / 4, -0.42)]);
   // ── La macula in sezione: cellule ganglionari, meno in basso ──
   const RM = 2.6, fossa = r => 1 - Math.exp(-((r / 0.42) ** 2)), anello = r => Math.exp(-(((r - 1.0) / 0.62) ** 2));
