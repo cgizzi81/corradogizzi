@@ -45,7 +45,7 @@ h1{font-size:clamp(2.2rem,5vw,3.8rem);font-weight:700;}
 @media(max-width:400px){h1{font-size:clamp(1.65rem,8.4vw,2.2rem);overflow-wrap:break-word;}}
 h2{font-size:clamp(1.7rem,3.5vw,2.6rem);font-weight:600;}
 h3{font-size:clamp(1.2rem,2.5vw,1.6rem);font-weight:600;}
-h4,h3.t4{font-size:1.1rem;font-weight:600;}
+h4,.t4{font-size:1.1rem;font-weight:600;}
 p{color:var(--gray-700);font-size:1.02rem;}
 small{font-size:.875rem;}
 .lead{font-size:clamp(1.1rem,1.6vw,1.25rem);color:var(--gray-700);line-height:1.6;max-width:42em;}
@@ -254,7 +254,7 @@ h2 + p,h2 + .lead{margin-top:.9rem;}
 .sede-contact-item{display:flex;align-items:center;gap:.6rem;font-size:.9rem;color:var(--gray-700);margin-bottom:.4rem;}
 .sede-contact-item .tel{display:inline-block;padding:.55rem 0;color:var(--navy);font-weight:700;text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:3px;}
 .sede-contact-item svg{color:var(--gold);flex-shrink:0;}
-.sede-services h4,.sede-services h3.t4{font-size:.875rem;letter-spacing:.08em;text-transform:uppercase;color:var(--gold-deep);margin-bottom:.75rem;font-family:var(--font-body);}
+.sede-services h4,.sede-services .t4{font-size:.875rem;letter-spacing:.08em;text-transform:uppercase;color:var(--gold-deep);margin-bottom:.75rem;font-family:var(--font-body);}
 .service-tag{display:inline-block;background:var(--gold-pale);color:var(--navy);font-size:.875rem;padding:.3rem .75rem;border-radius:2px;margin:.2rem .2rem .2rem 0;font-weight:700;}
 
 /* ── Etichetta dei post del blog (Novità / Approfondimento / Curiosità) ──
@@ -378,7 +378,7 @@ textarea{resize:vertical;min-height:120px;}
 .sede-radio{position:absolute;width:1px;height:1px;padding:0;margin:0;opacity:0;pointer-events:none;}
 .sede-radio:focus-visible + .sede-radio-label{outline:2px solid var(--gold-deep);outline-offset:3px;}
 .sede-radio-label{display:block;border:2px solid var(--gray-300);border-radius:4px;padding:1rem;cursor:pointer;transition:all var(--transition);text-align:center;}
-.sede-radio-label h4,.sede-radio-label h3.t4{font-size:.95rem;margin-bottom:.25rem;}
+.sede-radio-label h4,.sede-radio-label .t4{font-size:.95rem;margin-bottom:.25rem;}
 .sede-radio-label p{font-size:.875rem;color:var(--gray-600);}
 .sede-radio:checked + .sede-radio-label{border-color:var(--gold);background:var(--gold-pale);}
 .sede-radio:checked + .sede-radio-label p{color:var(--gray-700);}
@@ -435,7 +435,7 @@ footer p{color:rgba(255,255,255,.55);font-size:.9rem;}
 .tip-icon{font-size:1.75rem;line-height:1;color:var(--gold-deep);margin-bottom:.9rem;}
 /* Con cinque o sei schede, tre per riga: quattro lascerebbero una riga monca. */
 @media(min-width:1000px){.tip-grid:has(>:nth-child(5)){grid-template-columns:repeat(3,1fr);}}
-.tip-card h4,.tip-card h3.t4{font-size:1rem;margin-bottom:.5rem;}
+.tip-card h4,.tip-card .t4{font-size:1rem;margin-bottom:.5rem;}
 .tip-card p{font-size:.9rem;}
 
 /* Contorno di focus da tastiera. WCAG 2.2 chiede almeno 3:1 rispetto allo sfondo
