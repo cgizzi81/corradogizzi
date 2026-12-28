@@ -558,6 +558,13 @@ footer :focus-visible,
 .trovarci-foto{margin:2.5rem 0 1.5rem;}
 .trovarci-foto img,.sede-dove img{display:block;width:100%;height:auto;border-radius:6px;}
 .trovarci figcaption,.trovarci-foto figcaption{font-size:.9rem;color:var(--gray-600);margin-top:.6rem;}
+.foto-titolo{font-size:1.4rem;margin:2.5rem 0 1rem;}
+.foto-coppia{display:grid;grid-template-columns:1fr 1fr;gap:1.75rem 1.5rem;}
+.foto-coppia figure{margin:0;}
+.foto-coppia img{display:block;width:100%;height:auto;border-radius:6px;}
+.foto-coppia figcaption{font-size:1rem;color:var(--gray-700);margin-top:.6rem;}
+.foto-coppia--studio{margin-top:2rem;}
+@media(max-width:700px){.foto-coppia{grid-template-columns:1fr;}}
 .sede-dove{padding:2rem 3rem 2.5rem;border-top:1px solid var(--gray-100);}
 .sede-dove h3{font-size:1.3rem;margin-bottom:.6rem;}
 .sede-dove p{max-width:760px;margin-bottom:1.25rem;}
