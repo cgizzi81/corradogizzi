@@ -122,16 +122,23 @@ export function trabeculectomia(_, occhio, prof) {
     return insieme([-F, F].map(d => serie(T, Z, 12).map(t => q(t, d))).concat([serie(-F, F, 24).map(d => q(Z, d))]).map(c => pezzo(new TubeGeometry(new CatmullRomCurve3(c, false, 'centripetal'), 60, 0.028, 6), m)));
   };
 
-  // ── Suture rilasciabili: cappio, tratto annodato sullo sportello, filo che entra nella cornea ──
+  // ── Suture rilasciabili: cappio, tratto annodato sullo sportello, filo che passa sulla cornea, entra nel suo spessore
+  // e riesce appena sopra il limbus (foto intraoperatorie; correzione di Corrado del 29/12/2026) ──
   const nylon = o => new MeshStandardMaterial({ color: 0x171a22, roughness: 0.45, ...o });
   const tubo = (punti, r, m, n = 60) => pezzo(new TubeGeometry(new CatmullRomCurve3(punti, false, 'centripetal'), n, r, 7), m, m.transparent ? 6 : 0);
-  function sutura({ da, a, giu, h = 0.05 }) {
+  const grigio = () => nylon({ transparent: true, opacity: 0.45, depthTest: false });
+  function sutura({ da, a, giu, h = 0.05 }, coperta) {
     const m = nylon(), d = new Vector3(a[0] - da[0], a[1] - da[1], 0).normalize(), n = [-d.y, d.x], g = [];
     // due capi attorcigliati
     for (const k of [0, Math.PI]) g.push(tubo(serie(0, 1, 26).map(t => { const f = t * Math.PI * 7 + k; return su(da[0] + (a[0] - da[0]) * t + n[0] * 0.04 * Math.cos(f), da[1] + (a[1] - da[1]) * t + n[1] * 0.04 * Math.cos(f), h + 0.02 + 0.04 * Math.sin(f)); }), 0.034, m, 130));
     // cappio
     g.push(tubo(serie(0, 1, 16).map(t => { const f = t * 2 * Math.PI, v = 0.55 * (1 - Math.cos(f)), w = 0.2 * Math.sin(f) * (1 - Math.cos(f)) * 0.9; return su(da[0] - d.x * v + n[0] * w, da[1] - d.y * v + n[1] * w, h + 0.03 + 0.1 * (1 - Math.cos(f)) / 2); }), 0.026, m));
-    g.push(tubo([a, ...giu].map(([l, y, k = 0]) => su(l, y, h * (1 - k) - 0.09 * k)), 0.026, m, 90));
+    // a congiuntiva chiusa il filo è tutto grigio: sotto la congiuntiva la vela, sulla cornea in trasparenza
+    if (!coperta) g.push(tubo([a, ...giu].map(([l, y]) => su(l, y, h)), 0.026, m, 90));
+    else {
+      const c = new CatmullRomCurve3([a, ...giu].map(([l, y]) => su(l, y, 0.02)), false, 'centripetal').getPoints(90), i = c.findIndex(p => Math.atan2(Math.hypot(p.x, p.y), p.z) < LIMBUS);
+      g.push(tubo(c.slice(0, i + 1), 0.026, m, 90), tubo(c.slice(i), 0.026, grigio(), 60));
+    }
     return g;
   }
   const SUTURE = [
@@ -139,9 +146,9 @@ export function trabeculectomia(_, occhio, prof) {
     { da: [2.85, 2.6], a: [1.6, 1.1], giu: [[1.25, 0.65], [1.1, 0.1], [1.3, -0.55], [1.75, -1.1]] },
     { da: [0, 2.6], a: [0, 1.15], giu: [[0.02, 0.65], [0.08, 0.1], [0.2, -0.6], [0.38, -1.15]] },
   ];
-  // il tratto nascosto nello spessore della cornea, in trasparenza
-  const nascosto = SUTURE.map(({ giu }, i) => { const [l, y] = giu.at(-1), v = [-1, 1, 1][i]; return tubo([su(l, y, -0.02), su(l + v * 0.32, y - 0.12, -0.2), su(l + v * 0.62, y + 0.3, -0.22), su(l + v * 0.72, y + 0.95, -0.1)], 0.022, nylon({ transparent: true, opacity: 0.45, depthTest: false }), 40); });
-  const suture = () => insieme(SUTURE.map(sutura), nascosto.map(o => o.clone()));
+  // il tratto nascosto nello spessore della cornea, in trasparenza, fino a dove riesce 0,7 mm dietro il limbus
+  const nascosto = SUTURE.map(({ giu }, i) => { const [l, y] = giu.at(-1), v = [-1, 1, 0.6][i]; return tubo([su(l, y, -0.02), su(l + v * 0.32, y - 0.12, -0.2), su(l + v * 0.66, y + 0.3, -0.22), su(l + v * 0.86, y + 0.95, -0.2), su(l + v * 1.0, 0.7, 0.01)], 0.022, grigio(), 60); });
+  const suture = coperta => insieme(SUTURE.map(s => sutura(s, coperta)), nascosto.map(o => o.clone()));
 
   // ── Congiuntiva ──
   const congiuntiva = o => Object.assign(TESSUTI.congiuntiva(), o);
@@ -187,7 +194,7 @@ export function trabeculectomia(_, occhio, prof) {
       iride: insieme(chiuso.clone(), lembo(0, false), coperta()),
       apertura: insieme(alzato, letto(), lembo(125, false), aperta()),
       sportello: insieme(scoperto, lembo(0, false), incisione(), suture(), aperta()),
-      chiusura: insieme(chiuso, lembo(0, false), incisione(), suture(), coperta(), punti()),
+      chiusura: insieme(chiuso, lembo(0, false), incisione(), suture(true), coperta(), punti()),
       occhio: insieme(taglio, lembo(APRE, true, 0.05),
         pezzo(lama, acqua({ opacity: 0.6 }), 2), pezzo(rotazione(pozzo, 90, 90 + H - 0.2, 4), acqua({ opacity: 0.6 }), 2),
         pezzo(velo((t, f) => bozza(t, f) + 0.02, arcoB, mezzo, 90, 70), TESSUTI.acqua(), 2), pezzo(facciaVelo(bozza, [Z, arcoB[1]], 90, 100), acqua({ opacity: 0.55 }), 2),
