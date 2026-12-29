@@ -126,29 +126,33 @@ export function trabeculectomia(_, occhio, prof) {
   // e riesce appena sopra il limbus (foto intraoperatorie; correzione di Corrado del 29/12/2026) ──
   const nylon = o => new MeshStandardMaterial({ color: 0x171a22, roughness: 0.45, ...o });
   const tubo = (punti, r, m, n = 60) => pezzo(new TubeGeometry(new CatmullRomCurve3(punti, false, 'centripetal'), n, r, 7), m, m.transparent ? 6 : 0);
-  const grigio = () => nylon({ transparent: true, opacity: 0.45, depthTest: false });
-  function sutura({ da, a, giu, h = 0.05 }, coperta) {
+  const grigio = () => nylon({ transparent: true, opacity: 0.5, depthTest: false });
+  // si vede in trasparenza solo dal davanti: girando l'occhio di spalle sparisce
+  const davantiA = o => { const n = su(0, 0.3).normalize(); o.onBeforeRender = (_r, _s, cam) => { o.material.opacity = 0.5 * liscio(cam.position.clone().normalize().dot(n) / 0.3); }; return o; };
+  // il filo dopo i giri è un'unica curva: esce dal nodo, passa sulla cornea, vi entra e riesce 1,1 mm dietro il limbus
+  const ESCE = 1.1;
+  function sutura({ da, a, giu, verso: v, h = 0.05 }, coperta) {
     const m = nylon(), d = new Vector3(a[0] - da[0], a[1] - da[1], 0).normalize(), n = [-d.y, d.x], g = [];
-    // due capi attorcigliati
-    for (const k of [0, Math.PI]) g.push(tubo(serie(0, 1, 26).map(t => { const f = t * Math.PI * 7 + k; return su(da[0] + (a[0] - da[0]) * t + n[0] * 0.04 * Math.cos(f), da[1] + (a[1] - da[1]) * t + n[1] * 0.04 * Math.cos(f), h + 0.02 + 0.04 * Math.sin(f)); }), 0.034, m, 130));
+    // due capi attorcigliati, che alle estremità si riuniscono: da una parte nel cappio, dall'altra nel filo
+    const Q = h + 0.02, largo = t => 0.04 * liscio(Math.min(t, 1 - t) / 0.09);
+    for (const k of [0, Math.PI]) g.push(tubo(serie(0, 1, 52).map(t => { const f = t * Math.PI * 7 + k, r = largo(t); return su(da[0] + (a[0] - da[0]) * t + n[0] * r * Math.cos(f), da[1] + (a[1] - da[1]) * t + n[1] * r * Math.cos(f), Q + r * Math.sin(f)); }), 0.032, m, 180));
     // cappio
-    g.push(tubo(serie(0, 1, 16).map(t => { const f = t * 2 * Math.PI, v = 0.55 * (1 - Math.cos(f)), w = 0.2 * Math.sin(f) * (1 - Math.cos(f)) * 0.9; return su(da[0] - d.x * v + n[0] * w, da[1] - d.y * v + n[1] * w, h + 0.03 + 0.1 * (1 - Math.cos(f)) / 2); }), 0.026, m));
-    // a congiuntiva chiusa il filo è tutto grigio: sotto la congiuntiva la vela, sulla cornea in trasparenza
-    if (!coperta) g.push(tubo([a, ...giu].map(([l, y]) => su(l, y, h)), 0.026, m, 90));
-    else {
-      const c = new CatmullRomCurve3([a, ...giu].map(([l, y]) => su(l, y, 0.02)), false, 'centripetal').getPoints(90), i = c.findIndex(p => Math.atan2(Math.hypot(p.x, p.y), p.z) < LIMBUS);
-      g.push(tubo(c.slice(0, i + 1), 0.026, m, 90), tubo(c.slice(i), 0.026, grigio(), 60));
-    }
+    g.push(tubo(serie(0, 1, 16).map(t => { const f = t * 2 * Math.PI, w0 = 0.55 * (1 - Math.cos(f)), w = 0.2 * Math.sin(f) * (1 - Math.cos(f)) * 0.9; return su(da[0] - d.x * w0 + n[0] * w, da[1] - d.y * w0 + n[1] * w, Q + 0.1 * (1 - Math.cos(f)) / 2); }), 0.028, m));
+    for (const q of [da, a]) { const o = pezzo(new SphereGeometry(0.034, 12, 8), m); o.position.copy(su(...q, Q)); g.push(o); }
+    const [l, y] = giu.at(-1), sopra = [[a[0] - d.x * 0.12, a[1] - d.y * 0.12, Q], [...a, Q], ...giu.map(([x, z]) => [x, z, h])];
+    const dentro = [[l + v * 0.32, y - 0.14, -0.15], [l + v * 0.66, y + 0.3, -0.22], [l + v * 0.86, y + 0.95, -0.2], [l + v, ESCE, 0.01]];
+    const curva = new CatmullRomCurve3([...sopra, ...dentro].map(p => su(...p)), false, 'centripetal'), c = curva.getPoints(220), k = Math.round(220 * (sopra.length - 1) / (sopra.length + dentro.length - 1));
+    // a congiuntiva chiusa il filo è tutto grigio, in un pezzo solo; altrimenti è nero finché resta in superficie
+    if (coperta) g.push(davantiA(tubo(c.slice(Math.round(220 / (sopra.length + dentro.length - 1))), 0.026, grigio(), 260)));
+    else g.push(tubo(c.slice(0, k + 1), 0.026, m, 160), davantiA(tubo(c.slice(k), 0.026, grigio(), 120)));
     return g;
   }
   const SUTURE = [
-    { da: [-2.85, 2.6], a: [-1.6, 1.1], giu: [[-1.25, 0.65], [-1.1, 0.1], [-1.3, -0.55], [-1.75, -1.1]] },
-    { da: [2.85, 2.6], a: [1.6, 1.1], giu: [[1.25, 0.65], [1.1, 0.1], [1.3, -0.55], [1.75, -1.1]] },
-    { da: [0, 2.6], a: [0, 1.15], giu: [[0.02, 0.65], [0.08, 0.1], [0.2, -0.6], [0.38, -1.15]] },
+    { da: [-2.85, 2.6], a: [-1.6, 1.1], verso: -1, giu: [[-1.25, 0.65], [-1.1, 0.1], [-1.3, -0.55], [-1.75, -1.1]] },
+    { da: [2.85, 2.6], a: [1.6, 1.1], verso: 1, giu: [[1.25, 0.65], [1.1, 0.1], [1.3, -0.55], [1.75, -1.1]] },
+    { da: [0, 2.6], a: [0, 1.15], verso: 0.6, giu: [[0.02, 0.65], [0.08, 0.1], [0.2, -0.6], [0.38, -1.15]] },
   ];
-  // il tratto nascosto nello spessore della cornea, in trasparenza, fino a dove riesce 0,7 mm dietro il limbus
-  const nascosto = SUTURE.map(({ giu }, i) => { const [l, y] = giu.at(-1), v = [-1, 1, 0.6][i]; return tubo([su(l, y, -0.02), su(l + v * 0.32, y - 0.12, -0.2), su(l + v * 0.66, y + 0.3, -0.22), su(l + v * 0.86, y + 0.95, -0.2), su(l + v * 1.0, 0.7, 0.01)], 0.022, grigio(), 60); });
-  const suture = coperta => insieme(SUTURE.map(s => sutura(s, coperta)), nascosto.map(o => o.clone()));
+  const suture = coperta => insieme(SUTURE.map(s => sutura(s, coperta)));
 
   // ── Congiuntiva ──
   const congiuntiva = o => Object.assign(TESSUTI.congiuntiva(), o);
