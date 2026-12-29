@@ -130,7 +130,7 @@ export function trabeculectomia(_, occhio, prof) {
   const davantiA = o => { const n = su(0, 0.3).normalize(); o.onBeforeRender = (_r, _s, cam) => { o.material.opacity = 0.5 * liscio(cam.position.clone().normalize().dot(n) / 0.3); }; return o; };
   // Il filo dopo i giri è un'unica curva. Dal capo libero corre nello spessore della cornea (chiaro), esce ESCE mm dietro
   // il limbus e da lì va in superficie (nero) allo sportello, dove è annodato (Corrado, 29/12/2026).
-  const ESCE = 0.45;
+  const ESCE = 0.2;
   function sutura({ da, a, giu, verso: v, h = 0.05 }, coperta) {
     const m = nylon(), d = new Vector3(a[0] - da[0], a[1] - da[1], 0).normalize(), n = [-d.y, d.x], g = [];
     // due capi attorcigliati, che alle estremità si riuniscono: da una parte nel cappio, dall'altra nel filo
@@ -142,6 +142,8 @@ export function trabeculectomia(_, occhio, prof) {
     const [l, y] = giu.at(-1), sopra = [[a[0] - d.x * 0.12, a[1] - d.y * 0.12, Q], [...a, Q], ...giu.map(([x, z]) => [x, z, z > ESCE ? h : -0.12])];
     const dentro = [[l + v * 0.32, y - 0.12, -0.2], [l + v * 0.62, y + 0.3, -0.22], [l + v * 0.72, y + 0.95, -0.1]];
     const curva = new CatmullRomCurve3([...sopra, ...dentro].map(p => su(...p)), false, 'centripetal'), c = curva.getPoints(220), k = c.findIndex(p => Math.atan2(Math.hypot(p.x, p.y), p.z) < LIMBUS + ESCE / 12);
+    // fino all'uscita il filo resta sopra la sclera, poi scende poco a poco nello spessore: così non fa scalini
+    c.forEach((p, i) => { const r = p.length(); if (r < 12.03) p.setLength(r + (12.03 - r) * (1 - liscio((i - k) / 30))); });
     // a congiuntiva chiusa il filo è tutto grigio, in un pezzo solo; altrimenti è nero solo dove sta in superficie
     if (coperta) g.push(davantiA(tubo(c.slice(Math.round(220 / (sopra.length + dentro.length - 1))), 0.026, grigio(), 260)));
     else g.push(tubo(c.slice(0, k + 1), 0.026, m, 160), davantiA(tubo(c.slice(k), 0.026, grigio(), 120)));
