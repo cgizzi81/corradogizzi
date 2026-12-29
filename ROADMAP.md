@@ -239,9 +239,9 @@ profilo di collo e testa dell'iStent (letto dal disegno del foglio Glaukos).
 SLT, iridotomia YAG e ciclofotocoagulazione, in produzione dal 27/12/2026; modelli e didascalie approvati da Corrado lo stesso giorno.
 Scene in codice (`tools/modelli3d/laser.js`). Sue scelte: SLT 360° con circa 100 spot, iridotomia superiore (ore 11), ciclo solo onda
 continua (40 punti, 10 per quadrante, libere ore 3 e 9), lente a contatto in una vista dedicata.
-Data di revisione aggiornata al 27/12/2026 su `revisione`: va online col prossimo `main`.
+Testi rivisti da Corrado il 29/12/2026 (bendaggio, controlli, micropulsata, blocco pupillare).
 
-### Esami in 3D — su `revisione`, da approvare (27/12/2026)
+### Esami in 3D — approvati e in produzione dal 29/12/2026
 
 Tonometria, pachimetria, gonioscopia, disco ottico, OCT e campo visivo: sezione «L'esame in 3D» dopo «Come si svolge», fra i commenti
 `MODELLO 3D`. Scene in codice (`tools/modelli3d/diagnostica.js`). Scelte di Corrado: lente Volk G-4 (tonda, senza flangia), pachimetro ottico, stesso
@@ -251,15 +251,13 @@ iridotrabecolare, profilo RNFL a doppia gobba. Campo visivo approvato. Terza (27
 e linee sulla macula, profilo srotolato T-S-N-I-T accanto al nervo.
 OCT e campo visivo hanno anche i referti: stampe di esempio ispirate a Cirrus (RNFL e ONH, cellule ganglionari) e Humphrey 24-2 SITA Fast, con dati inventati, dichiarati
 sul foglio e senza marchi. Sorgente `tools/modelli3d/referti.html`; immagini `assets/3d/referto-*.webp`.
-**Da controllare**: cono e cerchio di fluoresceina, valori e aspetto dei referti OCT, strutture dell'angolo, aspetto dei tre dischi, didascalie. Spessori, profondità e altezze sono accentuati.
-Alla validazione: aggiornare insieme `lastReviewed` e «Ultima revisione» nelle sei pagine (in tonometria e disco ottico oggi non coincidono:
-18 agosto nei dati, 14 in pagina), poi `main`.
+Spessori, profondità e altezze sono accentuati. Date di revisione aggiornate al 29/12/2026.
 
-### Link rapidi e numeri — su `revisione`, da approvare (27/12/2026)
+### Link rapidi e numeri — approvati e in produzione dal 29/12/2026
 
 Riquadri «Gli altri interventi / trattamenti / esami» prima del blocco autore nelle 13 pagine di chirurgia, laser e diagnostica (commenti `ALTRI`,
 classe `.altri`): chi aggiunge una pagina li aggiorna nelle sorelle. In home «1000+ interventi per glaucoma come primo operatore» al posto di 500+
-(scelta di Corrado; 977 dal 2019 al 26/11/2026, Moorfields escluso). I 500 del Moorfields restano in biografia. **Non pubblicare finché non lo dice lui.**
+(scelta di Corrado; 977 dal 2019 al 26/11/2026, Moorfields escluso). I 500 del Moorfields restano in biografia.
 
 ### Revisione grafica — a blocchi su `revisione`, entro fine 2026
 
